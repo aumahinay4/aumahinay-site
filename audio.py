@@ -7,7 +7,8 @@ starts (the page uses it to highlight the paragraph being read). A post is only 
 Usage (needs:  pip install kokoro-onnx soundfile  and ffmpeg, plus the two model files from
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 in KOKORO_DIR):
     python audio.py                 every post and Study Note that has no recording yet, or whose words changed
-    python audio.py <slug> ...      only these posts (a Study Note by its slug or note-<slug>)
+    python audio.py <slug> ...      only these posts (a Study Note by its slug or note-<slug>,
+                                    a book chapter as book-chapter-<n>)
 The site works without them: a post with no recording uses the phone's own voice instead.
 """
 
@@ -22,6 +23,7 @@ from pathlib import Path
 
 VOICE = "am_michael"  # blog posts
 NOTE_VOICE = "bm_george"  # Study Notes: Butch picked "Voice 4", a British male voice, from 6 samples (2026-11-28)
+BOOK_VOICE = "af_bella"  # the ALTOS book's chapters: Butch picked Bella, an American female voice (2026-11-28)
 SPEED = 1.0
 OUT = Path(__file__).parent / "static" / "audio"
 GAP = {"title": 0.9, "h": 0.55, "p": 0.45}  # seconds of quiet after each kind of part
@@ -32,9 +34,61 @@ def is_note(b):
     return "practice" in b  # a Study Note (notes.py), not a blog post
 
 
+def is_book(b):
+    return "blocks" in b  # a chapter of the ALTOS book (book.py / book_text.json)
+
+
 def name(b):
-    """File name of the recording: blog posts by slug, Study Notes as note-<slug> (so the two never clash)."""
+    """File name of the recording: blog posts by slug, Study Notes as note-<slug>, book chapters as
+    book-chapter-<n> (so they never clash)."""
+    if is_book(b):
+        return f"book-chapter-{b['n']}"
     return ("note-" if is_note(b) else "") + b["slug"]
+
+
+def _plain(rich):
+    return "".join(text for _, text in rich)
+
+
+def _cell(x):
+    """A table cell said as its own sentence: "Values and equity" -> "Values and equity."."""
+    x = x.strip()
+    return x if x[-1:] in ".?!" else x + "."
+
+
+def book_parts(c):
+    """What is read aloud on a book chapter (Butch 2026-11-28), in page order: the chapter title, then each
+    heading, paragraph, list item, box and table row. Not read: "In this chapter", the figure, the page links."""
+    out = [("title", f"Chapter {c['n']}: {c['title']}")]
+    for b in c["blocks"]:
+        k = b["t"]
+        if k == "h":
+            out.append(("h", b["text"]))
+        elif k == "p":
+            out.append(("p", _plain(b["r"])))
+        elif k in ("ul", "ol"):
+            out += [("p", _plain(it)) for it in b["items"]]
+        elif k == "box":
+            out.append(("p", b["label"].capitalize().replace("Altos", "ALTOS") + ". " + _plain(b["r"])))
+        elif k == "table":
+            out += [("p", " ".join(_cell(_plain(cell)) for cell in row)) for row in b["rows"]]
+    return out
+
+
+def book_spoken(s):
+    """Extra fixes for the book only, so blog and Study Note recordings stay as they are."""
+    s = re.sub(r"\b360°(?=\s+[a-z])", "three-sixty-degree", s)  # "a 360° ring", said the way people say it
+    s = s.replace("360°", "three-sixty degrees").replace("°", " degrees")
+    s = re.sub(r"\bORs\b", "O-R's", s)  # official receipts, not the word "or"
+    s = re.sub(r"\bRCDs\b", "R-C-Ds", s)  # otherwise the voice drops the "s"
+    s = re.sub(r"\bROCCC\b", "R-O-C-C-C", s)  # spelled out, not "rock"
+    s = s.replace(" / ", ", ")  # "Tiebout / Oates" in the tables, not "slash"
+    s = re.sub(r"\bOR\b", "O-R", s)
+    s = re.sub(r"\bUP\b", "U-P", s)
+    s = re.sub(r"\bIT\b", "I-T", s)
+    s = re.sub(r"\b(Book|Title|Article|Articles) II\b", r"\1 two", s)
+    s = re.sub(r"\bIX-D\b", "nine D", s)
+    return s
 
 
 def note_parts(n):
@@ -65,6 +119,8 @@ def parts(b):
     title, summary, then paragraphs, headings, quotes and points (no photos, sources, buttons, Email me)."""
     if is_note(b):
         return note_parts(b)
+    if is_book(b):
+        return book_parts(b)
     out = [("title", b["title"])]
     if b.get("summary"):
         out.append(("p", b["summary"]))
@@ -149,8 +205,15 @@ def spoken(text):
 
 
 def voice_of(b):
-    """(voice, accent) for a post or note."""
+    """(voice, accent) for a post, note or book chapter."""
+    if is_book(b):
+        return (BOOK_VOICE, "en-us")
     return (NOTE_VOICE, "en-gb") if is_note(b) else (VOICE, "en-us")
+
+
+def said(text, b):
+    """The words as the voice gets them: spoken() for all, plus the book's own fixes on a book chapter."""
+    return spoken(book_spoken(text)) if is_book(b) else spoken(text)
 
 
 def say(kokoro, text, b):
@@ -163,7 +226,7 @@ def say(kokoro, text, b):
 
 
 def words_hash(b):
-    return hashlib.sha1(json.dumps([voice_of(b)[0], SPEED, [spoken(t) for _, t in parts(b)]]).encode()).hexdigest()[:12]
+    return hashlib.sha1(json.dumps([voice_of(b)[0], SPEED, [said(t, b) for _, t in parts(b)]]).encode()).hexdigest()[:12]
 
 
 def make(b, kokoro):
@@ -174,7 +237,7 @@ def make(b, kokoro):
         if kind == "h" and i:
             pieces.append(np.zeros(int(LEAD_IN * rate), dtype="float32")); at += LEAD_IN
         starts.append(round(at, 2))
-        audio, rate = say(kokoro, spoken(text), b)
+        audio, rate = say(kokoro, said(text, b), b)
         pieces += [audio.astype("float32"), np.zeros(int(GAP[kind] * rate), dtype="float32")]
         at += len(audio) / rate + GAP[kind]
     with tempfile.TemporaryDirectory() as tmp:
@@ -182,7 +245,7 @@ def make(b, kokoro):
         sf.write(wav, np.concatenate(pieces), rate)
         OUT.mkdir(parents=True, exist_ok=True)
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-ac", "1", "-ar", "24000",
-                        "-b:a", "40k", "-id3v2_version", "3", "-metadata", f"title={b['title']}",
+                        "-b:a", "40k", "-id3v2_version", "3", "-metadata", f"title={parts(b)[0][1]}",
                         "-metadata", "artist=Ambrosio “Butch” U. Mahinay", str(OUT / f"{name(b)}.mp3")], check=True)
     (OUT / f"{name(b)}.json").write_text(json.dumps({"hash": words_hash(b), "voice": voice_of(b)[0],
                                                        "duration": round(at, 1), "starts": starts}) + "\n")
@@ -196,10 +259,11 @@ def needs(b):
 def main(slugs):
     from content import BLOG
     from notes import NOTES
+    from book import CHAPTERS
     from kokoro_onnx import Kokoro
     d = Path(os.environ.get("KOKORO_DIR", "."))
     kokoro = Kokoro(str(d / "kokoro-v1.0.onnx"), str(d / "voices-v1.0.bin"))
-    todo = [b for b in BLOG + NOTES if (b["slug"] in slugs or name(b) in slugs if slugs else needs(b))]
+    todo = [b for b in BLOG + NOTES + CHAPTERS if (b.get("slug") in slugs or name(b) in slugs if slugs else needs(b))]
     for n, b in enumerate(todo, 1):
         print(f"[{n}/{len(todo)}] {name(b)}", flush=True)
         make(b, kokoro)
