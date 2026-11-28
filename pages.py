@@ -843,21 +843,25 @@ def book_rich(rich):
     return out
 
 
-def book_block(b):
+def book_block(b, say=False):
+    """One block of the book. say=True marks the parts the Listen recording reads (class "say", one per part
+    of audio.book_parts, in the same order), so each is highlighted as it is read."""
     k = b["t"]
+    sc = "say" if say else None
     if k == "h":
-        return t.h2(b["text"], id=heading_id(b["text"]))
+        return t.h2(b["text"], id=heading_id(b["text"]), class_=sc)
     if k == "p":
-        return t.p(book_rich(b["r"]))
+        return t.p(book_rich(b["r"]), class_=sc)
     if k in ("ul", "ol"):
-        items = [t.li(book_rich(it)) for it in b["items"]]
+        items = [t.li(book_rich(it), class_=sc) for it in b["items"]]
         return t.ul(items) if k == "ul" else t.ol(items)
     if k == "box":
         label = b["label"].capitalize().replace("Altos", "ALTOS")
-        return t.aside(t.p(t.b(label + "."), " ", book_rich(b["r"])), class_="book-box")
+        return t.aside(t.p(t.b(label + "."), " ", book_rich(b["r"])), class_="book-box say" if say else "book-box")
     if k == "table":
         return t.div(t.table(t.thead(t.tr([t.th(h) for h in b["head"]])),
-                             t.tbody([t.tr([t.td(book_rich(c), data_label=h) for h, c in zip(b["head"], row)]) for row in b["rows"]])),
+                             t.tbody([t.tr([t.td(book_rich(c), data_label=h) for h, c in zip(b["head"], row)], class_=sc)
+                                      for row in b["rows"]])),
                      class_="table-wrap")
     if k == "fig":
         return t.figure(t.img(src=asset_url("altos-loop.png"), alt=LOOP_ALT, width="1395", height="680", loading="lazy"),
@@ -868,7 +872,7 @@ def book_block(b):
     raise ValueError(k)
 
 
-def book_blocks(blocks):
+def book_blocks(blocks, say=False):
     """Book blocks to HTML; consecutive references become one list."""
     out, refs = [], []
     for b in blocks:
@@ -877,7 +881,7 @@ def book_blocks(blocks):
             continue
         if refs:
             out.append(t.ul(refs, class_="refs")); refs = []
-        out.append(book_block(b))
+        out.append(book_block(b, say))
     if refs:
         out.append(t.ul(refs, class_="refs"))
     return out
@@ -981,11 +985,12 @@ def book_chapter(c):
                 book_crumbs([("The book", BOOK_URL), (f"Part {num}", BOOK_URL + f"#part-{num.lower()}"), (f"Chapter {c['n']}", None)]),
                 t.article(
                     t.p(f"Part {num} · {name}", class_="eyebrow"),
-                    t.h1(title),
+                    t.h1(title, class_="say"),
                     t.p("By ", t.a("Ambrosio “Butch” U. Mahinay, MPA", href="/about/"), f" · {minutes} min read", class_="byline"),
+                    listen_box(c, "chapter"),  # Butch 2026-11-28: Listen on the book too, in the Bella voice
                     t.details(t.summary("In this chapter"), t.ol([t.li(t.a(h, href=f"#{heading_id(h)}")) for h in heads]),
                               class_="toc", open=True) if len(heads) >= 3 else "",
-                    book_blocks(c["blocks"]),
+                    book_blocks(c["blocks"], say=True),
                     class_="post book-text",
                 ),
                 book_nav(url),
@@ -1798,7 +1803,7 @@ def listen_minutes(b, rec=None):
     """Minutes the recording runs; without one, reading aloud at about 160 words a minute."""
     if rec:
         return max(1, round(rec[1]["duration"] / 60))
-    if "practice" in b:  # a Study Note
+    if "practice" in b or "blocks" in b:  # a Study Note or a book chapter
         import audio
         return max(1, round(sum(len(x.split()) for _, x in audio.parts(b)) / 160))
     return max(1, round(reading_minutes(b) * 200 / 160))

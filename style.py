@@ -920,7 +920,8 @@ a.card.focus .go { display: inline-block; margin-top: 10px; font-weight: 700; co
 .listen[data-audio]:not([data-state="idle"]) { padding-bottom: 14px; gap: 6px; }
 /* While reading, the bar stays just under the top bar so Pause and Stop are always in reach */
 .listen:not([data-state="idle"]) { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--listen-top, 58px)); z-index: 4; background: var(--surface); padding: 6px 0; margin-block: 6px 0; box-shadow: 0 8px 10px -10px rgba(11, 42, 99, .35); }
-.post .reading, .notes-page .reading { background: color-mix(in srgb, var(--gold) 18%, transparent); margin-inline: -8px; padding-inline: 8px; transition: background .3s; }  /* the part being read aloud */
+.post .reading:not(tr):not(.book-box), .notes-page .reading { background: color-mix(in srgb, var(--gold) 18%, transparent); margin-inline: -8px; padding-inline: 8px; transition: background .3s; }  /* the part being read aloud */
+.post tr.reading, .post .book-box.reading { background: color-mix(in srgb, var(--gold) 22%, var(--surface)); transition: background .3s; }  /* book table rows and boxes: highlighted in their own shape */
 .blog-col h2.post-section { margin-top: 30px; }
 .related { display: grid; gap: 10px; margin-top: 12px; }
 .related-card { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); color: var(--text); }
