@@ -332,10 +332,10 @@ def cedula_page():
                 t.li(t.b("Paid to the barangay treasurer. "), "Half goes to the general fund of the city or "
                      "municipality, and half to the barangay where it was collected. A ₱491.40 cedula paid at the "
                      "barangay leaves ₱245.70 with the barangay."),
-                t.li(t.b("Printing cost. "), "The Bureau of Internal Revenue prints the certificates. A portion of the "
-                     "proceeds goes to the national government to cover printing and distribution, and the treasurer "
-                     "remits it within 10 days after the end of each quarter. The calculator does not take this "
-                     "portion out, because the law does not fix its amount."),
+                t.li(t.b("Printing cost. "), "The Bureau of Internal Revenue prints the certificates. The law lets "
+                     "the national government keep a portion of the proceeds to cover printing and distribution "
+                     "(Sec. 164). In practice, the city or municipal treasury buys the blank certificates directly "
+                     "from the BIR, so the full amount you pay is shared as shown above."),
                 class_="plain-list rpt-notes",
             ),
             t.h2("When you need a cedula"),
