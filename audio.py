@@ -23,7 +23,7 @@ from pathlib import Path
 
 VOICE = "am_michael"  # blog posts
 NOTE_VOICE = "bm_george"  # Study Notes: Butch picked "Voice 4", a British male voice, from 6 samples (2026-11-28)
-BOOK_VOICE = "af_bella"  # the ALTOS book's chapters: Butch picked Bella, an American female voice (2026-11-28)
+BOOK_VOICE = "bm_george"  # the ALTOS book's chapters: Butch changed Bella to George, the Study Notes' British male voice (2026-11-30)
 SPEED = 1.0
 OUT = Path(__file__).parent / "static" / "audio"
 GAP = {"title": 0.9, "h": 0.55, "p": 0.45}  # seconds of quiet after each kind of part
@@ -187,6 +187,11 @@ def spoken(text):
     # Butch 2026-11-27: COA (Commission on Audit) is said "KO-wa", the way Filipinos say it. "kohwa" makes this voice say it.
     s = re.sub(r"\bCOA(?:'s|s)\b", "kohwa's", s)
     s = re.sub(r"\bCOA\b", "kohwa", s)
+    # Butch 2026-11-30: VAT is said as the word "vat" (not V-A-T), DILG is spelled out D-I-L-G (not "dilg"),
+    # and IRA is said "era" (not I-R-A). Voice only; the page keeps the normal spelling.
+    s = re.sub(r"\bVAT\b", "vat", s)
+    s = re.sub(r"\bDILG\b", "D-I-L-G", s)
+    s = re.sub(r"\bIRA\b", "era", s)
     # Butch 2026-11-28: ".dev" is said "dot dev", ".com" "dot com", ".org" "dot org" (aumahinay.dev -> "aumahinay dot dev").
     # Without this the voice drops the dot and says only "dev".
     s = re.sub(r"(?<=\w)\.(dev|com|org)\b", lambda m: " dot " + m.group(1).lower(), s, flags=re.I)
@@ -207,7 +212,7 @@ def spoken(text):
 def voice_of(b):
     """(voice, accent) for a post, note or book chapter."""
     if is_book(b):
-        return (BOOK_VOICE, "en-us")
+        return (BOOK_VOICE, "en-gb")
     return (NOTE_VOICE, "en-gb") if is_note(b) else (VOICE, "en-us")
 
 
