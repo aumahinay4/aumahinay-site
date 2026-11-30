@@ -159,8 +159,7 @@ def top_items():
     books = [("/study-notes/", "Study Notes")] if live_notes() else []
     books.append((BOOK_URL, "The ALTOS Book"))
     return [("/", "Home"),
-            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (CEDULA_URL, "Cedula Calculator"),
-                            (DEMO_URL, "ALTOS Browser Demo")]),
+            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (DEMO_URL, "ALTOS Browser Demo")]),
             ("/tutorials/", "Tutorials"),
             ("Study Notes & Book", books) if len(books) > 1 else (BOOK_URL, "Book"),
             ("/blog/", "Blog"), ("/about/", "About"), ("/contact/", "Contact")]
@@ -811,7 +810,7 @@ def altos_section():
 BOOK_URL = "/book/"
 # Kept on the site but hidden from Google and the sitemap: the book preview is pictures and the
 # ALTOS demo is drawn by JavaScript, so Google sees almost no text (AdSense check, Butch 2026-11-20)
-NOINDEX_URLS = {DEMO_URL}  # the book is text now (Butch 2026-11-23), so Google may read it
+NOINDEX_URLS = {DEMO_URL, CEDULA_URL}  # cedula calculator hidden until AdSense results (Butch 2026-11-30): no menu, no sitemap  # the book is text now (Butch 2026-11-23), so Google may read it
 
 # The book reader: one page at a time, Previous/Next, arrow keys, and swipe on the page.
 # Saving is made harder (no download link, no right-click or long-press save, no dragging),
