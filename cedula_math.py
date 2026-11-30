@@ -5,9 +5,10 @@ worked example, and the browser runs this same file in MicroPython each time a n
 what MicroPython has: no imports, no f-strings, no decimal module. Money is kept in whole centavos (int), so
 there is no floating-point rounding anywhere: the tax is whole pesos, and interest is a whole percent of it.
 
-Republic Act No. 7160 (Local Government Code of 1991), Book II, Title One, Chapter 4 (Community Tax):
-- Sec. 157 individuals: basic tax P5.00; additional tax P1.00 for every P1,000 of income from business, from the
-  exercise of a profession or occupation (salaries included), and from real property, during the preceding year;
+Republic Act No. 7160 (Local Government Code of 1991), Book II, Title One, Chapter 2, Article Six (Community Tax);
+checked word for word against Butch's Drive copy "book 2 LGC" on 2026-11-30:
+- Sec. 157 individuals: basic tax P5.00; additional tax P1.00 for every P1,000 of income "regardless of whether
+  from business, exercise of profession or from property" (Butch's plan also counts salaries);
   the additional tax may not exceed P5,000. A married couple's additional tax is based on their combined
   property and earnings.
 - Sec. 158 juridical persons: basic tax P500; additional tax P2.00 for every P5,000 of the assessed value of
@@ -17,10 +18,10 @@ Republic Act No. 7160 (Local Government Code of 1991), Book II, Title One, Chapt
 - Sec. 159 exemptions: diplomatic and consular representatives, and transient visitors staying in the
   Philippines not more than three months.
 - Sec. 161 the tax accrues on January 1 and is paid by the last day of February; unpaid tax earns interest of
-  24% a year. Butch's office practice (2026-11-30): late interest is counted from January, 2% a month, so a
+  24% a year "from the due date until it is paid". Butch's office practice (2026-11-30): late interest is counted from January, 2% a month, so a
   payment in March carries 6%, April 8%, and December 24%.
 - Sec. 162 a person not required to pay may still get a certificate for P1.00.
-- Sec. 164 what the city or municipal treasurer collects goes wholly to the city's or municipality's general
+- Sec. 164 a portion goes to the national government for the cost of printing the forms; what the city or municipal treasurer collects goes wholly to the city's or municipality's general
   fund; what deputized barangay treasurers collect is split 50% to the city or municipality and 50% to the
   barangay where it was collected.
 """
@@ -183,6 +184,10 @@ def view(d):
                      "three months, do not pay the community tax.")
     if (not corp) and r["status"] == "voluntary":
         notes.append("A person not required to pay may still get a community tax certificate for ₱1.00.")
+    if r["total"] and d.get("office") != "brgy":
+        half = r["total"] // 2
+        notes.append("If a barangay treasurer collects it instead, " + peso(r["total"] - half)
+                     + " goes to the city or municipality and " + peso(half) + " stays with the barangay.")
     text["r-note"] = " ".join(notes)
     rows = ""
     for s in r["shares"]:

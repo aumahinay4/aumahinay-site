@@ -157,7 +157,7 @@ def _read_more():
     links = []
     if any(n["slug"] == "community-tax-cedula" for n in live_notes()):
         links.append(t.li(t.a("Study Note: Community tax (cedula)", href=NOTE_URL),
-                          " covers every rule, including people who turn 18 during the year and new corporations."))
+                          " covers all the rules, including people who turn 18 during the year and new corporations."))
     if post_is_live(POST_URL):
         links.append(t.li(t.a("The Cedula, a Spanish-Era Tax That Never Left", href=POST_URL),
                           " tells where the cedula came from and why the clerk asks about your income."))
@@ -196,8 +196,8 @@ def cedula_page():
                         t.div(_radio("status", "liable", "Required to pay", True),
                               _radio("status", "voluntary", "Not required, but wants a certificate"),
                               _radio("status", "exempt", "Exempt (diplomat or short-stay visitor)"), class_="choices"),
-                        t.p("Required to pay: anyone 18 or older who has worked for a salary for at least 30 straight "
-                            "working days in the year, is in business or an occupation, owns real property with a total "
+                        t.p("Required to pay: anyone 18 or older who has been regularly employed for a wage or salary for at "
+                            "least 30 consecutive working days in the year, is in business or an occupation, owns real property with a total "
                             "assessed value of ₱1,000 or more, or must file an income tax return (Sec. 157).",
                             class_="hint block-hint"),
                         id="ind-who", hidden=hid["ind-who"],
@@ -294,13 +294,12 @@ def cedula_page():
                      "from business in the Philippines. The two are worked out separately. Dividends received from other "
                      "corporations count as gross receipts. The additional tax can never be more than ₱10,000."),
                 t.li(t.b("Interest for paying late. "), "The tax falls due on January 1 and can be paid without interest "
-                     "until the last day of February. After that, the law adds interest of 24% a year (Sec. 161). Many "
-                     "treasurer's offices, including the one this calculator follows, count it at 2% a month from "
-                     "January: March adds 6%, April 8%, and December 24%. Your local government may count it from March "
-                     "instead, so ask if your receipt differs."),
-                t.li(t.b("Who gets the money. "), "What the city or municipal treasurer collects goes wholly to the "
-                     "city's or municipality's general fund. What a deputized barangay treasurer collects is split in "
-                     "half: 50% to the city or municipality and 50% to the barangay where it was collected (Sec. 164)."),
+                     "until the last day of February. After that, the law adds interest of 24% a year \"from the due date "
+                     "until it is paid\" (Sec. 161). This calculator counts it as a municipal treasurer's office does: "
+                     "2% a month from January, so March adds 6%, April 8%, and December 24%. If your city or "
+                     "municipality counts it another way, your receipt may differ, so ask the treasurer."),
+                t.li(t.b("Who gets the money. "), "It depends on who collects it, as explained in \"How the cedula is "
+                     "shared\" below. The result box shows both cases."),
                 class_="rpt-steps",
             ),
             t.h2("Worked examples"),
@@ -323,12 +322,29 @@ def cedula_page():
                      ["Real property: 400 full ₱5,000s × ₱2 = ₱800.",
                       "Gross receipts: 600 full ₱5,000s × ₱2 = ₱1,200. Additional tax: ₱2,000, under the ₱10,000 cap."],
                      "₱500 + ₱2,000 = ₱2,500."),
+            t.h2("How the cedula is shared"),
+            t.p("Where the money goes depends on who collects it (Sec. 164). The city or municipal treasurer "
+                "deputizes the barangay treasurers to collect the community tax in their barangays, as long as each "
+                "barangay treasurer is bonded."),
+            t.ul(
+                t.li(t.b("Paid at the city or municipal treasurer's office. "), "All of it goes to the general fund of "
+                     "the city or municipality."),
+                t.li(t.b("Paid to the barangay treasurer. "), "Half goes to the general fund of the city or "
+                     "municipality, and half to the barangay where it was collected. A ₱491.40 cedula paid at the "
+                     "barangay leaves ₱245.70 with the barangay."),
+                t.li(t.b("Printing cost. "), "The Bureau of Internal Revenue prints the certificates. A portion of the "
+                     "proceeds goes to the national government to cover printing and distribution, and the treasurer "
+                     "remits it within 10 days after the end of each quarter. The calculator does not take this "
+                     "portion out, because the law does not fix its amount."),
+                class_="plain-list rpt-notes",
+            ),
             t.h2("When you need a cedula"),
-            t.p("An individual who must pay the community tax may be asked to show the certificate when they "
-                "acknowledge a document before a notary public, take an oath of office, receive a license, permit or "
-                "certificate from a public office, pay a tax or fee, receive money from public funds, or transact other "
-                "official business (Sec. 163). From January 1 to April 15, last year's certificate is still accepted. "
-                "No certificate may be required to register as a voter."),
+            t.p("An individual who must pay the community tax must show the certificate when they acknowledge a "
+                "document before a notary public, take an oath of office in the government, receive a license, "
+                "certificate or permit from a public authority, pay a tax or fee, receive money from a public fund, "
+                "transact other official business, or receive a salary or wage (Sec. 163). A corporation shows its "
+                "certificate in the same kinds of dealings with public offices. From January 1 to April 15, last "
+                "year's certificate is still accepted. No certificate is required to register as a voter."),
             t.h2("Good to know"),
             t.ul(
                 t.li(t.b("Where to pay. "), "An individual pays in the city or municipality where they live; a corporation "
