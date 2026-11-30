@@ -1010,6 +1010,18 @@ CSS += """
 .rpt-table thead th { color: var(--muted); font-weight: 600; font-size: .9em; }
 .rpt-table tr.total th, .rpt-table tr.total td { font-weight: 800; border-bottom: 0; border-top: 2px solid var(--text); }
 .rpt-table small { font-weight: 400; color: var(--muted); }
+/* Cedula Calculator (2026-11-30): Individual / Corporation tabs and the reset button */
+.ced-tabs { display: flex; gap: 6px; margin-top: 22px; }
+.ced-tab { font: 600 1rem var(--font-body); color: var(--panel-ink); background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+.ced-tab:hover { border-color: var(--panel-ink); }
+.ced-tab.active { background: var(--panel-ink); border-color: var(--panel-ink); color: #fff; }
+.ced-tabs + .rpt-form { margin-top: 12px; }
+.ced-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ced-actions .hint { margin: 0; }
+.ced-reset, #ced-reset { font: 600 .9rem var(--font-body); color: var(--panel-ink); background: transparent; border: 1.5px solid var(--line);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; margin-left: auto; }
+#ced-reset:hover { border-color: var(--panel-ink); }
 .rpt-notes li { margin-bottom: 8px; }
 .rpt-steps li { margin-bottom: 8px; }
 .rpt-example { margin: 14px 0; }

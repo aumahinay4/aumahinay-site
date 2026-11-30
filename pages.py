@@ -16,6 +16,7 @@ from lessons import LAST_CHECKED, LESSONS, TUTORIAL
 from vocab import MODULES, VOCAB, module_url, word_source
 from notes import NOTES, NOTES_INFO, OUTLINE, note_url
 from rpt import RPT_URL, rpt_page
+from cedula import CEDULA_URL, cedula_page
 from altos_demo import DEMO_URL, demo_page
 import book as BOOK
 from style import CSS
@@ -127,7 +128,7 @@ CLOSE_ICON = Raw('<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><p
 def page_label(active):
     """The small orange label beside the phone menu button."""
     labels = {"/": "Public finance & civic tech", "/blog/": "Blog", "/tutorials/": "Tutorials", "/study-notes/": "Study Notes",
-              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", RPT_URL: "Free Tools",
+              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", RPT_URL: "Free Tools", CEDULA_URL: "Free Tools",
               "/privacy/": "Privacy Policy", "/terms/": "Terms of Use", "/disclaimer/": "Disclaimer"}
     return labels.get(active, "Menu")
 
@@ -158,7 +159,8 @@ def top_items():
     books = [("/study-notes/", "Study Notes")] if live_notes() else []
     books.append((BOOK_URL, "The ALTOS Book"))
     return [("/", "Home"),
-            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (DEMO_URL, "ALTOS Browser Demo")]),
+            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (CEDULA_URL, "Cedula Calculator"),
+                            (DEMO_URL, "ALTOS Browser Demo")]),
             ("/tutorials/", "Tutorials"),
             ("Study Notes & Book", books) if len(books) > 1 else (BOOK_URL, "Book"),
             ("/blog/", "Blog"), ("/about/", "About"), ("/contact/", "Contact")]
@@ -2547,7 +2549,7 @@ def disclaimer():
         "is not an official government issuance or legal advice, and is not endorsed by any office.")
 
 
-PARTS = {"/": home, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page}
+PARTS = {"/": home, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page, CEDULA_URL: cedula_page}
 
 
 def _full_page(build):
