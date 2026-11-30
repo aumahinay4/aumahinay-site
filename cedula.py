@@ -212,7 +212,7 @@ def cedula_page():
                                "Gross, for the whole of last year."),
                         _field("Business gross receipts (₱)", _num("business", DEFAULTS["business"], "e.g. 0")),
                         _field("Income from real property (₱)", _num("rp", DEFAULTS["rp"], "e.g. rent received")),
-                        t.p("For a married couple, use the combined earnings and property income of both.",
+                        t.p("For a married couple, use the combined earnings and property income of both. Each spouse pays the ₱5.00 basic tax.",
                             class_="hint block-hint"),
                         id="ind-income", hidden=hid["ind-income"],
                     ),
@@ -231,9 +231,12 @@ def cedula_page():
                     _field("Month of payment", _month_select(),
                            "Due by the last day of February. After that, 2% a month counted from January.",
                            row_id="month-field", hidden=hid["month-field"]),
-                    t.p("Collected by", class_="field-title"),
-                    t.div(_radio("office", "mun", "City or municipal treasurer", True),
-                          _radio("office", "brgy", "Barangay treasurer"), class_="choices"),
+                    t.div(t.p("Collected by", class_="field-title"),
+                          t.div(_radio("office", "mun", "City or municipal treasurer", True),
+                                _radio("office", "brgy", "Barangay treasurer"), class_="choices"),
+                          id="office-field", hidden=hid["office-field"]),
+                    t.p("A corporation pays at the city or municipal treasurer's office. Barangay treasurers collect "
+                        "only from individuals.", id="corp-office", class_="hint block-hint", hidden=hid["corp-office"]),
                 ),
                 t.div(t.p("", id="ced-status", class_="hint"),
                       t.button("Reset sample values", type="button", id="ced-reset", hidden=True),
@@ -286,7 +289,8 @@ def cedula_page():
                 t.li(t.b("Basic tax. "), "Every individual who must pay owes ₱5.00 (Sec. 157). Every corporation owes "
                      "₱500.00 (Sec. 158)."),
                 t.li(t.b("Additional tax for an individual. "), "₱1.00 for every full ₱1,000 of last year's income from "
-                     "salary or a profession, from business, and from real property, added together. Centavos and any "
+                     "salary or a profession, from business, and from real property, added together (Sec. 157; "
+                     "salaries are named in Administrative Order No. 260 of 1992). Centavos and any "
                      "amount under ₱1,000 are left out: ₱455,800 counts as 455. The additional tax can never be more than "
                      "₱5,000, so an individual never pays more than ₱5,005 before interest."),
                 t.li(t.b("Additional tax for a corporation. "), "₱2.00 for every full ₱5,000 of the assessed value of the "
@@ -325,11 +329,12 @@ def cedula_page():
             t.h2("How the cedula is shared"),
             t.p("Where the money goes depends on who collects it (Sec. 164). The city or municipal treasurer "
                 "deputizes the barangay treasurers to collect the community tax in their barangays, as long as each "
-                "barangay treasurer is bonded."),
+                "barangay treasurer is bonded. Barangay treasurers collect only from individuals; corporations pay "
+                "at the city or municipal treasurer's office (Implementing Rules, Art. 250)."),
             t.ul(
                 t.li(t.b("Paid at the city or municipal treasurer's office. "), "All of it goes to the general fund of "
                      "the city or municipality."),
-                t.li(t.b("Paid to the barangay treasurer. "), "Half goes to the general fund of the city or "
+                t.li(t.b("Paid to the barangay treasurer. "), "Only individuals can pay there. Half goes to the general fund of the city or "
                      "municipality, and half to the barangay where it was collected. A ₱491.40 cedula paid at the "
                      "barangay leaves ₱245.70 with the barangay."),
                 t.li(t.b("Printing cost. "), "The Bureau of Internal Revenue prints the certificates. The law lets "
@@ -353,6 +358,9 @@ def cedula_page():
                      "before June 30 pays for that year, and has 20 days to pay if it happens on or before March 31. "
                      "From July 1 on, there is nothing to pay until next year. New corporations follow the same dates "
                      "(Sec. 161). This calculator does not count those 20 days, so ask the treasurer."),
+                t.li(t.b("Interest has a limit. "), "Interest on unpaid community tax stops at 36 months, or 72% "
+                     "(BLGF Memorandum Circular No. 01-001-2017). This calculator covers payments within the year, "
+                     "so it never reaches that limit."),
                 t.li(t.b("Exempt. "), "Only diplomatic and consular representatives, and transient visitors staying in the "
                      "Philippines not more than three months (Sec. 159)."),
                 t.li(t.b("Not an ID. "), "The certificate shows that the year's tax was paid. It has no photo, so it does "
@@ -361,7 +369,9 @@ def cedula_page():
             ),
             _read_more(),
             t.p("Sources: ", t.a("Local Government Code of 1991 (RA 7160)", href=LAW, rel="noopener"),
-                ", Secs. 156 to 164; late interest counted from January as practised in a municipal treasurer's office. "
+                ", Secs. 156 to 164; its Implementing Rules, Arts. 246 and 250; Administrative Order No. 260 (1992); "
+                "BLGF Local Treasury Operations Manual, 2nd edition; BLGF Memorandum Circular No. 01-001-2017; "
+                "late interest counted from January as practised in a municipal treasurer's office. "
                 "Last checked " + CEDULA_CHECKED + ".", class_="muted note sources-line"),
             t.p("Figures are worked out in your browser and nothing you type is sent or saved.", class_="muted note"),
             _loader(),

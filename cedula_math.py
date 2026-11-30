@@ -8,9 +8,14 @@ there is no floating-point rounding anywhere: the tax is whole pesos, and intere
 Republic Act No. 7160 (Local Government Code of 1991), Book II, Title One, Chapter 2, Article Six (Community Tax);
 checked word for word against Butch's Drive copy "book 2 LGC" on 2026-11-30:
 - Sec. 157 individuals: basic tax P5.00; additional tax P1.00 for every P1,000 of income "regardless of whether
-  from business, exercise of profession or from property" (Butch's plan also counts salaries);
-  the additional tax may not exceed P5,000. A married couple's additional tax is based on their combined
-  property and earnings.
+  from business, exercise of profession or from property"; the additional tax may not exceed P5,000.
+  Administrative Order No. 260 (January 16, 1992), Sec. 1A(2)(b), names "salaries or gross receipts or earnings
+  derived from the exercise of profession or the pursuit of any occupation" (cited in the BLGF Local Treasury
+  Operations Manual, 2nd ed.). IRR Art. 246(b): husband and wife EACH pay the P5.00 basic tax; the additional tax
+  is on their combined property and earnings.
+- IRR Art. 250: barangay treasurers may be deputized only for the community tax of INDIVIDUALS, so a
+  corporation's tax is always collected by the city or municipal treasurer.
+- BLGF MC No. 01-001-2017: interest stops at 36 months (72%); within one tax year it never gets there.
 - Sec. 158 juridical persons: basic tax P500; additional tax P2.00 for every P5,000 of the assessed value of
   real property it owns in the Philippines, and P2.00 for every P5,000 of gross receipts or earnings from
   business in the Philippines, during the preceding year; dividends received from other corporations count as
@@ -121,7 +126,7 @@ def compute(d):
     r["pct"] = interest_pct(month)
     r["interest"] = tax * r["pct"] // 100  # whole pesos x whole percent: always exact centavos
     r["total"] = tax + r["interest"]
-    r["shares"] = _shares(r["total"], d.get("office"))
+    r["shares"] = _shares(r["total"], "mun" if tab == "corporate" else d.get("office"))
     return r
 
 
@@ -144,6 +149,8 @@ def view(d):
     hidden["ind-income"] = corp or simple
     hidden["corp-fields"] = not corp
     hidden["income-set"] = simple
+    hidden["office-field"] = corp
+    hidden["corp-office"] = not corp
     hidden["month-field"] = simple
     hidden["r-additional-row"] = simple
     hidden["r-interest-row"] = simple
@@ -184,7 +191,7 @@ def view(d):
                      "three months, do not pay the community tax.")
     if (not corp) and r["status"] == "voluntary":
         notes.append("A person not required to pay may still get a community tax certificate for ₱1.00.")
-    if r["total"] and d.get("office") != "brgy":
+    if r["total"] and d.get("office") != "brgy" and not corp:
         half = r["total"] // 2
         notes.append("If a barangay treasurer collects it instead, " + peso(r["total"] - half)
                      + " goes to the city or municipality and " + peso(half) + " stays with the barangay.")
