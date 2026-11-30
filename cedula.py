@@ -218,7 +218,7 @@ def cedula_page():
                     ),
                     t.div(
                         _field("Assessed value of real property owned (₱)", _num("av", DEFAULTS["av"], "e.g. 2000000"),
-                               "As shown on the tax declarations, all property in the Philippines."),
+                               "The value used for real property tax (as on the tax declarations), for all its property in the Philippines."),
                         _field("Gross receipts from business in the Philippines (₱)", _num("gross", DEFAULTS["gross"])),
                         _field("Dividends received from other corporations (₱)", _num("dividends", DEFAULTS["dividends"], "e.g. 0"),
                                "The law counts these as gross receipts."),
@@ -311,7 +311,7 @@ def cedula_page():
             _example("2. The same person, paying in April at the barangay",
                      "As in example 1, but paid in April to the barangay treasurer.",
                      ["April is the fourth month counted from January: 4 × 2% = 8%. Interest: ₱455 × 8% = ₱36.40.",
-                      "Total: ₱491.40, shared ₱245.70 to the municipality and ₱245.70 to the barangay."],
+                      "Total: ₱491.40, shared ₱245.70 to the city or municipality and ₱245.70 to the barangay."],
                      "₱491.40. Paying in February would have saved ₱36.40."),
             _example("3. A high earner and the cap",
                      "Individual, required to pay. Salary ₱6,000,000. Paid in January.",
