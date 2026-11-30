@@ -1654,6 +1654,9 @@ LISTEN_SCRIPT = r"""
     lit = el;
     if (!el) return;
     el.classList.add("reading");
+    // Follow the voice down the page only while it is playing. When it ends, stops or pauses, the page
+    // stays where it is (Butch 2026-11-30: no jump back up to the title after George or Michael finishes).
+    if (box.getAttribute("data-state") !== "playing") return;
     var r = el.getBoundingClientRect();
     if (r.top < box.getBoundingClientRect().bottom || r.top > innerHeight * 0.7) el.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -1682,7 +1685,7 @@ LISTEN_SCRIPT = r"""
       var d = a.duration && isFinite(a.duration) ? a.duration : total, now = a.currentTime;
       clock.textContent = mmss(now) + " / " + mmss(d);
       fill.style.width = d ? Math.min(100, now / d * 100) + "%" : "0";
-      if (starts) {
+      if (starts && started) {  // after the end, the rewind to 0:00 must not light (and scroll to) the title
         var i = 0;
         while (i + 1 < starts.length && starts[i + 1] <= now + 0.1) i += 1;
         light(parts[i]);
@@ -1700,7 +1703,7 @@ LISTEN_SCRIPT = r"""
     a.addEventListener("pause", function () { if (started && !a.ended) show("paused"); });
     a.addEventListener("timeupdate", tick);
     a.addEventListener("ended", done);
-    function done() { a.pause(); try { a.currentTime = 0; } catch (e) {} started = false; light(null); fill.style.width = "0"; show("idle"); }
+    function done() { started = false; show("idle"); a.pause(); try { a.currentTime = 0; } catch (e) {} light(null); fill.style.width = "0"; }
     stopBtn.addEventListener("click", done);
     speedBtn.addEventListener("click", function () { sp = (sp + 1) % speeds.length; saveSpeed(); rate(); });
     track.addEventListener("click", function (e) {  // tap the line to jump
