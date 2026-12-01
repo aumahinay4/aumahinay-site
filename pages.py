@@ -1338,7 +1338,7 @@ def ph_now():
 
 
 def module_is_live(m):
-    """Modules go live at their publish_on time, "YYYY-MM-DD HH:MM" Philippine time (Tuesdays 9 pm)."""
+    """Modules go live at their publish_on time, "YYYY-MM-DD HH:MM" Philippine time (Tuesdays and Saturdays 9 pm)."""
     return m.get("publish_on") is None or m["publish_on"] <= ph_now()
 
 
