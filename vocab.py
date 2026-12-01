@@ -5,7 +5,7 @@ Based on Butch's vocabulary Google Doc (2026-11-07),
 edited: plainer meanings, real example sentences, accurate government context, and
 exam-style practice questions with answers behind "Show answer".
 
-Each module: number, slug, title, publish_on ("YYYY-MM-DD HH:MM", Philippine time, Wednesdays 21:00; None = live now),
+Each module: number, slug, title, publish_on ("YYYY-MM-DD HH:MM", Philippine time, Tuesdays 21:00 from Module 8; None = live now),
 words [(word, part of speech, meaning, example, synonyms, antonyms, note)],
 practice [(question, [choices], index of the right choice, why)].
 Meanings were checked against Merriam-Webster (linked on each word).
@@ -633,7 +633,7 @@ MODULES = [
     },
     {
         "number": 7,
-        "publish_on": "2026-12-02 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2026-12-01 23:50",  # published early, Tue Dec 1 night (Butch, 2026-12-01)
         "slug": "character-under-pressure",
         "title": "Character under pressure",
         "summary": "Ten words about how people act when things get hard: forbearance, forestall, fortitude, "
@@ -728,7 +728,7 @@ MODULES = [
     },
     {
         "number": 8,
-        "publish_on": "2026-12-09 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2026-12-08 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "communication-and-records",
         "title": "Communication and records",
         "summary": "Ten words for how people speak, write and keep records: furtive, futile, gainful, gainsay, "
@@ -828,7 +828,7 @@ MODULES = [
     },
     {
         "number": 9,
-        "publish_on": "2026-12-16 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2026-12-15 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "ideas-origins-and-arguments",
         "title": "Ideas, origins and arguments",
         "summary": "Ten words for reading passages and debates: generic, genesis, genial, germane, gesticulate, "
@@ -922,7 +922,7 @@ MODULES = [
     },
     {
         "number": 10,
-        "publish_on": "2026-12-23 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2026-12-22 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "money-favors-and-public-goods",
         "title": "Money, favors and public goods",
         "summary": "Ten words about money, gifts and honest dealing: gloss, glut, graft, grandeur, gratify, gratis, "
@@ -1024,7 +1024,7 @@ MODULES = [
     },
     {
         "number": 11,
-        "publish_on": "2026-12-30 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2026-12-29 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "complaints-and-conduct",
         "title": "Complaints and conduct",
         "summary": "Ten words for complaints, rules and behavior at work: grievance, grueling, guarantee, "
@@ -1120,7 +1120,7 @@ MODULES = [
     },
     {
         "number": 12,
-        "publish_on": "2027-01-06 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2027-01-05 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "leadership-and-standards",
         "title": "Leadership and standards",
         "summary": "Ten words about leading people and keeping standards: halcyon, hallmark, hallowed, halting, "
@@ -1218,7 +1218,7 @@ MODULES = [
     },
     {
         "number": 13,
-        "publish_on": "2027-01-13 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2027-01-12 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "risk-and-judgment",
         "title": "Risk and judgment",
         "summary": "Ten words about risks, decisions and attitudes: hasty, haughty, hazard, heed, hegemony, heinous, "
@@ -1312,7 +1312,7 @@ MODULES = [
     },
     {
         "number": 14,
-        "publish_on": "2027-01-20 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2027-01-19 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "organization-and-structure",
         "title": "Organization and structure",
         "summary": "Ten words about how offices are organized and run: hierarchy, hindrance, histrionic, hitherto, "
@@ -1410,7 +1410,7 @@ MODULES = [
     },
     {
         "number": 15,
-        "publish_on": "2027-01-27 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2027-01-26 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "public-service-and-people",
         "title": "Public service and people",
         "summary": "Ten words about serving and dealing with people: hospitality, hostility, hubris, humane, "
@@ -1508,7 +1508,7 @@ MODULES = [
     },
     {
         "number": 16,
-        "publish_on": "2027-02-03 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2027-02-02 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "reasoning-and-reputation",
         "title": "Reasoning and reputation",
         "summary": "Ten words about thinking clearly and standing in public life: iconoclast, idiosyncrasy, "
@@ -1600,7 +1600,7 @@ MODULES = [
     },
     {
         "number": 17,
-        "publish_on": "2027-02-10 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2027-02-09 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "change-time-and-property",
         "title": "Change, time and property",
         "summary": "Ten words often confused or tested in pairs: immense, imminent, immovable, immune, immutable, "
@@ -1699,7 +1699,7 @@ MODULES = [
     },
     {
         "number": 18,
-        "publish_on": "2027-02-17 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2027-02-16 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "getting-things-done",
         "title": "Getting things done",
         "summary": "Ten words about pushing work forward or holding it back: impede, impel, impending, imperative, "
@@ -1797,7 +1797,7 @@ MODULES = [
     },
     {
         "number": 19,
-        "publish_on": "2027-02-24 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2027-02-23 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "authority-and-accountability",
         "title": "Authority and accountability",
         "summary": "Ten words about power and being answerable for it: implicit, implore, import, importunate, "
@@ -1893,7 +1893,7 @@ MODULES = [
     },
     {
         "number": 20,
-        "publish_on": "2027-03-03 21:00",  # Wednesday 9 pm PH (moved 2 weeks earlier after the batch, Butch 2026-11-10)
+        "publish_on": "2027-03-02 21:00",  # Tuesday 9 pm PH (moved from Wednesdays, Butch 2026-12-01)
         "slug": "final-review-office-and-service",
         "title": "Final review: office and service",
         "summary": "The last ten words, all common in government work: inadvertent, incessant, incumbent, indigent, "
