@@ -17,7 +17,7 @@ National rules, Republic Act No. 7160 (Local Government Code of 1991):
 - Sec. 272: SEF to the local school boards; in provinces, split equally between the
             provincial and municipal school boards.
 - Sec. 236: optional additional tax on idle lands, up to 5% of assessed value (province, city or Metro Manila municipality).
-- Sec. 271(c): Metro Manila municipality (Pateros): MMDA 35%, municipality 35%, barangays 30% (15% + 15%).
+- Sec. 271(c): Metro Manila municipality: MMDA 35%, municipality 35%, barangays 30% (15% + 15%).
 - Sec. 273: idle land tax to the general fund of the province or city; in a Metro Manila municipality, half to the
             MMDA and half to the municipality. Sec. 251's discount covers only the basic tax and the SEF.
 RA 12001 (2024), Sec. 29: first-year increase after a new schedule of market values capped at 6%.
@@ -573,7 +573,7 @@ def _explanations():
                  "declaration, the calculator uses it as it is."),
             t.li(t.b("Basic tax and SEF. "), "The basic tax is the assessed value times the basic rate: up to 1% when the "
                  "province levies it (for property in a municipality), or up to 2% in a city or a Metro Manila municipality "
-                 "(Sec. 233). The only municipality in Metro Manila today is Pateros. The Special Education Fund (SEF) tax is another 1% of the assessed value (Sec. 235). So at the "
+                 "(Sec. 233). The Special Education Fund (SEF) tax is another 1% of the assessed value (Sec. 235). So at the "
                  "highest rates, a property in a municipality pays 2% of its assessed value a year, and one in a city pays 3%."),
             t.li(t.b("Four equal quarters. "), "The year's tax may be paid without interest in four equal installments, "
                  "due on or before March 31, June 30, September 30 and December 31 (Sec. 250). The calculator divides "
@@ -724,7 +724,7 @@ def rpt_page():
             t.h1("Real Property Tax Calculator"),
             t.p("Work out the yearly real property tax (amilyar) on a piece of land or a building, then see where "
                 "every peso goes: the province, the municipality, the barangay and the school boards. "
-                "Covers municipalities, cities and Pateros in Metro Manila, earlier unpaid years and the idle land tax. "
+                "Covers municipalities, cities and Metro Manila, earlier unpaid years and the idle land tax. "
                 "Based on the Local Government Code of 1991 (RA 7160), with the rules of a provincial "
                 "revenue code built in.", class_="lead"),
             _guide_link(),
@@ -734,7 +734,7 @@ def rpt_page():
                     t.div(_radio("lgu", "prov", "In a municipality (built-in provincial rates)", True),
                           _radio("lgu", "mun", "In a municipality (type your own rates)"),
                           _radio("lgu", "city", "In a city"),
-                          _radio("lgu", "mm", "In Pateros (Metro Manila municipality)"), class_="choices"),
+                          _radio("lgu", "mm", "In a Metro Manila municipality"), class_="choices"),
                     _field("Number of barangays in the city (optional)", _num("brgy-count", step="1", placeholder="e.g. 33"),
                            "Used to show each barangay's equal share.", row_id="brgy-count-row", hidden=True,
                            label_id="brgy-count-label"),
@@ -771,7 +771,7 @@ def rpt_page():
                     t.legend("3. Tax rates"),
                     t.div(
                         _field("Basic RPT rate (%)", _num("basic-rate", "1", maximum="2"),
-                               "Up to 1% in a province, up to 2% in a city or in Pateros."),
+                               "Up to 1% in a province, up to 2% in a city or a Metro Manila municipality."),
                         _field("SEF rate (%)", _num("sef-rate", "1", maximum="1"),
                                "Special Education Fund, 1%."),
                         class_="field-pair",
@@ -931,13 +931,13 @@ def rpt_page():
             t.p("The basic real property tax, including any interest, is divided by law. In a municipality, the "
                 "province gets 35%, the municipality 40% and the barangay where the property is 25%. In a city, the "
                 "city gets 70% and the barangays 30%: half of that goes to the barangay where the property is, and the "
-                "other half is shared equally by all the barangays of the city. In Pateros, the Metro Manila Development "
+                "other half is shared equally by all the barangays of the city. In a Metro Manila municipality, the Metro Manila Development "
                 "Authority gets 35%, the municipality 35% and the barangays 30%, split the same way (Sec. 271)."),
             t.p("The Special Education Fund tax goes to the local school boards. In a province, it is split equally "
                 "between the provincial and municipal school boards; in a city, the city school board keeps all of it, "
-                "and in Pateros the municipal school board does (Sec. 272)."),
+                "and in a Metro Manila municipality the municipal school board does (Sec. 272)."),
             t.p("The idle land tax goes to the general fund of the province, for land in a municipality, or of the city. "
-                "In Pateros, it is shared equally by the Metro Manila Development Authority and the municipality (Sec. 273)."),
+                "In a Metro Manila municipality, it is shared equally by the Metro Manila Development Authority and the municipality (Sec. 273)."),
             t.h2("Good to know"),
             t.ul(
                 t.li(t.b("Older unpaid taxes first. "), "Payments are applied first to unpaid taxes, interest and penalties of "
