@@ -254,9 +254,10 @@ RPT_SCRIPT = r"""
       quarters.push({ q: q + 1, due: MONTHS[DUE[q][0]] + ' ' + DUE[q][1], b: b, s: s, i: il, months: months, st: st, past: past, amnesty: amnesty });
     }
     // discount: only for quarters paid now on or before their due date, and only when the property has no
-    // delinquency: no unpaid earlier year and no quarter of this year past due before this payment. With the built-in
-    // provincial rates, late quarters settled in this same payment do not block it (official receipt, 2026-11-28)
-    var delinquent = !priorClear || (anyLate && !qz) || unpaidLate.length > 0;
+    // delinquency: no unpaid earlier year and no quarter of this year past due, even when it is settled in this same
+    // payment (built-in code Sec. 44, last line: "only ... to properties without any delinquency"; Butch 2026-12-01
+    // chose this over the office practice on the notice and the Nov 3 receipt, which gave Q4 the 10%)
+    var delinquent = !priorClear || anyLate || unpaidLate.length > 0;
     var disc = 0, discNote = '';
     if (!delinquent) {
       if (qz) {
@@ -620,11 +621,11 @@ def _explanations():
                  "(12%) and Q3 three months (6%), while Q4 is still on time. With the built-in provincial rates, earlier years "
                  "are counted as on a notice of delinquency, from January of their year with the month of payment included: "
                  "paid on December 1, last year's tax carries 48% and older years 72%."),
-            t.li(t.b("No discount while anything is overdue. "), "With rates you type in, the calculator gives the discount only when the property "
-                 "has no delinquency: no unpaid earlier year and no quarter of this year already past due. With the built-in "
-                 "provincial rates, quarters paid late in the same payment do not take away the discount on a quarter "
-                 "that is still on time, as on official receipts; an unpaid earlier year still does. Other local codes "
-                 "may work differently, so check yours."),
+            t.li(t.b("No discount while anything is overdue. "), "The calculator gives the discount only when the property "
+                 "has no delinquency: no unpaid earlier year and no quarter of this year already past due, even if that "
+                 "quarter is paid in the same payment. Paid on December 1 together with late Q1 to Q3, Q4 gets no "
+                 "discount, because the property is not yet free of delinquency. Some offices give it anyway, so your "
+                 "receipt may differ."),
             class_="rpt-steps",
         ),
         t.p("As on official receipts, the basic tax and the SEF are worked out separately: each one's interest and each "
@@ -699,8 +700,8 @@ def _faq():
          "treasurer's office can show you how its figure was computed."),
         ("I am paying before the deadline. Why is there no discount?",
          "Check the quarters in step 5 and the box for earlier years. If an earlier year is unpaid, the calculator "
-         "treats the property as delinquent and gives no discount. With rates you type in, a past-due quarter of the "
-         "year does the same; with the built-in provincial rates, it does not, as on official receipts. "
+         "treats the property as delinquent and gives no discount. A past-due quarter of this year does the same, "
+         "even when you pay it now. "
          "Mark the quarters you have paid as \"Paid\" and tick the box if earlier years are settled."),
         ("I paid last year's tax late. Do I lose this year's discount?",
          "In the calculator, not by itself. Once last year is fully paid, including its interest, the property has no unpaid "
