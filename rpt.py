@@ -236,21 +236,31 @@ RPT_SCRIPT = r"""
 
     // earlier unpaid years (optional): each year's four quarters, all late, with interest up to 36 months (Sec. 255)
     var yrs = [], yNote = [], pre92 = false;
+    // read the schedule: "2003-2019" or "2020" in Years; a blank assessed value means the line above; a phase-in
+    // line taxes the value of the line above plus 35% or 70% of the increase (2020: 16,540 + 35% of 2,660 = 17,471)
+    var lines = [];
     Array.prototype.forEach.call(document.querySelectorAll('#years-list .year-row'), function (row) {
-      // a row is one year, or a range of years with the same assessed value, as on a notice of delinquency
-      // (e.g. 2003-2019 at ₱16,540); the range's tax and interest are worked year by year and each fund's interest
-      // is rounded once for the whole row
-      var y = Math.floor(parseFloat(row.querySelector('.y-year').value)), yav = parseFloat(String(row.querySelector('.y-av').value).replace(/,/g, ''));
-      var y2 = Math.floor(parseFloat(row.querySelector('.y-to').value));
-      if (!(y2 >= y)) y2 = y;
+      var mt = String(row.querySelector('.y-years').value).match(/^\s*(\d{4})\s*(?:(?:-|–|—|to)\s*(\d{4}))?\s*$/i);
+      row.querySelector('.y-years').classList.toggle('bad', !!row.querySelector('.y-years').value.trim() && !mt);
+      if (!mt) return;
+      var a1 = +mt[1], a2 = mt[2] ? +mt[2] : a1;
+      if (a2 < a1) { var tmp = a1; a1 = a2; a2 = tmp; }
+      lines.push({ y: a1, y2: a2, av: parseFloat(String(row.querySelector('.y-av').value).replace(/,/g, '')) || 0,
+                   ph: parseFloat(row.querySelector('.y-phase').value) || 100 });
+    });
+    lines.sort(function (a, b) { return a.y - b.y; });
+    // the value before the revision is the last different assessed value above, so 2020 (35%) and 2021 (70%)
+    // at ₱19,200 both phase in from ₱16,540
+    var prevAv = 0, baseAv = 0;
+    lines.forEach(function (ln) {
+      var y = ln.y, y2 = ln.y2, yav = ln.av > 0 ? ln.av : prevAv;
+      if (yav !== prevAv) baseAv = prevAv;
+      var old = baseAv;
+      prevAv = yav;
       if (!(y >= 1974) || !(yav > 0)) return;
       if (y2 >= year) { yNote.push(y2 > y ? y + '-' + y2 : y); return; }
       if (y < 1992) pre92 = true;
-      // phase-in after a general revision (set by local ordinance, not by RA 7160): only 35% or 70% of the increase
-      // is taxed that year, e.g. 16,540 + 35% of (19,200 - 16,540) = 17,471
-      var ph_ = parseFloat(row.querySelector('.y-phase').value) || 100;
-      row.querySelector('.y-old-row').hidden = ph_ === 100;
-      var old = parseFloat(String(row.querySelector('.y-old').value).replace(/,/g, '')) || 0;
+      var ph_ = ln.ph;
       var shown = yav;
       if (ph_ < 100 && old > 0 && yav > old) yav = r2(old + (yav - old) * ph_ / 100);
       // a phased-in year is worked as two lines, as on the notice of delinquency: the tax on the old value, and
@@ -410,18 +420,16 @@ RPT_SCRIPT = r"""
     var tpl = $('year-tpl').content.firstElementChild.cloneNode(true);
     yearCount++;
     tpl.querySelectorAll('input, select').forEach(function (inp) { inp.id = inp.className.replace('y-', 'y') + yearCount; inp.name = inp.id; });
-    tpl.querySelectorAll('label').forEach(function (l, i) { l.htmlFor = tpl.querySelectorAll('input, select')[i].id; });
-    var rows = document.querySelectorAll('#years-list .year-row');
-    var y = (Math.floor(num('taxyear')) || ph.getUTCFullYear()) - rows.length - 1;
-    tpl.querySelector('.y-year').value = y;
-    tpl.querySelector('.y-av').value = String($('av').value || '').replace(/,/g, '') || '';
     $('years-list').appendChild(tpl);
+    $('year-head').hidden = false;
+    tpl.querySelector('.y-years').focus();
     calc();
   }
   $('add-year').addEventListener('click', addYear);
   $('years-list').addEventListener('click', function (e) {
     var b = e.target.closest('.y-remove'); if (!b) return;
-    b.closest('.year-row').remove(); calc();
+    b.closest('.year-row').remove();
+    $('year-head').hidden = !document.querySelector('#years-list .year-row'); calc();
   });
   $('csv-btn').addEventListener('click', function () {
     var text = csvRows.map(function (r) { return r.map(function (c) { c = String(c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
@@ -457,22 +465,15 @@ def _check(id_, label, checked=False):
 
 
 def _year_template():
-    """One earlier-year row, copied by the script each time "Add an earlier year" is pressed."""
+    """One line of the earlier-years schedule, laid out like a line of a notice of delinquency; copied by the script
+    each time "Add a line" is pressed."""
     return t.template(t.div(
-        t.div(t.label("From year", t.input(type="number", class_="y-year", step="1", min="1974", max="2100", inputmode="numeric")),
-              class_="field"),
-        t.div(t.label("To year (if a range)", t.input(type="number", class_="y-to", step="1", min="1974", max="2100", inputmode="numeric")),
-              class_="field"),
-        t.div(t.label("Assessed value (₱)", t.input(type="number", class_="y-av", step="any", min="0", inputmode="decimal")),
-              class_="field"),
-        t.div(t.label("Phase-in", t.select(t.option("None", value="100"),
-                                                        t.option("35% of increase", value="35"),
-                                                        t.option("70% of increase", value="70"), class_="y-phase")),
-              class_="field"),
-        t.div(t.label("Value before revision (₱)",
-                      t.input(type="number", class_="y-old", step="any", min="0", inputmode="decimal")),
-              class_="field y-old-row", hidden=True),
-        t.button("Remove", type="button", class_="y-remove", aria_label="Remove this year"),
+        t.input(type="text", class_="y-years", placeholder="e.g. 2003-2019", aria_label="Years"),
+        t.input(type="number", class_="y-av", step="any", min="0", inputmode="decimal", placeholder="same",
+                aria_label="Assessed value"),
+        t.select(t.option("Full", value="100"), t.option("35%", value="35"),
+                 t.option("70%", value="70"), class_="y-phase", aria_label="Phase-in"),
+        t.button("×", type="button", class_="y-remove", aria_label="Remove this line"),
         class_="year-row"), id="year-tpl")
 
 
@@ -769,15 +770,16 @@ def rpt_page():
                 ),
                 t.fieldset(
                     t.legend("5. Earlier unpaid years (optional)"),
-                    t.p("Add each earlier year that is still unpaid, with the assessed value on that year's tax "
-                        "declaration. When several years in a row had the same assessed value, put them in one line "
-                        "with \"From year\" and \"To year\", as on a notice of delinquency; add a new line each time "
-                        "the assessed value changed. If your local ordinance phases in a general revision, "
-                        "pick 35% or 70% of the increase and enter the assessed value before the revision. Every quarter of an earlier year is late, so each gets interest of 2% a month, "
-                        "up to 36 months. The rates and choices above are used for every year.",
+                    t.p("Type them the way a notice of delinquency lists them: one line for each year, or for a range of "
+                        "years with the same assessed value (for example 2003-2019), and a new line each time the "
+                        "assessed value changed. Leave the assessed value blank (\"same\") to use the line above. If the year "
+                        "was a phase-in after a general revision, pick 35% or 70% of the increase: the increase is "
+                        "counted from the assessed value before it changed. This year comes from steps 2 and 4.",
                         class_="hint block-hint"),
+                    t.div(t.span("Years"), t.span("Assessed value (₱)"), t.span("Phase-in"), t.span(""),
+                          class_="year-head", id="year-head", hidden=True),
                     t.div(id="years-list"),
-                    t.button("+ Add an earlier year", type="button", id="add-year", class_="rpt-btn add-year"),
+                    t.button("+ Add a line", type="button", id="add-year", class_="rpt-btn add-year"),
                     _year_template(),
                 ),
                 id="rpt", class_="card rpt-form", novalidate=True, autocomplete="off",  # no restored choices from an earlier visit (Butch 2026-11-28)

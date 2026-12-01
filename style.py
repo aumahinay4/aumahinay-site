@@ -1845,3 +1845,23 @@ CSS += """
   .rpt-table.stmt th:first-child { min-width: 6.2em; }
 }
 """
+# step 5 as a schedule like a notice of delinquency (Butch 2026-12-01)
+CSS += """
+.rpt-form .year-head, .rpt-form .year-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, .9fr) 36px;
+  gap: 6px 8px; align-items: center; max-width: 664px; }
+.rpt-form .year-head { margin-top: 12px; font-weight: 600; font-size: .86em; color: var(--muted); }
+.rpt-form .year-row { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.rpt-form .year-row input, .rpt-form .year-row select { width: 100%; max-width: none; box-sizing: border-box; margin: 0;
+  font: 500 16px var(--font-body); padding: 0 8px; height: 42px; }
+.rpt-form .year-row input[type=text] { color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; }
+.rpt-form .year-row input.bad { border-color: #c0392b; }
+.rpt-form .y-remove { grid-column: auto; justify-self: center; margin: 0; padding: 0; width: 34px; height: 34px; font-size: 1.2em; line-height: 1; }
+@media (max-width: 640px) {
+  .rpt-form .year-head, .rpt-form .year-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.05fr) minmax(0, 1fr) 30px; gap: 6px 5px; }
+  .rpt-form .year-row input, .rpt-form .year-row select { font-size: 15px; padding: 0 6px; height: 40px; }
+  .rpt-form .y-remove { width: 30px; height: 30px; }
+}
+"""
+CSS += """
+.rpt-form .year-row select { padding-right: 2px; }
+"""
