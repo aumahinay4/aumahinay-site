@@ -6,56 +6,7 @@
     <atom:link href="https://aumahinay.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>New blog posts and Python for Treasury Work lessons by Butch Mahinay</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 21:00:00 +0800</lastBuildDate>
-    <item>
-      <title>The ALTOS Framework, Principle 9: Evidence Before Decision</title>
-      <link>https://aumahinay.dev/blog/altos-framework-evidence-before-decision/</link>
-      <guid isPermaLink="true">https://aumahinay.dev/blog/altos-framework-evidence-before-decision/</guid>
-      <pubDate>Mon, 30 Nov 2026 21:00:00 +0800</pubDate>
-      <description>Targets, forecasts and control checks should inform the treasurer&#x27;s judgment, never replace it. Every number is a prompt for a human decision.</description>
-    </item>
-    <item>
-      <title>Lesson 9: Test your treasury code with pytest</title>
-      <link>https://aumahinay.dev/tutorials/test-your-code-with-pytest/</link>
-      <guid isPermaLink="true">https://aumahinay.dev/tutorials/test-your-code-with-pytest/</guid>
-      <pubDate>Sat, 28 Nov 2026 21:00:00 +0800</pubDate>
-      <description>Write short tests for the penalty and discount rules, run them all with one command, and see how a failing test points to the bug.</description>
-    </item>
-    <item>
-      <title>Inside the Local Treasury, Part 1: Where Your Local Government&#x27;s Money Comes From</title>
-      <link>https://aumahinay.dev/blog/where-your-towns-money-comes-from/</link>
-      <guid isPermaLink="true">https://aumahinay.dev/blog/where-your-towns-money-comes-from/</guid>
-      <pubDate>Sat, 28 Nov 2026 15:00:00 +0800</pubDate>
-      <description>Taxes are collected at the town hall every day, yet the money never seems enough. The reason is in one ratio most residents have never seen: how much of the local government&#x27;s income it raises on its own.</description>
-    </item>
-    <item>
-      <title>The ALTOS Framework, Principle 8: The Taxpayer Is a Citizen</title>
-      <link>https://aumahinay.dev/blog/altos-framework-the-taxpayer-is-a-citizen/</link>
-      <guid isPermaLink="true">https://aumahinay.dev/blog/altos-framework-the-taxpayer-is-a-citizen/</guid>
-      <pubDate>Fri, 27 Nov 2026 21:00:00 +0800</pubDate>
-      <description>Assess fairly, collect conveniently and disclose fully. The person at the counter is not a customer buying a service but a citizen funding a shared project.</description>
-    </item>
-    <item>
-      <title>The ALTOS Framework, Principle 7: Keep Money in Its Fund</title>
-      <link>https://aumahinay.dev/blog/altos-framework-keep-money-in-its-fund/</link>
-      <guid isPermaLink="true">https://aumahinay.dev/blog/altos-framework-keep-money-in-its-fund/</guid>
-      <pubDate>Wed, 25 Nov 2026 21:00:00 +0800</pubDate>
-      <description>A peso raised for schools should reach schools. Each peso belongs to the fund the law assigns it, and it should stay there.</description>
-    </item>
-    <item>
-      <title>The ALTOS Framework, Principle 6: Separate the Hands</title>
-      <link>https://aumahinay.dev/blog/altos-framework-separate-the-hands/</link>
-      <guid isPermaLink="true">https://aumahinay.dev/blog/altos-framework-separate-the-hands/</guid>
-      <pubDate>Mon, 23 Nov 2026 21:00:00 +0800</pubDate>
-      <description>No one person should both approve and release public money, or both hold it and record it. Trust in a treasury has to be designed, not assumed.</description>
-    </item>
-    <item>
-      <title>Lesson 8: Check a collections file before you trust it</title>
-      <link>https://aumahinay.dev/tutorials/check-data-before-you-trust-it/</link>
-      <guid isPermaLink="true">https://aumahinay.dev/tutorials/check-data-before-you-trust-it/</guid>
-      <pubDate>Sat, 21 Nov 2026 21:00:00 +0800</pubDate>
-      <description>Catch blank payors, impossible dates, mistyped funds, commas in amounts and extra decimals, and list every problem by line.</description>
-    </item>
+    <lastBuildDate>Fri, 20 Nov 2026 21:00:00 +0800</lastBuildDate>
     <item>
       <title>The ALTOS Framework, Principle 5: Every Record Has a Seal</title>
       <link>https://aumahinay.dev/blog/altos-framework-every-record-has-a-seal/</link>

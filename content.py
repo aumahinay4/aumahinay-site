@@ -756,14 +756,14 @@ BLOG = [
             ("point",
              "Paid late",
              "Tax year 2026, nothing paid until November 20, 2026. Interest is 2% for each month or "
-             "part of a month after each quarter's deadline. The first quarter, due March 31, is "
-             "eight months late, so it carries 16%. The second is five months late (10%) and the "
-             "third is two months late (4%): ₱37.50 of interest in all. The fourth quarter is not "
-             "yet due, so it still earns the 10% discount: ₱112.50. You pay ₱525."),
-            "On this small lot, the gap between the best habit and the worst is ₱125 a year. It "
+             "part of a month, counted from January with the month of payment included, as "
+             "treasurer's offices do. January to November is 11 months, so the first three "
+             "quarters each carry 22%: ₱82.50 of interest on ₱375. The fourth quarter is not "
+             "yet due, so it still earns the 10% discount: ₱112.50. You pay ₱570."),
+            "On this small lot, the gap between the best habit and the worst is ₱170 a year. It "
             "grows with the property. A ₱1.5 million house has an assessed value of "
             "₱375,000 and a yearly tax of ₱7,500. Paid two years ahead, it costs ₱6,000. Paid as "
-            "late as in the third example, it costs ₱7,875. That is a difference of ₱1,875, "
+            "late as in the third example, it costs ₱8,550. That is a difference of ₱2,550, "
             "every year, for the same house.",
             ("quote", "The law sets the tax. When you pay decides what it finally costs."),
             ("h", "Where Your Money Goes"),
