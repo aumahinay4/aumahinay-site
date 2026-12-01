@@ -1884,3 +1884,7 @@ CSS += """
 CSS += """
 .rpt-form .bk-pen-label { margin-top: 6px; font-size: .8em; color: var(--muted); line-height: 1.3; }
 """
+CSS += """
+.rpt-form input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.rpt-form input[type=number]::-webkit-outer-spin-button, .rpt-form input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+"""

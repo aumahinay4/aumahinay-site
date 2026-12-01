@@ -501,6 +501,14 @@ RPT_SCRIPT = r"""
     if (t.id === 'taxyear' || (/^qs/.test(t.id) && t.value === 'paid')) rolledNote = '';
     calc();
   }
+  // a typed amount must not change when the mouse wheel scrolls over the box (Butch 2026-12-01): stop the wheel
+  // from stepping a number box and let the page scroll instead; the up and down arrows are hidden in the CSS
+  f.addEventListener('wheel', function (e) {
+    if (e.target.type === 'number' && document.activeElement === e.target) e.target.blur();
+  }, { passive: true });
+  f.addEventListener('keydown', function (e) {
+    if (e.target.type === 'number' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) e.preventDefault();
+  });
   f.addEventListener('input', onEdit);
   f.addEventListener('change', onEdit);
   f.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
