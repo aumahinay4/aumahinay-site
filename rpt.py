@@ -268,7 +268,6 @@ RPT_SCRIPT = r"""
     }
     var tb = 0, ts = 0, ti = 0, bInt = 0, sInt = 0, iInt = 0, bDisc = 0, sDisc = 0;
     var qbody = $('q-body'); qbody.innerHTML = '';
-    var csv = [['Tax year', 'Quarter', 'Status', 'Basic RPT', 'SEF', 'Idle land tax', 'Interest or discount', 'To pay']];
     var addRow = function (body, cells, cls) {
       var tr = document.createElement('tr');
       if (cls) tr.className = cls;
@@ -294,7 +293,6 @@ RPT_SCRIPT = r"""
         tb = r2(tb + x.b); ts = r2(ts + x.s); ti = r2(ti + x.i);
         if (bAdj > 0) { bInt += bAdj; sInt += sAdj; iInt += iAdj; } else { bDisc -= bAdj; sDisc -= sAdj; }
         cells = ['Q' + x.q + ', due ' + x.due, label, peso(tax), peso(r2(bAdj + sAdj + iAdj)), peso(r2(tax + bAdj + sAdj + iAdj))];
-        csv.push([year, 'Q' + x.q, label, x.b.toFixed(2), x.s.toFixed(2), x.i.toFixed(2), r2(bAdj + sAdj + iAdj).toFixed(2), r2(tax + bAdj + sAdj + iAdj).toFixed(2)]);
       }
       addRow(qbody, cells, x.st !== 'now' ? 'not-now' : '');
     });
@@ -424,10 +422,6 @@ RPT_SCRIPT = r"""
     $('st-b').textContent = money(tot.b); $('st-s').textContent = money(tot.s); $('st-i').textContent = money(tot.i);
     $('st-p').textContent = money(tot.p); $('st-t').textContent = money(r2(tot.b + tot.s + tot.i + tot.p));
     $('stmt-out').hidden = !st.length;
-    csv = [['Years for which tax is due', 'Assessed value', 'Basic', 'SEF', 'Idle land', 'Penalties (discount in parentheses)', 'Total taxes']]
-      .concat(st.map(function (l) { return [l[0], l[1].replace(/,/g, ''), l[2].toFixed(2), l[3].toFixed(2), l[4].toFixed(2), l[5].toFixed(2), l[6].toFixed(2)]; }))
-      .concat([['Total', '', tot.b.toFixed(2), tot.s.toFixed(2), tot.i.toFixed(2), tot.p.toFixed(2), r2(tot.b + tot.s + tot.i + tot.p).toFixed(2)]]);
-    csvRows = csv;
     var onTimeNow = quarters.some(function (x) { return x.st === 'now' && !x.past; });
     var adjLabel = anyLate ? (disc && onTimeNow ? 'Interest less discount' : 'Interest') : disc ? 'Discount (' + disc + '%, ' + discNote + ')' : 'Discount';
     var notes = [];
@@ -501,7 +495,6 @@ RPT_SCRIPT = r"""
     });
     $('share-total').textContent = peso(total);
   }
-  var csvRows = [];
   var yearCount = 0;
   function addYear() {
     var tpl = $('year-tpl').content.firstElementChild.cloneNode(true);
@@ -518,14 +511,6 @@ RPT_SCRIPT = r"""
     b.closest('.year-row').remove();
     $('year-head').hidden = !document.querySelector('#years-list .year-row'); calc();
   });
-  $('csv-btn').addEventListener('click', function () {
-    var text = csvRows.map(function (r) { return r.map(function (c) { c = String(c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\r\n');
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv' }));
-    a.download = 'rpt-statement.csv'; document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  });
-  $('print-btn').addEventListener('click', function () { window.print(); });
   $('kind').addEventListener('change', function () { fillClasses(); lastLevelKey = null; });
   $('klass').addEventListener('change', function () { lastLevelKey = null; });
   function onEdit(e) {  // the "fully paid, next year" note stays until the year or a quarter is changed again
@@ -957,8 +942,6 @@ def rpt_page():
                     ),
                     class_="table-scroll",
                 ),
-                t.div(t.button("Download as CSV", type="button", id="csv-btn", class_="rpt-btn"),
-                      t.button("Print", type="button", id="print-btn", class_="rpt-btn"), class_="rpt-actions"),
                 class_="card rpt-result", aria_live="polite",
             ),
             # Butch's wording, from his Google Doc "aumahinay.dev Educational & Tax Disclaimers", part 1 (2026-11-20):

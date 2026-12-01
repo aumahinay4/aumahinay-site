@@ -1818,13 +1818,11 @@ CSS += """
 .rpt-form .y-remove { font: 600 .86em var(--font-body); color: var(--muted); background: none; border: 1.5px solid var(--line);
   border-radius: 10px; cursor: pointer; }
 .rpt-form .y-remove:hover { color: var(--text); border-color: var(--muted); }
-.rpt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .rpt-table [hidden] { display: none; }
 .rpt-form .y-remove { grid-column: 1 / -1; justify-self: start; margin-top: 8px; padding: 6px 12px; }
 .rpt-form .year-row select { width: 100%; }
 @media print {
   body:has(.rpt-result) header.site, body:has(.rpt-result) footer.legal, body:has(.rpt-result) main > *:not(.rpt-result) { display: none !important; }
-  .rpt-actions { display: none !important; }
   .rpt-result { border: 0; box-shadow: none; }
 }
 """
