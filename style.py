@@ -1803,3 +1803,32 @@ CSS += """
 :root[data-theme="dark"] figure.chart img, :root[data-theme="dark"] figure.diagram img {
   filter: invert(1) hue-rotate(180deg) brightness(1.3) saturate(1.3); mix-blend-mode: screen; box-shadow: none; border-color: transparent; }
 """
+
+# ---- RPT Calculator upgrade (Butch 2026-12-01): Pateros, idle land, renewable energy, RA 12001 cap, earlier years ----
+CSS += """
+.rpt-form .check-line { display: flex; margin-top: 12px; align-items: flex-start; }
+.rpt-form .check-line input { flex: 0 0 auto; margin-top: 3px; }
+.rpt-btn { font: 600 .93em var(--font-body); color: var(--panel-ink); background: var(--bg); border: 1.5px solid var(--panel-ink);
+  border-radius: 10px; padding: 9px 16px; cursor: pointer; }
+.rpt-btn:hover { background: color-mix(in srgb, var(--panel-ink) 8%, var(--bg)); }
+.rpt-form .add-year { margin-top: 12px; }
+.rpt-form .year-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: end; max-width: 664px;
+  padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.rpt-form .year-row input { width: 100%; box-sizing: border-box; }
+.rpt-form .y-remove { font: 600 .86em var(--font-body); color: var(--muted); background: none; border: 1.5px solid var(--line);
+  border-radius: 10px; cursor: pointer; }
+.rpt-form .y-remove:hover { color: var(--text); border-color: var(--muted); }
+.rpt-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.rpt-table [hidden] { display: none; }
+.rpt-form .y-remove { grid-column: 1 / -1; justify-self: start; margin-top: 8px; padding: 6px 12px; }
+.rpt-form .year-row select { width: 100%; }
+@media print {
+  body:has(.rpt-result) header.site, body:has(.rpt-result) footer.legal, body:has(.rpt-result) main > *:not(.rpt-result) { display: none !important; }
+  .rpt-actions { display: none !important; }
+  .rpt-result { border: 0; box-shadow: none; }
+}
+"""
+CSS += """
+.rpt-table.years th:first-child { min-width: 9em; }
+.rpt-table.years small { display: inline-block; white-space: normal; line-height: 1.35; }
+"""
