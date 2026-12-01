@@ -164,7 +164,11 @@ RPT_SCRIPT = r"""
       if (nowTyped > 0) { av = nowTyped; avFrom = 'step5'; }
       else if (lastAbove > 0) { av = lastAbove; avFrom = 'above'; }
       $('bk-now').placeholder = lastAbove > 0 ? 'same, ' + lastAbove.toLocaleString('en-PH') : 'from step 3';
-    }
+      // step 3 shows the same assessed value as this year in step 2 (Butch 2026-12-01)
+      var avBox = $('av');
+      if (avFrom) { avBox.value = av; avBox.readOnly = true; avBox.dataset.synced = '1'; }
+      else if (avBox.dataset.synced) { avBox.value = ''; avBox.readOnly = false; delete avBox.dataset.synced; if (!useMv) av = 0; }
+    } else if ($('av').dataset.synced) { $('av').readOnly = false; delete $('av').dataset.synced; }
     var bRate = Math.min(num('basic-rate'), upTo2 ? 2 : 1), sRate = Math.min(num('sef-rate'), 1);
     // renewable energy equipment (built-in provincial code Sec. 41, under RA 9513 Sec. 15(c)): basic 1%, SEF 0.5%
     if (reOn) { bRate = Math.min(bRate, 1); sRate = Math.min(sRate, 0.5); }
@@ -408,7 +412,7 @@ RPT_SCRIPT = r"""
     var notes = [];
     if (rolledNote) notes.push(rolledNote);
     if (capNote) notes.push(capNote);
-    if (avFrom) notes.push('This year\'s assessed value, ' + peso(av) + ', is ' + (avFrom === 'above' ? 'the last amount in step 2' : 'the one typed for this year in step 2') + ', not the one in step 3.');
+    if (avFrom) notes.push('This year\'s assessed value, ' + peso(av) + ', is ' + (avFrom === 'above' ? 'the last amount in step 2' : 'the one typed for this year in step 2') + '; step 3 shows the same amount.');
     if (pre92) notes.push('Years before 1992 fell under the old Real Property Tax Code (PD 464), before RA 7160 took effect: its penalty is 2% a month, up to 24% of the tax (Sec. 66), so the calculator charges those years at most 24%.');
     if (yNote.length) notes.push('Earlier years must come before tax year ' + year + ', so ' + yNote.join(', ') + (yNote.length > 1 ? ' are' : ' is') + ' left out.');
     if (yrs.length) notes.push('The amount to pay includes ' + yrs.length + ' earlier year' + (yrs.length > 1 ? 's' : '') + ' (see "Statement of account" below). The treasurer applies a payment to the oldest year first (Sec. 250).');
@@ -799,7 +803,7 @@ def rpt_page():
                     t.div(_radio("basis", "av", "I know the assessed value", True),
                           _radio("basis", "mv", "Compute it from the market value"), class_="choices"),
                     _field("Assessed value (₱)", _num("av", placeholder="e.g. 100000"),
-                           "Shown on the tax declaration.", row_id="av-row"),
+                           "Shown on the tax declaration. With the built-in rates, it follows this year's amount in step 2 when one is typed there.", row_id="av-row"),
                     t.div(
                         t.div(
                             _field("Property", t.select(t.option("Land", value="land"), t.option("Building", value="building"),
