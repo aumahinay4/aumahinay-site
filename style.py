@@ -1878,3 +1878,9 @@ CSS += """
 .rpt-form .bk-now { border-bottom: 0; border-top: 1.5px solid var(--line); margin-top: 2px; }
 .rpt-form .bk-now input[readonly] { background: var(--line); }
 """
+CSS += """
+.rpt-form .bk-old .bk-pen { grid-column: 2; margin-top: 6px; width: 100%; height: 42px; padding: 0 10px; }
+"""
+CSS += """
+.rpt-form .bk-pen-label { margin-top: 6px; font-size: .8em; color: var(--muted); line-height: 1.3; }
+"""
