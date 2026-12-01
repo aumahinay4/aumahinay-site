@@ -153,6 +153,18 @@ RPT_SCRIPT = r"""
       if (key !== lastLevelKey) { $('level').value = provLevel(mv); lastLevelKey = key; }
     }
     var av = useMv ? r2(mv * Math.min(num('level'), 100) / 100) : num('av');
+    // built-in rates: this year's box in step 5 wins; left blank, it follows the amount above it, like every other
+    // box (Butch 2026-12-01); with nothing typed in step 5, the assessed value in step 2 is used
+    var avFrom = '';
+    if (qz) {
+      buildBrackets(Math.floor(num('taxyear')) || ph.getUTCFullYear());
+      var lastAbove = 0;
+      Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-av'), function (i) { var v = parseFloat(i.value); if (v > 0) lastAbove = v; });
+      var nowTyped = parseFloat($('bk-now').value) || 0;
+      if (nowTyped > 0) { av = nowTyped; avFrom = 'step5'; }
+      else if (lastAbove > 0) { av = lastAbove; avFrom = 'above'; }
+      $('bk-now').placeholder = lastAbove > 0 ? 'same, ' + lastAbove.toLocaleString('en-PH') : 'from step 2';
+    }
     var bRate = Math.min(num('basic-rate'), upTo2 ? 2 : 1), sRate = Math.min(num('sef-rate'), 1);
     // renewable energy equipment (built-in provincial code Sec. 41, under RA 9513 Sec. 15(c)): basic 1%, SEF 0.5%
     if (reOn) { bRate = Math.min(bRate, 1); sRate = Math.min(sRate, 0.5); }
@@ -274,9 +286,6 @@ RPT_SCRIPT = r"""
     $('bk-part').hidden = !qz; $('free-part').hidden = qz;
     if (qz) {
       buildBrackets(year);
-      var nowBox = $('bk-now');
-      if (document.activeElement !== nowBox) nowBox.value = av ? String(av) : '';
-      nowBox.readOnly = useMv;
       // a blank box follows the amount written above it, as on the notice (Butch 2026-12-01); boxes above the
       // first amount stay out (those years are paid)
       var above = 0;
@@ -399,6 +408,7 @@ RPT_SCRIPT = r"""
     var notes = [];
     if (rolledNote) notes.push(rolledNote);
     if (capNote) notes.push(capNote);
+    if (avFrom) notes.push('This year\'s assessed value, ' + peso(av) + ', is ' + (avFrom === 'above' ? 'the last amount in step 5' : 'the one typed for this year in step 5') + ', not the one in step 2.');
     if (pre92) notes.push('Years before 1992 fell under the old Real Property Tax Code (PD 464), before RA 7160 took effect: its penalty is 2% a month, up to 24% of the tax (Sec. 66), so the calculator charges those years at most 24%.');
     if (yNote.length) notes.push('Earlier years must come before tax year ' + year + ', so ' + yNote.join(', ') + (yNote.length > 1 ? ' are' : ' is') + ' left out.');
     if (yrs.length) notes.push('The amount to pay includes ' + yrs.length + ' earlier year' + (yrs.length > 1 ? 's' : '') + ' (see "Statement of account" below). The treasurer applies a payment to the oldest year first (Sec. 250).');
@@ -477,10 +487,6 @@ RPT_SCRIPT = r"""
     calc();
   }
   $('add-year').addEventListener('click', addYear);
-  $('bk-now').addEventListener('input', function () {
-    if (f.basis.value !== 'av') return;
-    $('av').value = this.value;
-  });
   $('years-list').addEventListener('click', function (e) {
     var b = e.target.closest('.y-remove'); if (!b) return;
     b.closest('.year-row').remove();
@@ -841,7 +847,7 @@ def rpt_page():
                             "built-in provincial rates, as on its notice of delinquency: in 2020 and 2021 only 35% and "
                             "70% of the increase over the 2003-2019 value is taxed. Years before 1992 fell under the old "
                             "Real Property Tax Code (PD 464, Sec. 66): their penalty is 2% a month, up to 24%. "
-                            "This year is the value in step 2.",
+                            "This year's box, left blank, also follows the amount above it.",
                             class_="hint block-hint"),
                         t.div(t.span("Years for which tax is due"), t.span("Assessed value (₱)"), class_="bk-head"),
                         t.div(id="bk-list"),
