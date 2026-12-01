@@ -706,11 +706,21 @@ BLOG = [
             "residential lot is 5%. So a lot with a market value of ₱500,000 has an assessed value of only"
             " ₱25,000, and that smaller figure is the one that gets taxed.",
             ("h", "Step 1: Tell It Where the Property Is"),
-            "Choose one of three: a municipality with the built-in provincial rates, a "
-            "municipality where you type your own rates, or a city. This choice sets the highest basic rate allowed (1% in a "
-            "province, 2% in a city) and decides how the money is shared. If you choose a city, "
+            "Choose one of four: a municipality with the built-in provincial rates, a "
+            "municipality where you type your own rates, a city, or a municipality in Metro Manila. This choice sets the highest basic rate allowed (1% in a "
+            "province, 2% in a city or in Metro Manila) and decides how the money is shared. If you choose a city, "
             "you can also type its number of barangays to see each one's share.",
-            ("h", "Step 2: Enter the Assessed Value"),
+            ("h", "Step 2: List the Years for Which Tax Is Due"),
+            "If only this year's tax is unpaid, leave this step empty and go on. If older years "
+            "are unpaid too, type them here the way a notice of delinquency lists them. With "
+            "the built-in rates, the years are already listed in fixed boxes, from 1985-1991 up "
+            "to this year. Starting from the oldest unpaid year, type the assessed value from the "
+            "tax declaration. A blank box follows the amount above it, so you type a new amount "
+            "only where the value changed. Boxes above the first amount count as paid.",
+            "The calculator then adds a statement of account that looks like the notice: basic "
+            "tax, SEF and penalties for each line, and the totals. With other rates, you add one"
+            " line for each year or range of years instead.",
+            ("h", "Step 3: Enter the Assessed Value"),
             "If your tax declaration shows the assessed value, choose \"I know the assessed value\""
             " and type it in. That is the most accurate route.",
             "If you only know the market value, choose \"Compute it from the market value.\" With "
@@ -721,7 +731,7 @@ BLOG = [
             " an assessment level of 0%, while one worth ₱1.5 million falls in the 25% bracket. "
             "You can always change the level by hand if your own ordinance says something "
             "different.",
-            ("h", "Step 3: Check the Tax Rates"),
+            ("h", "Step 4: Check the Tax Rates"),
             "The calculator starts with a basic rate of 1% for municipalities and 2% for cities, "
             "plus 1% for the Special Education Fund. These are the highest rates the Local "
             "Government Code allows. The built-in provincial rates charge the full 1% basic tax and the 1% "
@@ -729,7 +739,7 @@ BLOG = [
             " the lower rate.",
             "For our ₱25,000 lot, that means a basic tax of ₱250 and an SEF tax of "
             "₱250, or ₱500 for the year.",
-            ("h", "Step 4: Enter the Tax Year and the Target Date of Payment"),
+            ("h", "Step 5: Enter the Tax Year and the Target Date of Payment"),
             "This is where the calculator does its best work. The year's tax is split into four "
             "equal quarters, due on or before March 31, June 30, September 30 and December 31. "
             "The calculator compares your payment date with each due date and decides, quarter by"
@@ -794,8 +804,8 @@ BLOG = [
              "Older balances are paid first",
              "When you pay, the treasurer applies the money first to unpaid taxes, interest and "
              "penalties of earlier years, and only then to the current year. A payment you meant "
-             "for this year may cover an old balance first. The calculator works out one tax year"
-             " at a time, so if you have older unpaid years, check each year separately."),
+             "for this year may cover an old balance first. List any older unpaid years in step"
+             " 2 so the calculator adds them to the amount to pay."),
             ("point",
              "The tax is due on January 1",
              "Real property tax falls due on the first day of January, and an unpaid tax stays "
