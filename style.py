@@ -1803,3 +1803,90 @@ CSS += """
 :root[data-theme="dark"] figure.chart img, :root[data-theme="dark"] figure.diagram img {
   filter: invert(1) hue-rotate(180deg) brightness(1.3) saturate(1.3); mix-blend-mode: screen; box-shadow: none; border-color: transparent; }
 """
+
+# ---- RPT Calculator upgrade (Butch 2026-12-01): Pateros, idle land, renewable energy, RA 12001 cap, earlier years ----
+CSS += """
+.rpt-form .check-line { display: flex; margin-top: 12px; align-items: flex-start; }
+.rpt-form .check-line input { flex: 0 0 auto; margin-top: 3px; }
+.rpt-btn { font: 600 .93em var(--font-body); color: var(--panel-ink); background: var(--bg); border: 1.5px solid var(--panel-ink);
+  border-radius: 10px; padding: 9px 16px; cursor: pointer; }
+.rpt-btn:hover { background: color-mix(in srgb, var(--panel-ink) 8%, var(--bg)); }
+.rpt-form .add-year { margin-top: 12px; }
+.rpt-form .year-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; align-items: end; max-width: 664px;
+  padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+.rpt-form .year-row input { width: 100%; box-sizing: border-box; }
+.rpt-form .y-remove { font: 600 .86em var(--font-body); color: var(--muted); background: none; border: 1.5px solid var(--line);
+  border-radius: 10px; cursor: pointer; }
+.rpt-form .y-remove:hover { color: var(--text); border-color: var(--muted); }
+.rpt-table [hidden] { display: none; }
+.rpt-form .y-remove { grid-column: 1 / -1; justify-self: start; margin-top: 8px; padding: 6px 12px; }
+.rpt-form .year-row select { width: 100%; }
+@media print {
+  body:has(.rpt-result) header.site, body:has(.rpt-result) footer.legal, body:has(.rpt-result) main > *:not(.rpt-result) { display: none !important; }
+  .rpt-result { border: 0; box-shadow: none; }
+}
+"""
+CSS += """
+.rpt-table.years th:first-child { min-width: 9em; }
+.rpt-table.years small { display: inline-block; white-space: normal; line-height: 1.35; }
+"""
+CSS += """
+.rpt-table.stmt th:first-child { min-width: 7.5em; }
+.rpt-table.stmt td:nth-child(2) { color: var(--muted); }
+.rpt-table.stmt tr.phase th { font-weight: 400; font-style: italic; color: var(--muted); padding-left: 1.2em; }
+"""
+CSS += """
+.rpt-result .hint { display: block; margin: 8px 0 0; font-size: .86em; color: var(--muted); text-align: left; }
+@media (max-width: 640px) {
+  .rpt-table.stmt { font-size: .8em; }
+  .rpt-table.stmt th, .rpt-table.stmt td { padding: 7px 5px; }
+  .rpt-table.stmt th:first-child { min-width: 6.2em; }
+}
+"""
+# step 5 as a schedule like a notice of delinquency (Butch 2026-12-01)
+CSS += """
+.rpt-form .year-head, .rpt-form .year-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, .9fr) 36px;
+  gap: 6px 8px; align-items: center; max-width: 664px; }
+.rpt-form .year-head { margin-top: 12px; font-weight: 600; font-size: .86em; color: var(--muted); }
+.rpt-form .year-row { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.rpt-form .year-row input, .rpt-form .year-row select { width: 100%; max-width: none; box-sizing: border-box; margin: 0;
+  font: 500 16px var(--font-body); padding: 0 8px; height: 42px; }
+.rpt-form .year-row input[type=text] { color: var(--text); background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; }
+.rpt-form .year-row input.bad { border-color: #c0392b; }
+.rpt-form .y-remove { grid-column: auto; justify-self: center; margin: 0; padding: 0; width: 34px; height: 34px; font-size: 1.2em; line-height: 1; }
+@media (max-width: 640px) {
+  .rpt-form .year-head, .rpt-form .year-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.05fr) minmax(0, 1fr) 30px; gap: 6px 5px; }
+  .rpt-form .year-row input, .rpt-form .year-row select { font-size: 15px; padding: 0 6px; height: 40px; }
+  .rpt-form .y-remove { width: 30px; height: 30px; }
+}
+"""
+CSS += """
+.rpt-form .year-row select { padding-right: 2px; }
+"""
+# step 5 with the built-in provincial rates: fixed lines of years, like the notice of delinquency (Butch 2026-12-01)
+CSS += """
+.rpt-form .bk-head, .rpt-form .bk-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 52px; gap: 0 8px;
+  align-items: center; max-width: 520px; }
+.rpt-form .bk-head { margin-top: 12px; padding-bottom: 6px; font-weight: 600; font-size: .86em; color: var(--muted); border-bottom: 1.5px solid var(--line); }
+.rpt-form .bk-row { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.rpt-form .bk-row label { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rpt-form .bk-row label small { display: block; font-weight: 400; font-size: .8em; color: var(--muted); }
+.rpt-form .bk-row input { width: 100%; max-width: none; height: 42px; padding: 0 10px; }
+.rpt-form .bk-row input::placeholder { color: var(--muted); opacity: .7; }
+.rpt-form .bk-now { border-bottom: 0; border-top: 1.5px solid var(--line); margin-top: 2px; }
+.rpt-form .bk-now input[readonly] { background: var(--line); }
+"""
+CSS += """
+.rpt-form .bk-old .bk-pen { grid-column: 2; margin-top: 6px; width: 100%; height: 42px; padding: 0 10px; }
+"""
+CSS += """
+.rpt-form .bk-pen-label { margin-top: 6px; font-size: .8em; color: var(--muted); line-height: 1.3; }
+"""
+CSS += """
+.rpt-form input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.rpt-form input[type=number]::-webkit-outer-spin-button, .rpt-form input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+"""
+CSS += """
+/* S (same) / B (break) beside each fixed year box of the RPT calculator */
+.rpt-form .bk-row select.bk-mode { width: 100%; max-width: none; height: 42px; padding: 0 4px; text-align: center; font-weight: 700; }
+"""

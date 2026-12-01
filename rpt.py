@@ -16,7 +16,14 @@ National rules, Republic Act No. 7160 (Local Government Code of 1991):
             equally by all barangays of the city).
 - Sec. 272: SEF to the local school boards; in provinces, split equally between the
             provincial and municipal school boards.
+- Sec. 236: optional additional tax on idle lands, up to 5% of assessed value (province, city or Metro Manila municipality).
+- Sec. 271(c): Metro Manila municipality: MMDA 35%, municipality 35%, barangays 30% (15% + 15%).
+- Sec. 273: idle land tax to the general fund of the province or city; in a Metro Manila municipality, half to the
+            MMDA and half to the municipality. Sec. 251's discount covers only the basic tax and the SEF.
 RA 12001 (2024), Sec. 29: first-year increase after a new schedule of market values capped at 6%.
+RA 9513 (2008), Sec. 15(c): realty taxes on a registered renewable energy developer's equipment, machinery and civil
+works capped at 1.5% of original cost less depreciation; the built-in code's Sec. 41 sets basic 1% and SEF 0.5%.
+Upgrade of 2026-12-01 from Butch's Doc "RPT Calculator Provincial, City Metro Manila & Multi-Year Delinquency Upgrades".
 
 Quezon Province, Provincial Ordinance No. 2022-010 (Revised Revenue Code of 2022), from Butch's Drive:
 - Sec. 25 assessment levels; Sec. 39 basic 1%; Sec. 40 SEF 1%; Sec. 43 four equal installments;
@@ -35,7 +42,7 @@ import tags as t
 from tags import Raw
 
 RPT_URL = "/tools/rpt-calculator/"
-RPT_CHECKED = "November 2026"
+RPT_CHECKED = "December 2026"
 RPT_GUIDE_URL = "/blog/how-to-use-the-rpt-calculator/"  # step-by-step guide post (Butch 2026-11-11)
 
 # Built-in provincial revenue code of 2022, Sec. 25 (levels in %; building brackets: [up to market value, level])
@@ -86,6 +93,57 @@ RPT_SCRIPT = r"""
     return 0;
   }
   var lastLgu = null, lastLevelKey = null;
+  // years of the built-in province's general revisions, as listed on its notice of delinquency (Butch 2026-12-01),
+  // then one line for each year from 2020; 2020 and 2021 phase in 35% and 70% of the increase
+  var BRACKETS = [[1985, 1991], [1992, 1993], [1994, 1996], [1997, 2002], [2003, 2019]];
+  var PHASE = { 2020: 35, 2021: 70 };
+  var bkYear = null;
+  function buildBrackets(year) {
+    if (year === bkYear) return;
+    bkYear = year;
+    var keep = {}, keepMode = {};
+    Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-av'), function (i) { keep[i.dataset.y1 + '-' + i.dataset.y2] = i.value; });
+    Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-mode'), function (m) { keepMode[m.dataset.k] = m.value; });
+    var rows = BRACKETS.filter(function (b) { return b[1] < year; });
+    for (var y = 2020; y < year; y++) rows.push([y, y]);
+    var list = $('bk-list'); list.innerHTML = '';
+    rows.forEach(function (r, i) {
+      var row = document.createElement('div'); row.className = 'bk-row';
+      var lab = document.createElement('label'); lab.htmlFor = 'bk' + i;
+      lab.textContent = r[0] === r[1] ? String(r[0]) : r[0] + '-' + r[1];
+      if (PHASE[r[0]] && r[0] === r[1]) { var sm = document.createElement('small'); sm.textContent = PHASE[r[0]] + '% of the increase'; lab.appendChild(sm); }
+      var inp = document.createElement('input');
+      inp.type = 'number'; inp.id = 'bk' + i; inp.className = 'bk-av'; inp.step = 'any'; inp.min = '0'; inp.inputMode = 'decimal';
+      inp.placeholder = 'amount'; inp.dataset.y1 = r[0]; inp.dataset.y2 = r[1];
+      inp.value = keep[r[0] + '-' + r[1]] || '';
+      // S = same: a blank box follows the amount above it; B = break: the amounts above stop here, so a blank box
+      // and the blank boxes after it are not owed (Butch 2026-12-01: to see only 1985-1991, type 580 and pick B)
+      var sel = document.createElement('select'); sel.className = 'bk-mode'; sel.dataset.k = r[0] + '-' + r[1];
+      sel.setAttribute('aria-label', 'Same or break, ' + lab.firstChild.textContent);
+      [['s', 'S'], ['b', 'B']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
+      sel.value = keepMode[r[0] + '-' + r[1]] || 's';
+      row.appendChild(lab); row.appendChild(inp); row.appendChild(sel);
+      if (r[1] < 1992) {  // before RA 7160 took effect: PD 464 rules
+        var sm2 = document.createElement('small'); sm2.textContent = 'PD 464: 2% a month, up to 24%'; lab.appendChild(sm2);
+      }
+      list.appendChild(row);
+    });
+    $('bk-now-label').textContent = year + ' (this year)';
+  }
+
+  // the amount each fixed line carries: a typed amount, or with S the amount above it; B breaks the chain, so
+  // after a typed amount with B (or at a blank B box) nothing is carried down until a new amount is typed
+  function bkChain() {
+    var above = 0, out = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-row'), function (row) {
+      var inp = row.querySelector('.bk-av'), brk = row.querySelector('.bk-mode').value === 'b';
+      var typed = parseFloat(String(inp.value).replace(/,/g, '')) || 0;
+      if (typed > 0) above = typed; else if (brk) above = 0;
+      out.push({ inp: inp, av: above });
+      if (brk) above = 0;
+    });
+    return { rows: out, last: above };
+  }
 
   var rolledNote = '';
   function calc() {
@@ -97,9 +155,16 @@ RPT_SCRIPT = r"""
       [1, 2, 3, 4].forEach(function (q) { $('qs' + q).value = 'now'; });
       rolledNote = 'Tax year ' + y0 + ' is fully paid, so this shows the next payment: tax year ' + (y0 + 1) + '.';
     }
-    var lgu = f.lgu.value, city = lgu === 'city', qz = lgu === 'prov';
-    if (lgu !== lastLgu) { $('basic-rate').value = city ? '2' : '1'; lastLgu = lgu; }
-    $('brgy-count-row').hidden = !city;
+    var lgu = f.lgu.value, city = lgu === 'city', mm = lgu === 'mm', qz = lgu === 'prov', upTo2 = city || mm;
+    if (lgu !== lastLgu) {
+      $('basic-rate').value = upTo2 ? '2' : '1';
+      $('idle-rate').value = upTo2 ? '5' : '3';  // built-in provincial code Sec. 52: 3%; RA 7160 Sec. 236 ceiling: 5%
+      lastLgu = lgu;
+    }
+    $('brgy-count-row').hidden = !upTo2;
+    $('brgy-count-label').firstChild.textContent = mm ? 'Number of barangays in the municipality (optional)' : 'Number of barangays in the city (optional)';
+    var idleOn = $('idle').checked, reOn = $('re').checked, capOn = $('cap6').checked;
+    $('idle-row').hidden = !idleOn; $('prev-row').hidden = !capOn;
     var useMv = f.basis.value === 'mv';
     $('mv-rows').hidden = !useMv; $('av-row').hidden = useMv;
     $('prov-class').hidden = !(useMv && qz);
@@ -109,8 +174,38 @@ RPT_SCRIPT = r"""
       if (key !== lastLevelKey) { $('level').value = provLevel(mv); lastLevelKey = key; }
     }
     var av = useMv ? r2(mv * Math.min(num('level'), 100) / 100) : num('av');
-    var bRate = Math.min(num('basic-rate'), city ? 2 : 1), sRate = Math.min(num('sef-rate'), 1);
-    var basic = r2(av * bRate / 100), sef = r2(av * sRate / 100);
+    // built-in rates: this year's box in step 2 wins; left blank, it follows the amount above it, like every other
+    // box (Butch 2026-12-01); with nothing typed in step 2, the assessed value in step 3 is used
+    var avFrom = '';
+    if (qz) {
+      buildBrackets(Math.floor(num('taxyear')) || ph.getUTCFullYear());
+      var lastAbove = bkChain().last;
+      var nowTyped = parseFloat($('bk-now').value) || 0;
+      if (nowTyped > 0) { av = nowTyped; avFrom = 'step5'; }
+      else if (lastAbove > 0) { av = lastAbove; avFrom = 'above'; }
+      $('bk-now').placeholder = lastAbove > 0 ? 'same, ' + lastAbove.toLocaleString('en-PH') : 'from step 3';
+      // step 3 shows the same assessed value as this year in step 2 (Butch 2026-12-01)
+      var avBox = $('av');
+      if (avFrom) { if (document.activeElement !== avBox) avBox.value = av; avBox.dataset.synced = '1'; }
+      else if (avBox.dataset.synced) { avBox.value = ''; delete avBox.dataset.synced; if (!useMv) av = 0; }
+    } else if ($('av').dataset.synced) { delete $('av').dataset.synced; }
+    var bRate = Math.min(num('basic-rate'), upTo2 ? 2 : 1), sRate = Math.min(num('sef-rate'), 1);
+    // renewable energy equipment (built-in provincial code Sec. 41, under RA 9513 Sec. 15(c)): basic 1%, SEF 0.5%
+    if (reOn) { bRate = Math.min(bRate, 1); sRate = Math.min(sRate, 0.5); }
+    var iRate = idleOn ? Math.min(num('idle-rate'), 5) : 0;
+    var rates = { b: bRate, s: sRate, i: iRate };
+    var basic = r2(av * bRate / 100), sef = r2(av * sRate / 100), idle = r2(av * iRate / 100);
+    // RA 12001 Sec. 29: in the first year of a new schedule of market values, the increase is at most 6%
+    var capNote = '';
+    if (capOn && num('prev-tax') > 0) {
+      var cap = r2(num('prev-tax') * 1.06), full = r2(basic + sef);
+      if (full > cap) {
+        var fct = cap / full;
+        basic = r2(basic * fct); sef = r2(cap - basic);
+        capNote = 'RA 12001 cap: this year\'s basic tax and SEF are held to ' + peso(cap) + ' (last year\'s ' + peso(num('prev-tax')) +
+          ' plus 6%) instead of ' + peso(full) + ', so you save ' + peso(r2(full - cap)) + ' for the year.';
+      } else capNote = 'RA 12001 cap: this year\'s basic tax and SEF (' + peso(full) + ') are within 6% of last year\'s, so the cap does not change them.';
+    }
 
     // payment date and tax year
     $('disc-row').hidden = qz; $('prov-disc').hidden = !qz;
@@ -129,27 +224,40 @@ RPT_SCRIPT = r"""
     // Shown on a tax clearance: 2024 Q1-Q2 paid Mar 11, 2025 with no penalty.
     var amnestyPay = payNum >= 20240705 && payNum <= 20260705;
     var dueOf = function (k) { return year * 10000 + (DUE[k][0] + 1) * 100 + DUE[k][1]; };
-    var amnestyQ = function (k) { return amnestyPay && dueOf(k) < 20240705; };
+    var amnestyQ = function (k, y) { return amnestyPay && (y || year) * 10000 + (DUE[k][0] + 1) * 100 + DUE[k][1] < 20240705; };
+    // months of interest for quarter k of year y paid on the target date, at most 36 (Sec. 255):
+    // - rates you type in: 2% for each month or part of a month after that quarter's own deadline;
+    // - built-in provincial rates, EARLIER years: counted from January of their year, the month of payment included,
+    //   as on a municipal treasurer's Notice of Delinquency (Butch 2026-12-01): paid Dec 1, 2026, 2025 carries 48%,
+    //   2024 and older 72%
+    var LATE_RULE = qz ? 'january' : 'quarter';
+    // this year's quarters always count from their own deadline, so the Quarter by quarter table shows how each one
+    // was computed (Butch 2026-12-01: paid Dec 1, Q1 +18%, Q2 +12%, Q3 +6%, Q4 on time -10%); earlier years keep the
+    // notice's count from January
+    var monthsLate = function (y, k, own) {
+      var start = (own || LATE_RULE === 'quarter') ? y * 12 + DUE[k][0] : y * 12 - 1;
+      return Math.min(Math.max(payIdx - start, 1), 36);
+    };
     for (var q = 0; q < 4; q++) {
       var dueNum = year * 10000 + (DUE[q][0] + 1) * 100 + DUE[q][1];
-      var b = part(basic, q), s = part(sef, q);
+      var b = part(basic, q), s = part(sef, q), il = part(idle, q);
       var st = $('qs' + (q + 1)).value;  // now = paying now, paid = paid already, later = not paying now
       var past = payNum > dueNum, months = 0, amnesty = false;
       if (st === 'later') fullYear = false;
       if (st === 'now') anyNow = true;
       if (st === 'now' && past && amnestyQ(q)) { amnesty = true; amnestyNow.push('Q' + (q + 1)); }
       else if (st === 'now' && past) {  // late: every month or part of a month after the due date counts, up to 36
-        months = Math.max(payIdx - (year * 12 + DUE[q][0]), 1);
-        months = Math.min(months, 36);
+        months = monthsLate(year, q, true);
         anyLate = true; lateNow.push('Q' + (q + 1));
       }
       if (st === 'later' && past) unpaidLate.push('Q' + (q + 1));
-      quarters.push({ q: q + 1, due: MONTHS[DUE[q][0]] + ' ' + DUE[q][1], b: b, s: s, months: months, st: st, past: past, amnesty: amnesty });
+      quarters.push({ q: q + 1, due: MONTHS[DUE[q][0]] + ' ' + DUE[q][1], b: b, s: s, i: il, months: months, st: st, past: past, amnesty: amnesty });
     }
     // discount: only for quarters paid now on or before their due date, and only when the property has no
-    // delinquency: no unpaid earlier year and no quarter of this year past due before this payment. With the built-in
-    // provincial rates, late quarters settled in this same payment do not block it (official receipt, 2026-11-28)
-    var delinquent = !priorClear || (anyLate && !qz) || unpaidLate.length > 0;
+    // delinquency: no unpaid earlier year and no quarter of this year past due, even when it is settled in this same
+    // payment (built-in code Sec. 44, last line: "only ... to properties without any delinquency"; Butch 2026-12-01
+    // chose this over the office practice on the notice and the Nov 3 receipt, which gave Q4 the 10%)
+    var delinquent = !priorClear || anyLate || unpaidLate.length > 0;
     var disc = 0, discNote = '';
     if (!delinquent) {
       if (qz) {
@@ -159,73 +267,225 @@ RPT_SCRIPT = r"""
         else { disc = 10; discNote = 'paid on or before the quarterly deadlines'; }
       } else { disc = Math.min(num('disc'), 20); discNote = 'paid on time'; }
     }
-    var tb = 0, ts = 0, bInt = 0, sInt = 0, bDisc = 0, sDisc = 0;
+    var tb = 0, ts = 0, ti = 0, bInt = 0, sInt = 0, iInt = 0, bDisc = 0, sDisc = 0;
     var qbody = $('q-body'); qbody.innerHTML = '';
-    quarters.forEach(function (x) {
-      var cells;
-      if (x.st !== 'now') {
-        var lbl = x.st === 'paid' ? 'paid' : x.past ? 'unpaid, late' : 'not now';
-        cells = ['Q' + x.q + ', due ' + x.due, lbl, peso(r2(x.b + x.s)), '—', '—'];
-      } else {
-        var bAdj, sAdj, label;
-        // keep centavos unrounded until the totals, so 15% of ₱500 is exactly ₱75 (not ₱75.04 from rounding each part)
-        if (x.amnesty) { bAdj = 0; sAdj = 0; label = 'amnesty, no interest'; }
-        else if (x.months) { bAdj = x.b * x.months * 2 / 100; sAdj = x.s * x.months * 2 / 100; label = x.months + ' mo late +' + (x.months * 2) + '%'; }
-        else { bAdj = -x.b * disc / 100; sAdj = -x.s * disc / 100; label = disc ? 'on time −' + disc + '%' : 'on time, no discount'; }
-        tb = r2(tb + x.b); ts = r2(ts + x.s);
-        if (bAdj > 0) { bInt += bAdj; sInt += sAdj; } else { bDisc -= bAdj; sDisc -= sAdj; }
-        cells = ['Q' + x.q + ', due ' + x.due, label, peso(r2(x.b + x.s)), peso(r2(bAdj + sAdj)), peso(r2(x.b + x.s + bAdj + sAdj))];
-      }
+    var addRow = function (body, cells, cls) {
       var tr = document.createElement('tr');
-      if (x.st !== 'now') tr.className = 'not-now';
+      if (cls) tr.className = cls;
       cells.forEach(function (c, i) {
         var td = document.createElement(i === 0 ? 'th' : 'td'); td.textContent = c; if (i === 0) td.scope = 'row'; tr.appendChild(td); });
-      qbody.appendChild(tr);
+      body.appendChild(tr);
+    };
+    quarters.forEach(function (x) {
+      var cells, tax = r2(x.b + x.s + x.i);
+      if (x.st !== 'now') {
+        var lbl = x.st === 'paid' ? 'paid' : x.past ? 'unpaid, late' : 'not now';
+        cells = ['Q' + x.q + ', due ' + x.due, lbl, peso(tax), '—', '—'];
+      } else {
+        var bAdj, sAdj, iAdj = 0, label;
+        // keep centavos unrounded until the totals, so 15% of ₱500 is exactly ₱75 (not ₱75.04 from rounding each part)
+        if (x.amnesty) { bAdj = 0; sAdj = 0; label = 'amnesty, no interest'; }
+        else if (x.months) {
+          bAdj = x.b * x.months * 2 / 100; sAdj = x.s * x.months * 2 / 100; iAdj = x.i * x.months * 2 / 100;
+          label = x.months + ' mo late +' + (x.months * 2) + '%';
+        }
+        // the discount is only for the basic tax and the SEF (Sec. 251), never for the idle land tax
+        else { bAdj = -x.b * disc / 100; sAdj = -x.s * disc / 100; label = disc ? 'on time −' + disc + '%' : 'on time, no discount'; }
+        tb = r2(tb + x.b); ts = r2(ts + x.s); ti = r2(ti + x.i);
+        if (bAdj > 0) { bInt += bAdj; sInt += sAdj; iInt += iAdj; } else { bDisc -= bAdj; sDisc -= sAdj; }
+        cells = ['Q' + x.q + ', due ' + x.due, label, peso(tax), peso(r2(bAdj + sAdj + iAdj)), peso(r2(tax + bAdj + sAdj + iAdj))];
+      }
+      addRow(qbody, cells, x.st !== 'now' ? 'not-now' : '');
     });
     // as on official receipts (AF 56 and a tax clearance, 2026-11-28): each fund's interest and each fund's discount is
     // worked on its own and rounded once, e.g. 16% of ₱200.15 = ₱32.02 basic and ₱32.02 SEF
-    var tbAdj = r2(r2(bInt) - r2(bDisc)), tsAdj = r2(r2(sInt) - r2(sDisc));
-    var bDue = r2(tb + tbAdj), sDue = r2(ts + tsAdj);
+    var tbAdj = r2(r2(bInt) - r2(bDisc)), tsAdj = r2(r2(sInt) - r2(sDisc)), tiAdj = r2(iInt);
+    var bDue = r2(tb + tbAdj), sDue = r2(ts + tsAdj), iDue = r2(ti + tiAdj);
+
+    // earlier unpaid years (optional): each year's four quarters, all late, with interest up to 36 months (Sec. 255)
+    var yrs = [], yNote = [], pre92 = false;
+    // read the schedule: "2003-2019" or "2020" in Years; a blank assessed value means the line above; a phase-in
+    // line taxes the value of the line above plus 35% or 70% of the increase (2020: 16,540 + 35% of 2,660 = 17,471)
+    var lines = [];
+    // built-in provincial rates: twelve fixed lines with the years of the province's general revisions, as on its
+    // notice of delinquency; only the assessed values are typed (blank = nothing owed for those years)
+    $('bk-part').hidden = !qz; $('free-part').hidden = qz;
+    if (qz) {
+      buildBrackets(year);
+      // a blank box follows the amount written above it, as on the notice (Butch 2026-12-01); boxes above the
+      // first amount stay out (those years are paid)
+      bkChain().rows.forEach(function (c) {
+        var inp = c.inp, a1 = +inp.dataset.y1, a2 = +inp.dataset.y2, above = c.av;
+        inp.placeholder = above ? 'same, ' + above.toLocaleString('en-PH') : 'amount';
+        lines.push({ y: a1, y2: a2, av: above, ph: PHASE[a1] && a1 === a2 ? PHASE[a1] : 100, fixed: true });
+      });
+    }
+    if (!qz) Array.prototype.forEach.call(document.querySelectorAll('#years-list .year-row'), function (row) {
+      var mt = String(row.querySelector('.y-years').value).match(/^\s*(\d{4})\s*(?:(?:-|–|—|to)\s*(\d{4}))?\s*$/i);
+      row.querySelector('.y-years').classList.toggle('bad', !!row.querySelector('.y-years').value.trim() && !mt);
+      if (!mt) return;
+      var a1 = +mt[1], a2 = mt[2] ? +mt[2] : a1;
+      if (a2 < a1) { var tmp = a1; a1 = a2; a2 = tmp; }
+      lines.push({ y: a1, y2: a2, av: parseFloat(String(row.querySelector('.y-av').value).replace(/,/g, '')) || 0,
+                   ph: parseFloat(row.querySelector('.y-phase').value) || 100 });
+    });
+    lines.sort(function (a, b) { return a.y - b.y; });
+    // the value before the revision is the last different assessed value above, so 2020 (35%) and 2021 (70%)
+    // at ₱19,200 both phase in from ₱16,540
+    var prevAv = 0, baseAv = 0;
+    lines.forEach(function (ln) {
+      if (ln.fixed && !(ln.av > 0)) return;  // a blank fixed line: those years are paid
+      var y = ln.y, y2 = ln.y2, yav = ln.av > 0 ? ln.av : prevAv;
+      if (yav !== prevAv) baseAv = prevAv;
+      var old = baseAv;
+      prevAv = yav;
+      if (!(y >= 1974) || !(yav > 0)) return;
+      if (y2 >= year) { yNote.push(y2 > y ? y + '-' + y2 : y); return; }
+      if (y < 1992) pre92 = true;
+      var ph_ = ln.ph;
+      var shown = yav;
+      if (ph_ < 100 && old > 0 && yav > old) yav = r2(old + (yav - old) * ph_ / 100);
+      // a phased-in year is worked as two lines, as on the notice of delinquency: the tax on the old value, and
+      // the tax on the part of the increase, each with its own interest rounded per fund
+      var pieces = yav !== shown ? [old, r2(yav - old)] : [yav];
+      var yb = 0, ys = 0, yi = 0, ybI = 0, ysI = 0, yiI = 0, pcts = [], amn = 0, qLabels = [], plist = [];
+      pieces.forEach(function (pv, pi) {
+        var pb = r2(pv * bRate / 100), ps = r2(pv * sRate / 100), pil = r2(pv * iRate / 100), bI = 0, sI = 0, iI = 0;
+        var tB = 0, tS = 0, tI = 0;
+        for (var yy = y; yy <= y2; yy++) {
+          yb = r2(yb + pb); ys = r2(ys + ps); yi = r2(yi + pil);
+          tB = r2(tB + pb); tS = r2(tS + ps); tI = r2(tI + pil);
+          for (var k = 0; k < 4; k++) {
+            if (amnestyQ(k, yy)) { if (!pi) amn++; continue; }
+            var m = monthsLate(yy, k);
+            // years before 1992 fell under PD 464 (Real Property Tax Code), Sec. 66: 2% a month, at most 24%
+            if (yy < 1992) m = Math.min(m, 12);
+            bI += part(pb, k) * m * 2 / 100; sI += part(ps, k) * m * 2 / 100; iI += part(pil, k) * m * 2 / 100;
+            if (!pi) { pcts.push(m * 2); if (y2 === y) qLabels.push('Q' + (k + 1) + ' ' + (m * 2) + '%'); }
+          }
+        }
+        ybI = r2(ybI + r2(bI)); ysI = r2(ysI + r2(sI)); yiI = r2(yiI + r2(iI));
+        plist.push({ av: pv, b: tB, s: tS, i: tI, bI: r2(bI), sI: r2(sI), iI: r2(iI) });
+      });
+      var n = y2 - y + 1, rate;
+      var lo = Math.min.apply(null, pcts), hi = Math.max.apply(null, pcts);
+      if (!pcts.length) rate = 'amnesty, no interest';
+      else if (lo === hi) rate = 'interest ' + hi + '%' + (hi === 72 ? ' (36-month cap)' : hi === 24 && y2 < 1992 ? ' (PD 464 cap)' : '') + (amn ? ' on the quarters outside the amnesty' : '');
+      else if (n === 1) rate = (amn ? 'Q1-Q' + amn + ' amnesty; ' : '') + qLabels.join(', ');
+      else rate = 'interest from ' + lo + '% to ' + hi + '%';
+      if (yav !== shown) rate = 'phase-in ' + ph_ + '% of the increase; ' + rate;
+      yrs.push({ y: y, label: n > 1 ? y + '-' + y2 : String(y), n: n, av: yav, shown: shown, ph: ph_, pieces: plist, b: yb, s: ys, i: yi, bI: ybI, sI: ysI, iI: yiI, rate: rate });
+    });
+    yrs.sort(function (a, b) { return a.y - b.y; });
+    // Statement of account, laid out like a treasurer's notice of delinquency: one line per year or range of years,
+    // a separate line for the phased-in part of an increase, then this year's unpaid quarters grouped by their rate
+    var st = [], tot = { b: 0, s: 0, i: 0, p: 0 };
+    var stLine = function (years, avTxt, b, s_, i_, pen) {
+      st.push([years, avTxt, b, s_, i_, pen, r2(b + s_ + i_ + pen)]);
+      tot.b = r2(tot.b + b); tot.s = r2(tot.s + s_); tot.i = r2(tot.i + i_); tot.p = r2(tot.p + pen);
+    };
+    yrs.forEach(function (r) {
+      bDue = r2(bDue + r.b + r.bI); sDue = r2(sDue + r.s + r.sI); iDue = r2(iDue + r.i + r.iI);
+      r.pieces.forEach(function (pc, pi) {
+        var yl = pi ? r.ph + '% of the increase' : r.label;
+        stLine(yl, pi ? '' : peso(r.shown).slice(1), pc.b, pc.s, pc.i, r2(pc.bI + pc.sI + pc.iI));
+      });
+    });
+    // this year: quarters paid now, grouped when they carry the same rate (e.g. "Q1-Q3" at 24% and "Q4" at -10%)
+    var groups = [];
+    quarters.forEach(function (x) {
+      if (x.st !== 'now' || !(av > 0)) return;  // no assessed value for this year (e.g. B picked above): no lines
+      var key = x.amnesty ? 'a' : x.months ? 'm' + x.months : 'd';
+      var g = groups.length && groups[groups.length - 1].key === key ? groups[groups.length - 1] : null;
+      if (!g) { g = { key: key, q1: x.q, q2: x.q, b: 0, s: 0, i: 0, bA: 0, sA: 0, iA: 0 }; groups.push(g); }
+      g.q2 = x.q; g.b = r2(g.b + x.b); g.s = r2(g.s + x.s); g.i = r2(g.i + x.i);
+      if (x.amnesty) return;
+      if (x.months) { g.bA += x.b * x.months * 2 / 100; g.sA += x.s * x.months * 2 / 100; g.iA += x.i * x.months * 2 / 100; }
+      else { g.bA -= x.b * disc / 100; g.sA -= x.s * disc / 100; }
+    });
+    var ord = ['1st', '2nd', '3rd', '4th'];
+    groups.forEach(function (g, gi) {
+      var ql = g.q1 === 1 && g.q2 === 4 ? '' : g.q1 === g.q2 ? ', ' + ord[g.q1 - 1] + ' qtr' : ', ' + ord[g.q1 - 1] + '-' + ord[g.q2 - 1] + ' qtr';
+      stLine(year + ql, gi ? '' : peso(av).slice(1), g.b, g.s, g.i, r2(r2(g.bA) + r2(g.sA) + r2(g.iA)));
+    });
+    var sbody = $('stmt-body'); sbody.innerHTML = '';
+    var money = function (n) { var t = Math.abs(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return n < 0 ? '(' + t + ')' : t; };
+    st.forEach(function (l) {
+      var tr = document.createElement('tr');
+      [l[0], l[1], money(l[2]), money(l[3]), money(l[4]), money(l[5]), money(l[6])].forEach(function (c, i) {
+        var td = document.createElement(i === 0 ? 'th' : 'td'); td.textContent = c; if (i === 0) td.scope = 'row';
+        if (i === 4) td.className = 'idle-col';
+        tr.appendChild(td);
+      });
+      if (/increase$/.test(l[0])) tr.className = 'phase';
+      sbody.appendChild(tr);
+    });
+    $('st-b').textContent = money(tot.b); $('st-s').textContent = money(tot.s); $('st-i').textContent = money(tot.i);
+    $('st-p').textContent = money(tot.p); $('st-t').textContent = money(r2(tot.b + tot.s + tot.i + tot.p));
+    $('stmt-out').hidden = !st.length;
     var onTimeNow = quarters.some(function (x) { return x.st === 'now' && !x.past; });
     var adjLabel = anyLate ? (disc && onTimeNow ? 'Interest less discount' : 'Interest') : disc ? 'Discount (' + disc + '%, ' + discNote + ')' : 'Discount';
     var notes = [];
     if (rolledNote) notes.push(rolledNote);
+    if (capNote) notes.push(capNote);
+    if (avFrom === 'above') notes.push('This year\'s assessed value, ' + peso(av) + ', follows the last amount in step 2, the same as in step 3.');
+    if (pre92) notes.push('Years before 1992 fell under the old Real Property Tax Code (PD 464), before RA 7160 took effect: its penalty is 2% a month, up to 24% of the tax (Sec. 66), so the calculator charges those years at most 24%.');
+    if (yNote.length) notes.push('Earlier years must come before tax year ' + year + ', so ' + yNote.join(', ') + (yNote.length > 1 ? ' are' : ' is') + ' left out.');
+    if (yrs.length) notes.push('The amount to pay includes ' + yrs.length + ' earlier year' + (yrs.length > 1 ? 's' : '') + ' (see "Statement of account" below). The treasurer applies a payment to the oldest year first (Sec. 250).');
+    if (idleOn) notes.push('The idle land tax of ' + iRate + '% is added. It gets interest when late, but no discount, because the discount is only for the basic tax and the SEF (Sec. 251).');
     if (unpaidLate.length) notes.push(unpaidLate.join(', ') + ' of this year ' + (unpaidLate.length > 1 ? 'are' : 'is') + ' past due and unpaid. The treasurer applies any payment to the oldest unpaid tax first (Sec. 250), so this payment would go there first.');
     if (amnestyNow.length) notes.push(amnestyNow.join(', ') + ' of ' + year + (amnestyNow.length > 1 ? ' were' : ' was') + ' unpaid before RA 12001 took effect on July 5, 2024, and this payment is within the two-year amnesty, so ' + (amnestyNow.length > 1 ? 'they carry' : 'it carries') + ' no interest (Sec. 30). The tax itself is still paid.');
-    if (anyLate) notes.push('Interest is added because ' + lateNow.join(', ') + (lateNow.length > 1 ? ' are' : ' is') + ' marked "Unpaid" and past the due date: 2% for each month or part of a month after each quarter\'s deadline.' + ' If you already paid ' + (lateNow.length > 1 ? 'them' : 'it') + ', set ' + (lateNow.length > 1 ? 'them' : 'it') + ' to "Paid" in step 4.');
+    if (anyLate) notes.push('Interest is added because ' + lateNow.join(', ') + (lateNow.length > 1 ? ' are' : ' is') + ' marked "Unpaid" and past the due date: 2% for each month or part of a month ' +
+      'after each quarter\'s deadline, the month of payment included' + (qz && yrs.length ? '; earlier years count from January of their year, as on a notice of delinquency.' : '.') + ' If you already paid ' + (lateNow.length > 1 ? 'them' : 'it') + ', set ' + (lateNow.length > 1 ? 'them' : 'it') + ' to "Paid" in step 5.');
     if (onTimeNow && delinquent) {
       var isAre = function (l) { return l.join(', ') + (l.length > 1 ? ' are' : ' is'); };
       var why = !priorClear ? 'an earlier year is unpaid' : anyLate ? isAre(lateNow) + ' paid late' : isAre(unpaidLate) + ' unpaid';
       notes.push('No discount, because ' + why + '. The discount is only for properties without any delinquency.');
     }
+    if (!(av > 0) && !yrs.length) notes = ['Type the assessed value in step 3 (or in step 2 for the years due) to see the tax.'];
     $('out-note').textContent = notes.join(' ');
 
     $('out-av').textContent = peso(av);
-    $('t-basic').textContent = peso(tb); $('t-sef').textContent = peso(ts); $('t-tax').textContent = peso(r2(tb + ts));
+    Array.prototype.forEach.call(document.querySelectorAll('.idle-col'), function (c) { c.hidden = !idleOn; });
+    $('t-basic').textContent = peso(tb); $('t-sef').textContent = peso(ts); $('t-idle').textContent = peso(ti); $('t-tax').textContent = peso(r2(tb + ts + ti));
     $('t-adj-label').textContent = adjLabel;
-    $('t-badj').textContent = peso(tbAdj); $('t-sadj').textContent = peso(tsAdj); $('t-adj').textContent = peso(r2(tbAdj + tsAdj));
-    $('t-bdue').textContent = peso(bDue); $('t-sdue').textContent = peso(sDue); $('t-due').textContent = peso(r2(bDue + sDue));
-    $('out-due').textContent = peso(r2(bDue + sDue));
-    $('out-when').textContent = 'Tax year ' + year + ' (whole year ' + peso(r2(basic + sef)) + '), target date of payment ' + MONTHS[pd[1] - 1] + ' ' + pd[2] + ', ' + pd[0];
+    $('t-badj').textContent = peso(tbAdj); $('t-sadj').textContent = peso(tsAdj); $('t-iadj').textContent = peso(tiAdj); $('t-adj').textContent = peso(r2(tbAdj + tsAdj + tiAdj));
+    var tbd = r2(tb + tbAdj), tsd = r2(ts + tsAdj), tid = r2(ti + tiAdj);
+    $('t-bdue').textContent = peso(tbd); $('t-sdue').textContent = peso(tsd); $('t-idue').textContent = peso(tid); $('t-due').textContent = peso(r2(tbd + tsd + tid));
+    $('out-due').textContent = peso(r2(bDue + sDue + iDue));
+    $('out-when').textContent = 'Tax year ' + year + ' (whole year ' + peso(r2(basic + sef + idle)) + '), target date of payment ' + MONTHS[pd[1] - 1] + ' ' + pd[2] + ', ' + pd[0];
 
     var rows = [], sum = 0;
     function add(who, base, pct, note) { var a = r2(base * pct / 100); sum = r2(sum + a); rows.push([who, pct + '%', a, note || '']); }
+    var n = Math.floor(num('brgy-count'));
+    var allBrgys = function (where) {
+      var pool = r2(bDue * 15 / 100);
+      add('All barangays of the ' + where + ', shared equally', bDue, 15, n > 0 ? peso(r2(pool / n)) + ' each for ' + n + ' barangays' : 'enter the number of barangays to see each one');
+    };
+    // Sec. 271 (basic tax with its interest), Sec. 272 (SEF) and Sec. 273 (idle land tax)
     if (city) {
       add('City general fund', bDue, 70);
       add('Barangay where the property is', bDue, 15, 'half of the 30% barangay share');
-      var n = Math.floor(num('brgy-count'));
-      var pool = r2(bDue * 15 / 100);
-      add('All barangays of the city, shared equally', bDue, 15, n > 0 ? peso(r2(pool / n)) + ' each for ' + n + ' barangays' : 'enter the number of barangays to see each one');
+      allBrgys('city');
       rows.push(['City school board', '100%', sDue, 'all of the SEF']); sum = r2(sum + sDue);
+      if (idleOn) { rows.push(['City general fund (idle land tax)', '100%', iDue, 'Sec. 273']); sum = r2(sum + iDue); }
+    } else if (mm) {
+      add('Metro Manila Development Authority', bDue, 35);
+      add('Municipality general fund', bDue, 35);
+      add('Barangay where the property is', bDue, 15, 'half of the 30% barangay share');
+      allBrgys('municipality');
+      rows.push(['Municipal school board', '100%', sDue, 'all of the SEF']); sum = r2(sum + sDue);
+      if (idleOn) { add('Metro Manila Development Authority (idle land tax)', iDue, 50); add('Municipality general fund (idle land tax)', iDue, 50); }
     } else {
       add('Province general fund', bDue, 35);
       add('Municipality general fund', bDue, 40);
       add('Barangay where the property is', bDue, 25);
       add('Provincial school board (SEF)', sDue, 50);
       add('Municipal school board (SEF)', sDue, 50);
+      if (idleOn) { rows.push(['Province general fund (idle land tax)', '100%', iDue, 'Sec. 273']); sum = r2(sum + iDue); }
     }
     // keep the total exact: put any one-centavo rounding difference on the largest share
-    var total = r2(bDue + sDue), diff = r2(total - sum);
+    var total = r2(bDue + sDue + iDue), diff = r2(total - sum);
     if (diff !== 0) { var big = 0; rows.forEach(function (r, i) { if (r[2] > rows[big][2]) big = i; }); rows[big][2] = r2(rows[big][2] + diff); }
     var body = $('share-body'); body.innerHTML = '';
     rows.forEach(function (r) {
@@ -236,13 +496,39 @@ RPT_SCRIPT = r"""
     });
     $('share-total').textContent = peso(total);
   }
+  var yearCount = 0;
+  function addYear() {
+    var tpl = $('year-tpl').content.firstElementChild.cloneNode(true);
+    yearCount++;
+    tpl.querySelectorAll('input, select').forEach(function (inp) { inp.id = inp.className.replace('y-', 'y') + yearCount; inp.name = inp.id; });
+    $('years-list').appendChild(tpl);
+    $('year-head').hidden = false;
+    tpl.querySelector('.y-years').focus();
+    calc();
+  }
+  $('add-year').addEventListener('click', addYear);
+  $('years-list').addEventListener('click', function (e) {
+    var b = e.target.closest('.y-remove'); if (!b) return;
+    b.closest('.year-row').remove();
+    $('year-head').hidden = !document.querySelector('#years-list .year-row'); calc();
+  });
   $('kind').addEventListener('change', function () { fillClasses(); lastLevelKey = null; });
   $('klass').addEventListener('change', function () { lastLevelKey = null; });
   function onEdit(e) {  // the "fully paid, next year" note stays until the year or a quarter is changed again
     var t = e.target;
     if (t.id === 'taxyear' || (/^qs/.test(t.id) && t.value === 'paid')) rolledNote = '';
+    // built-in rates: step 3's assessed value and this year's box in step 2 are the same amount, both ways
+    if (t.id === 'av' && !$('bk-part').hidden) $('bk-now').value = t.value;
     calc();
   }
+  // a typed amount must not change when the mouse wheel scrolls over the box (Butch 2026-12-01): stop the wheel
+  // from stepping a number box and let the page scroll instead; the up and down arrows are hidden in the CSS
+  f.addEventListener('wheel', function (e) {
+    if (e.target.type === 'number' && document.activeElement === e.target) e.target.blur();
+  }, { passive: true });
+  f.addEventListener('keydown', function (e) {
+    if (e.target.type === 'number' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) e.preventDefault();
+  });
   f.addEventListener('input', onEdit);
   f.addEventListener('change', onEdit);
   f.addEventListener('submit', function (e) { e.preventDefault(); calc(); });
@@ -252,9 +538,26 @@ RPT_SCRIPT = r"""
 """.replace("__LEVELS__", json.dumps(PROV_LEVELS))
 
 
-def _field(label, control, hint=None, row_id=None, hidden=False):
-    return t.div(t.label(label, control, t.small(hint, class_="hint") if hint else None),
+def _field(label, control, hint=None, row_id=None, hidden=False, label_id=None):
+    return t.div(t.label(label, control, t.small(hint, class_="hint") if hint else None, id=label_id),
                  class_="field", id=row_id, hidden=hidden)
+
+
+def _check(id_, label, checked=False):
+    return t.label(t.input(type="checkbox", id=id_, name=id_, checked=checked), " ", label, class_="choice check-line")
+
+
+def _year_template():
+    """One line of the earlier-years schedule, laid out like a line of a notice of delinquency; copied by the script
+    each time "Add a line" is pressed."""
+    return t.template(t.div(
+        t.input(type="text", class_="y-years", placeholder="e.g. 2003-2019", aria_label="Years"),
+        t.input(type="number", class_="y-av", step="any", min="0", inputmode="decimal", placeholder="same",
+                aria_label="Assessed value"),
+        t.select(t.option("Full", value="100"), t.option("35%", value="35"),
+                 t.option("70%", value="70"), class_="y-phase", aria_label="Phase-in"),
+        t.button("×", type="button", class_="y-remove", aria_label="Remove this line"),
+        class_="year-row"), id="year-tpl")
 
 
 def _num(id_, value="", step="any", minimum="0", maximum=None, placeholder=None):
@@ -313,15 +616,16 @@ def _explanations():
             t.li(t.b("Discount or interest, quarter by quarter. "), "Each quarter marked \"Unpaid\" is compared with the "
                  "target date of payment. Paid on or before its due date, it can earn the discount for prompt or advance "
                  "payment, which the law caps at 20% of the annual tax (Sec. 251). Paid after its due date, it earns interest of 2% "
-                 "for each month or part of a month, for at most 36 months, or 72% in all (Sec. 255). The built-in "
-                 "provincial revenue code says the same (Sec. 47): paid in November, Q1 is eight months late (16%), Q2 five "
-                 "months (10%) and Q3 two months (4%). Some treasurer's offices charge one rate on all the late quarters "
-                 "together, so your receipt may show a little more."),
-            t.li(t.b("No discount while anything is overdue. "), "With rates you type in, the calculator gives the discount only when the property "
-                 "has no delinquency: no unpaid earlier year and no quarter of this year already past due. With the built-in "
-                 "provincial rates, quarters paid late in the same payment do not take away the discount on a quarter "
-                 "that is still on time, as on official receipts; an unpaid earlier year still does. Other local codes "
-                 "may work differently, so check yours."),
+                 "for each month or part of a month, for at most 36 months, or 72% in all (Sec. 255). This year's quarters "
+                 "are counted from each one's own deadline: paid on December 1, Q1 is nine months late (18%), Q2 six months "
+                 "(12%) and Q3 three months (6%), while Q4 is still on time. With the built-in provincial rates, earlier years "
+                 "are counted as on a notice of delinquency, from January of their year with the month of payment included: "
+                 "paid on December 1, last year's tax carries 48% and older years 72%."),
+            t.li(t.b("No discount while anything is overdue. "), "The calculator gives the discount only when the property "
+                 "has no delinquency: no unpaid earlier year and no quarter of this year already past due, even if that "
+                 "quarter is paid in the same payment. Paid on December 1 together with late Q1 to Q3, Q4 gets no "
+                 "discount, because the property is not yet free of delinquency. Some offices give it anyway, so your "
+                 "receipt may differ."),
             class_="rpt-steps",
         ),
         t.p("As on official receipts, the basic tax and the SEF are worked out separately: each one's interest and each "
@@ -392,12 +696,12 @@ def _faq():
         ("Why is the calculator's amount different from my official receipt?",
          "Usually for one of four reasons: your local ordinance uses a different rate, discount or assessment level; the "
          "assessed value on your tax declaration has changed; part of your payment went to an older unpaid year first; "
-         "or your bill includes something the calculator leaves out, such as an idle land tax or a special levy. Your "
+         "or your bill includes something the calculator leaves out, such as a special levy for public works. Your "
          "treasurer's office can show you how its figure was computed."),
         ("I am paying before the deadline. Why is there no discount?",
-         "Check the quarters in step 4 and the box for earlier years. If an earlier year is unpaid, the calculator "
-         "treats the property as delinquent and gives no discount. With rates you type in, a past-due quarter of the "
-         "year does the same; with the built-in provincial rates, it does not, as on official receipts. "
+         "Check the quarters in step 5 and the box for earlier years. If an earlier year is unpaid, the calculator "
+         "treats the property as delinquent and gives no discount. A past-due quarter of this year does the same, "
+         "even when you pay it now. "
          "Mark the quarters you have paid as \"Paid\" and tick the box if earlier years are settled."),
         ("I paid last year's tax late. Do I lose this year's discount?",
          "In the calculator, not by itself. Once last year is fully paid, including its interest, the property has no unpaid "
@@ -448,12 +752,13 @@ def rpt_page():
         "title": "RPT Calculator", "active": RPT_URL, "url": RPT_URL, "og_type": "website",
         "seo_title": "Real Property Tax (Amilyar) Calculator, Philippines · Butch Mahinay",
         "description": "Free real property tax (amilyar) calculator for the Philippines: basic tax, SEF, discount or "
-                       "interest by date of payment, and each share for the province, municipality and barangay.",
+                       "interest by date of payment, earlier unpaid years, idle land tax, and each share for the local governments.",
         "body": [
             t.p("Free tool", class_="eyebrow"),
             t.h1("Real Property Tax Calculator"),
             t.p("Work out the yearly real property tax (amilyar) on a piece of land or a building, then see where "
                 "every peso goes: the province, the municipality, the barangay and the school boards. "
+                "Covers municipalities, cities and Metro Manila, earlier unpaid years and the idle land tax. "
                 "Based on the Local Government Code of 1991 (RA 7160), with the rules of a provincial "
                 "revenue code built in.", class_="lead"),
             _guide_link(),
@@ -462,16 +767,54 @@ def rpt_page():
                     t.legend("1. Where is the property?"),
                     t.div(_radio("lgu", "prov", "In a municipality (built-in provincial rates)", True),
                           _radio("lgu", "mun", "In a municipality (type your own rates)"),
-                          _radio("lgu", "city", "In a city"), class_="choices"),
+                          _radio("lgu", "city", "In a city"),
+                          _radio("lgu", "mm", "In Metro Manila"), class_="choices"),
                     _field("Number of barangays in the city (optional)", _num("brgy-count", step="1", placeholder="e.g. 33"),
-                           "Used to show each barangay's equal share.", row_id="brgy-count-row", hidden=True),
+                           "Used to show each barangay's equal share.", row_id="brgy-count-row", hidden=True,
+                           label_id="brgy-count-label"),
                 ),
                 t.fieldset(
-                    t.legend("2. Assessed value"),
+                    t.legend("2. Years for which tax is due"),
+                    t.div(
+                        t.p("Starting from the oldest unpaid year, type the assessed value on the tax declaration. "
+                            "A blank box follows the amount written above it, as on a notice of delinquency, so type a "
+                            "new amount only where the assessed value changed. Boxes above the first amount are paid "
+                            "years and are left out. The years follow the general revisions of the "
+                            "built-in provincial rates, as on its notice of delinquency: in 2020 and 2021 only 35% and "
+                            "70% of the increase over the 2003-2019 value is taxed. Years before 1992 fell under the old "
+                            "Real Property Tax Code (PD 464, Sec. 66): their penalty is 2% a month, up to 24%. "
+                            "This year's box, left blank, also follows the amount above it. Beside each box, S (same) lets the next "
+                            "blank boxes copy the amount; B (break) stops the copying there, so to see only 1985-1991, type "
+                            "its amount and pick B.",
+                            class_="hint block-hint"),
+                        t.div(t.span("Years for which tax is due"), t.span("Assessed value (₱)"), t.span("S / B"), class_="bk-head"),
+                        t.div(id="bk-list"),
+                        t.div(t.label("", id="bk-now-label", for_="bk-now"),
+                              t.input(type="number", id="bk-now", step="any", min="0", inputmode="decimal"),
+                              class_="bk-row bk-now"),
+                        id="bk-part",
+                    ),
+                    t.div(
+                    t.p("Type them the way a notice of delinquency lists them: one line for each year, or for a range of "
+                        "years with the same assessed value (for example 2003-2019), and a new line each time the "
+                        "assessed value changed. Leave the assessed value blank (\"same\") to use the line above. If the year "
+                        "was a phase-in after a general revision, pick 35% or 70% of the increase: the increase is "
+                        "counted from the assessed value before it changed. This year comes from steps 3 and 5.",
+                        class_="hint block-hint"),
+                    t.div(t.span("Years"), t.span("Assessed value (₱)"), t.span("Phase-in"), t.span(""),
+                          class_="year-head", id="year-head", hidden=True),
+                    t.div(id="years-list"),
+                    t.button("+ Add a line", type="button", id="add-year", class_="rpt-btn add-year"),
+                    _year_template(),
+                    id="free-part", hidden=True,
+                    ),
+                ),
+                t.fieldset(
+                    t.legend("3. Assessed value"),
                     t.div(_radio("basis", "av", "I know the assessed value", True),
                           _radio("basis", "mv", "Compute it from the market value"), class_="choices"),
-                    _field("Assessed value (₱)", _num("av", "100000", placeholder="e.g. 100000"),
-                           "Shown on the tax declaration.", row_id="av-row"),
+                    _field("Assessed value (₱)", _num("av", placeholder="e.g. 100000"),
+                           "Shown on the tax declaration. With the built-in rates, it is the same as this year's box in step 2: change either one and the other follows.", row_id="av-row"),
                     t.div(
                         t.div(
                             _field("Property", t.select(t.option("Land", value="land"), t.option("Building", value="building"),
@@ -489,19 +832,32 @@ def rpt_page():
                         ),
                         id="mv-rows", hidden=True,
                     ),
+                    _check("cap6", "First year of a new schedule of market values (RA 12001 6% cap)"),
+                    _field("Last year's basic tax + SEF for the whole year (₱)", _num("prev-tax", placeholder="e.g. 1800"),
+                           "From last year's receipt or tax bill. This year's basic tax and SEF are held to last year's "
+                           "plus 6% (RA 12001 Sec. 29).", row_id="prev-row", hidden=True),
                 ),
                 t.fieldset(
-                    t.legend("3. Tax rates"),
+                    t.legend("4. Tax rates"),
                     t.div(
                         _field("Basic RPT rate (%)", _num("basic-rate", "1", maximum="2"),
-                               "Up to 1% in a province, up to 2% in a city."),
+                               "Up to 1% in a province, up to 2% in a city or a Metro Manila municipality."),
                         _field("SEF rate (%)", _num("sef-rate", "1", maximum="1"),
                                "Special Education Fund, 1%."),
                         class_="field-pair",
                     ),
+                    _check("idle", "Idle land: add the tax on idle lands"),
+                    _field("Idle land tax rate (%)", _num("idle-rate", "3", maximum="5"),
+                           "Up to 5% of the assessed value (Sec. 236); 3% under the built-in provincial rates. Only for "
+                           "land the assessor has listed as idle.", row_id="idle-row", hidden=True),
+                    _check("re", "Renewable energy equipment or machinery of a DOE-registered developer"),
+                    t.p("Sets the basic tax at no more than 1% and the SEF at 0.5%, as in the built-in provincial "
+                        "rates under RA 9513. The law caps all realty taxes on such property at 1.5% of its original "
+                        "cost less depreciation, so enter that net book value as the assessed value.",
+                        class_="hint block-hint"),
                 ),
                 t.fieldset(
-                    t.legend("4. When is it paid?"),
+                    t.legend("5. When is it paid?"),
                     t.div(
                         _field("Today's date", t.input(type="text", id="todaydate", readonly=True, tabindex="-1"),
                                "Fixed: today in the Philippines."),
@@ -526,8 +882,8 @@ def rpt_page():
                         id="prov-disc", class_="hint block-hint"),
                     t.p("The year's tax is split into four equal quarters, due March 31, June 30, September 30 and "
                         "December 31. A quarter paid after its due date earns interest of 2% for each month or part of "
-                        "a month, up to 36 months, counted from each quarter's own deadline. Mark the quarters already paid as \"Paid\"; every quarter "
-                        "marked \"Unpaid\" is added to the amount to pay: 10% off if paid on time, interest if late.", class_="hint block-hint"),
+                        "a month after its own deadline, the month of payment included, up to 36 months. Mark the quarters already paid as \"Paid\"; every quarter "
+                        "marked \"Unpaid\" is added to the amount to pay: a discount if paid on time, interest if late.", class_="hint block-hint"),
                 ),
                 id="rpt", class_="card rpt-form", novalidate=True, autocomplete="off",  # no restored choices from an earlier visit (Butch 2026-11-28)
             ),
@@ -539,11 +895,14 @@ def rpt_page():
                 t.p("", id="out-note", class_="rpt-av"),
                 t.div(
                     t.table(
-                        t.thead(t.tr(t.th(""), t.th("Basic RPT"), t.th("SEF"), t.th("Total"))),
+                        t.thead(t.tr(t.th(""), t.th("Basic RPT"), t.th("SEF"), t.th("Idle land", class_="idle-col", hidden=True), t.th("Total"))),
                         t.tbody(
-                            t.tr(t.th("Tax for the unpaid quarters", scope="row"), t.td(id="t-basic"), t.td(id="t-sef"), t.td(id="t-tax")),
-                            t.tr(t.th("Discount or interest", scope="row", id="t-adj-label"), t.td(id="t-badj"), t.td(id="t-sadj"), t.td(id="t-adj")),
-                            t.tr(t.th("To pay", scope="row"), t.td(id="t-bdue"), t.td(id="t-sdue"), t.td(id="t-due"), class_="total"),
+                            t.tr(t.th("Tax for the unpaid quarters", scope="row"), t.td(id="t-basic"), t.td(id="t-sef"),
+                                 t.td(id="t-idle", class_="idle-col", hidden=True), t.td(id="t-tax")),
+                            t.tr(t.th("Discount or interest", scope="row", id="t-adj-label"), t.td(id="t-badj"), t.td(id="t-sadj"),
+                                 t.td(id="t-iadj", class_="idle-col", hidden=True), t.td(id="t-adj")),
+                            t.tr(t.th("To pay", scope="row"), t.td(id="t-bdue"), t.td(id="t-sdue"),
+                                 t.td(id="t-idue", class_="idle-col", hidden=True), t.td(id="t-due"), class_="total"),
                         ),
                         class_="rpt-table",
                     ),
@@ -557,6 +916,22 @@ def rpt_page():
                         class_="rpt-table quarters",
                     ),
                     class_="table-scroll",
+                ),
+                t.div(
+                    t.h3("Statement of account"),
+                    t.div(
+                        t.table(
+                            t.thead(t.tr(t.th("Years for which tax is due"), t.th("Assessed value"), t.th("Basic"), t.th("SEF"),
+                                         t.th("Idle land", class_="idle-col", hidden=True), t.th("Penalties"), t.th("Total taxes"))),
+                            t.tbody(id="stmt-body"),
+                            t.tfoot(t.tr(t.th("Total", scope="row"), t.td(""), t.td(id="st-b"), t.td(id="st-s"),
+                                         t.td(id="st-i", class_="idle-col", hidden=True), t.td(id="st-p"), t.td(id="st-t"), class_="total")),
+                            class_="rpt-table stmt",
+                        ),
+                        class_="table-scroll",
+                    ),
+                    t.p("Penalties are 2% a month, at most 72%; a discount is shown in parentheses.", class_="hint"),
+                    id="stmt-out", hidden=True,
                 ),
                 t.h3("Who gets what"),
                 t.div(
@@ -590,31 +965,42 @@ def rpt_page():
             t.p("The basic real property tax, including any interest, is divided by law. In a municipality, the "
                 "province gets 35%, the municipality 40% and the barangay where the property is 25%. In a city, the "
                 "city gets 70% and the barangays 30%: half of that goes to the barangay where the property is, and the "
-                "other half is shared equally by all the barangays of the city (Sec. 271)."),
+                "other half is shared equally by all the barangays of the city. In a Metro Manila municipality, the Metro Manila Development "
+                "Authority gets 35%, the municipality 35% and the barangays 30%, split the same way (Sec. 271)."),
             t.p("The Special Education Fund tax goes to the local school boards. In a province, it is split equally "
-                "between the provincial and municipal school boards; in a city, the city school board keeps all of it "
-                "(Sec. 272)."),
+                "between the provincial and municipal school boards; in a city, the city school board keeps all of it, "
+                "and in a Metro Manila municipality the municipal school board does (Sec. 272)."),
+            t.p("The idle land tax goes to the general fund of the province, for land in a municipality, or of the city. "
+                "In a Metro Manila municipality, it is shared equally by the Metro Manila Development Authority and the municipality (Sec. 273)."),
             t.h2("Good to know"),
             t.ul(
                 t.li(t.b("Older unpaid taxes first. "), "Payments are applied first to unpaid taxes, interest and penalties of "
-                     "earlier years, and only then to the current year (Sec. 250). This calculator works out one tax year at a time, "
-                     "so if you owe more than one year, run it once for each year, oldest first."),
-                t.li(t.b("Not included. "), "The idle land tax (3% under the built-in provincial rates), special levies, and the lower SEF rate for "
-                     "renewable energy property (0.5% under the built-in provincial rates, under RA 9513) are not covered here."),
+                     "earlier years, and only then to the current year (Sec. 250). If you owe more than one year, add the "
+                     "earlier years in step 2 to see them all in one statement, oldest first."),
+                t.li(t.b("Idle land. "), "A province, a city or a Metro Manila municipality may add a tax of up to 5% of "
+                     "the assessed value on idle land (Sec. 236); the built-in provincial rates use 3%. It is charged only after "
+                     "the assessor lists the land as idle. Late payment earns the same interest, but the discount for "
+                     "prompt payment covers only the basic tax and the SEF (Sec. 251)."),
+                t.li(t.b("Renewable energy. "), "Realty taxes on the equipment, machinery and civil works of a renewable "
+                     "energy developer registered with the Department of Energy may not exceed 1.5% of their original cost less "
+                     "depreciation (RA 9513, Sec. 15(c)). The built-in provincial rates split this into 1% basic tax and 0.5% SEF."),
                 t.li(t.b("New property values. "), "Under the Real Property Valuation and Assessment Reform Act (RA 12001, 2024), "
-                     "the increase in real property tax in the first year of a new schedule of market values is capped at 6%."),
-                t.li(t.b("Metro Manila. "), "Municipalities in Metro Manila follow a different sharing rule, so this "
-                     "calculator does not cover them."),
+                     "the increase in each real property tax in the first year of a new schedule of market values is capped at 6% "
+                     "(Sec. 29). Tick the box in step 3 to apply it. A local government may also cap later years by ordinance."),
+                t.li(t.b("Phase-in after a general revision. "), "Some local governments raise new assessed values in steps "
+                     "over two or three years by ordinance. Use the assessed value on each year's tax declaration."),
+                t.li(t.b("Not included. "), "Special levies for public works (Sec. 240) and fees are not covered here."),
                 class_="plain-list rpt-notes",
             ),
             *_faq(),
             _read_more(),
             t.p("Sources: ", t.a("Local Government Code of 1991 (RA 7160)", href=law, rel="noopener"), ", Secs. 218, 233, 235, "
-                "250, 251, 255, 257, 271 and 272; ",
+                "236, 250, 251, 255, 257, 271, 272 and 273; ",
                 t.a("RA 12001", href="https://lawphil.net/statutes/repacts/ra2024/ra_12001_2024.html", rel="noopener"),
-                ", Secs. 29 and 30; built-in provincial rates from a provincial Revised Revenue Code of 2022, "
+                ", Secs. 29 and 30; RA 9513, Sec. 15(c); PD 464 (Real Property Tax Code of 1974), Sec. 66, for years before 1992; built-in provincial rates from a provincial Revised Revenue Code of 2022, "
                 "Secs. 25, 39, 40, 41, 43, 44, 45, 47 and 52; discount, rounding and amnesty checked against an official "
-                "receipt (AF 56) and a tax clearance from the Provincial Treasurer's Office. Last checked " + RPT_CHECKED + ".", class_="muted note sources-line"),
+                "receipt (AF 56) and a tax clearance from the Provincial Treasurer's Office; interest, discount and "
+                "phase-in checked against a municipal treasurer's notice of delinquency. Last checked " + RPT_CHECKED + ".", class_="muted note sources-line"),
             t.p("Figures are worked out in your browser and nothing you type is sent or saved.", class_="muted note"),
             t.script(Raw(RPT_SCRIPT)),
         ],
