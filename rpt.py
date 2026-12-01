@@ -734,7 +734,7 @@ def rpt_page():
                     t.div(_radio("lgu", "prov", "In a municipality (built-in provincial rates)", True),
                           _radio("lgu", "mun", "In a municipality (type your own rates)"),
                           _radio("lgu", "city", "In a city"),
-                          _radio("lgu", "mm", "In a Metro Manila municipality"), class_="choices"),
+                          _radio("lgu", "mm", "In Metro Manila"), class_="choices"),
                     _field("Number of barangays in the city (optional)", _num("brgy-count", step="1", placeholder="e.g. 33"),
                            "Used to show each barangay's equal share.", row_id="brgy-count-row", hidden=True,
                            label_id="brgy-count-label"),
