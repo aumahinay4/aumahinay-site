@@ -93,6 +93,32 @@ RPT_SCRIPT = r"""
     return 0;
   }
   var lastLgu = null, lastLevelKey = null;
+  // years of the built-in province's general revisions, as listed on its notice of delinquency (Butch 2026-12-01),
+  // then one line for each year from 2020; 2020 and 2021 phase in 35% and 70% of the increase
+  var BRACKETS = [[1985, 1991], [1992, 1993], [1994, 1996], [1997, 2002], [2003, 2019]];
+  var PHASE = { 2020: 35, 2021: 70 };
+  var bkYear = null;
+  function buildBrackets(year) {
+    if (year === bkYear) return;
+    bkYear = year;
+    var keep = {};
+    Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-av'), function (i) { keep[i.dataset.y1 + '-' + i.dataset.y2] = i.value; });
+    var rows = BRACKETS.filter(function (b) { return b[1] < year; });
+    for (var y = 2020; y < year; y++) rows.push([y, y]);
+    var list = $('bk-list'); list.innerHTML = '';
+    rows.forEach(function (r, i) {
+      var row = document.createElement('div'); row.className = 'bk-row';
+      var lab = document.createElement('label'); lab.htmlFor = 'bk' + i;
+      lab.textContent = r[0] === r[1] ? String(r[0]) : r[0] + '-' + r[1];
+      if (PHASE[r[0]] && r[0] === r[1]) { var sm = document.createElement('small'); sm.textContent = PHASE[r[0]] + '% of the increase'; lab.appendChild(sm); }
+      var inp = document.createElement('input');
+      inp.type = 'number'; inp.id = 'bk' + i; inp.className = 'bk-av'; inp.step = 'any'; inp.min = '0'; inp.inputMode = 'decimal';
+      inp.placeholder = 'paid'; inp.dataset.y1 = r[0]; inp.dataset.y2 = r[1];
+      inp.value = keep[r[0] + '-' + r[1]] || '';
+      row.appendChild(lab); row.appendChild(inp); list.appendChild(row);
+    });
+    $('bk-now-label').textContent = year + ' (this year)';
+  }
 
   var rolledNote = '';
   function calc() {
@@ -239,7 +265,20 @@ RPT_SCRIPT = r"""
     // read the schedule: "2003-2019" or "2020" in Years; a blank assessed value means the line above; a phase-in
     // line taxes the value of the line above plus 35% or 70% of the increase (2020: 16,540 + 35% of 2,660 = 17,471)
     var lines = [];
-    Array.prototype.forEach.call(document.querySelectorAll('#years-list .year-row'), function (row) {
+    // built-in provincial rates: twelve fixed lines with the years of the province's general revisions, as on its
+    // notice of delinquency; only the assessed values are typed (blank = nothing owed for those years)
+    $('bk-part').hidden = !qz; $('free-part').hidden = qz;
+    if (qz) {
+      buildBrackets(year);
+      var nowBox = $('bk-now');
+      if (document.activeElement !== nowBox) nowBox.value = av ? String(av) : '';
+      nowBox.readOnly = useMv;
+      Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-av'), function (inp) {
+        var a1 = +inp.dataset.y1, a2 = +inp.dataset.y2;
+        lines.push({ y: a1, y2: a2, av: parseFloat(String(inp.value).replace(/,/g, '')) || 0, ph: PHASE[a1] && a1 === a2 ? PHASE[a1] : 100, fixed: true });
+      });
+    }
+    if (!qz) Array.prototype.forEach.call(document.querySelectorAll('#years-list .year-row'), function (row) {
       var mt = String(row.querySelector('.y-years').value).match(/^\s*(\d{4})\s*(?:(?:-|–|—|to)\s*(\d{4}))?\s*$/i);
       row.querySelector('.y-years').classList.toggle('bad', !!row.querySelector('.y-years').value.trim() && !mt);
       if (!mt) return;
@@ -253,6 +292,7 @@ RPT_SCRIPT = r"""
     // at ₱19,200 both phase in from ₱16,540
     var prevAv = 0, baseAv = 0;
     lines.forEach(function (ln) {
+      if (ln.fixed && !(ln.av > 0)) return;  // a blank fixed line: those years are paid
       var y = ln.y, y2 = ln.y2, yav = ln.av > 0 ? ln.av : prevAv;
       if (yav !== prevAv) baseAv = prevAv;
       var old = baseAv;
@@ -426,6 +466,10 @@ RPT_SCRIPT = r"""
     calc();
   }
   $('add-year').addEventListener('click', addYear);
+  $('bk-now').addEventListener('input', function () {
+    if (f.basis.value !== 'av') return;
+    $('av').value = this.value;
+  });
   $('years-list').addEventListener('click', function (e) {
     var b = e.target.closest('.y-remove'); if (!b) return;
     b.closest('.year-row').remove();
@@ -769,7 +813,21 @@ def rpt_page():
                         "marked \"Unpaid\" is added to the amount to pay: a discount if paid on time, interest if late.", class_="hint block-hint"),
                 ),
                 t.fieldset(
-                    t.legend("5. Earlier unpaid years (optional)"),
+                    t.legend("5. Years for which tax is due"),
+                    t.div(
+                        t.p("Type the assessed value for each group of years still unpaid, as on the tax declarations. "
+                            "Leave a line blank when those years are paid. The years follow the general revisions of the "
+                            "built-in provincial rates, as on its notice of delinquency: in 2020 and 2021 only 35% and "
+                            "70% of the increase over the 2003-2019 value is taxed. This year is the value in step 2.",
+                            class_="hint block-hint"),
+                        t.div(t.span("Years for which tax is due"), t.span("Assessed value (₱)"), class_="bk-head"),
+                        t.div(id="bk-list"),
+                        t.div(t.label("", id="bk-now-label", for_="bk-now"),
+                              t.input(type="number", id="bk-now", step="any", min="0", inputmode="decimal"),
+                              class_="bk-row bk-now"),
+                        id="bk-part",
+                    ),
+                    t.div(
                     t.p("Type them the way a notice of delinquency lists them: one line for each year, or for a range of "
                         "years with the same assessed value (for example 2003-2019), and a new line each time the "
                         "assessed value changed. Leave the assessed value blank (\"same\") to use the line above. If the year "
@@ -781,6 +839,8 @@ def rpt_page():
                     t.div(id="years-list"),
                     t.button("+ Add a line", type="button", id="add-year", class_="rpt-btn add-year"),
                     _year_template(),
+                    id="free-part", hidden=True,
+                    ),
                 ),
                 id="rpt", class_="card rpt-form", novalidate=True, autocomplete="off",  # no restored choices from an earlier visit (Butch 2026-11-28)
             ),

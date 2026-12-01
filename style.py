@@ -1865,3 +1865,16 @@ CSS += """
 CSS += """
 .rpt-form .year-row select { padding-right: 2px; }
 """
+# step 5 with the built-in provincial rates: fixed lines of years, like the notice of delinquency (Butch 2026-12-01)
+CSS += """
+.rpt-form .bk-head, .rpt-form .bk-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0 12px;
+  align-items: center; max-width: 520px; }
+.rpt-form .bk-head { margin-top: 12px; padding-bottom: 6px; font-weight: 600; font-size: .86em; color: var(--muted); border-bottom: 1.5px solid var(--line); }
+.rpt-form .bk-row { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.rpt-form .bk-row label { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rpt-form .bk-row label small { display: block; font-weight: 400; font-size: .8em; color: var(--muted); }
+.rpt-form .bk-row input { width: 100%; max-width: none; height: 42px; padding: 0 10px; }
+.rpt-form .bk-row input::placeholder { color: var(--muted); opacity: .7; }
+.rpt-form .bk-now { border-bottom: 0; border-top: 1.5px solid var(--line); margin-top: 2px; }
+.rpt-form .bk-now input[readonly] { background: var(--line); }
+"""
