@@ -1832,3 +1832,16 @@ CSS += """
 .rpt-table.years th:first-child { min-width: 9em; }
 .rpt-table.years small { display: inline-block; white-space: normal; line-height: 1.35; }
 """
+CSS += """
+.rpt-table.stmt th:first-child { min-width: 7.5em; }
+.rpt-table.stmt td:nth-child(2) { color: var(--muted); }
+.rpt-table.stmt tr.phase th { font-weight: 400; font-style: italic; color: var(--muted); padding-left: 1.2em; }
+"""
+CSS += """
+.rpt-result .hint { display: block; margin: 8px 0 0; font-size: .86em; color: var(--muted); text-align: left; }
+@media (max-width: 640px) {
+  .rpt-table.stmt { font-size: .8em; }
+  .rpt-table.stmt th, .rpt-table.stmt td { padding: 7px 5px; }
+  .rpt-table.stmt th:first-child { min-width: 6.2em; }
+}
+"""
