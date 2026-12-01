@@ -273,9 +273,14 @@ RPT_SCRIPT = r"""
       var nowBox = $('bk-now');
       if (document.activeElement !== nowBox) nowBox.value = av ? String(av) : '';
       nowBox.readOnly = useMv;
+      // a blank box follows the amount written above it, as on the notice (Butch 2026-12-01); boxes above the
+      // first amount stay out (those years are paid)
+      var above = 0;
       Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-av'), function (inp) {
-        var a1 = +inp.dataset.y1, a2 = +inp.dataset.y2;
-        lines.push({ y: a1, y2: a2, av: parseFloat(String(inp.value).replace(/,/g, '')) || 0, ph: PHASE[a1] && a1 === a2 ? PHASE[a1] : 100, fixed: true });
+        var a1 = +inp.dataset.y1, a2 = +inp.dataset.y2, typed = parseFloat(String(inp.value).replace(/,/g, '')) || 0;
+        if (typed > 0) above = typed;
+        inp.placeholder = above ? 'same, ' + above.toLocaleString('en-PH') : 'paid';
+        lines.push({ y: a1, y2: a2, av: above, ph: PHASE[a1] && a1 === a2 ? PHASE[a1] : 100, fixed: true });
       });
     }
     if (!qz) Array.prototype.forEach.call(document.querySelectorAll('#years-list .year-row'), function (row) {
@@ -815,8 +820,10 @@ def rpt_page():
                 t.fieldset(
                     t.legend("5. Years for which tax is due"),
                     t.div(
-                        t.p("Type the assessed value for each group of years still unpaid, as on the tax declarations. "
-                            "Leave a line blank when those years are paid. The years follow the general revisions of the "
+                        t.p("Starting from the oldest unpaid year, type the assessed value on the tax declaration. "
+                            "A blank box follows the amount written above it, as on a notice of delinquency, so type a "
+                            "new amount only where the assessed value changed. Boxes above the first amount are paid "
+                            "years and are left out. The years follow the general revisions of the "
                             "built-in provincial rates, as on its notice of delinquency: in 2020 and 2021 only 35% and "
                             "70% of the increase over the 2003-2019 value is taxed. This year is the value in step 2.",
                             class_="hint block-hint"),
