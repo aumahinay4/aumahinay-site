@@ -716,7 +716,9 @@ BLOG = [
             "the built-in rates, the years are already listed in fixed boxes, from 1985-1991 up "
             "to this year. Starting from the oldest unpaid year, type the assessed value from the "
             "tax declaration. A blank box follows the amount above it, so you type a new amount "
-            "only where the value changed. Boxes above the first amount count as paid.",
+            "only where the value changed. Boxes above the first amount count as paid. Beside "
+            "each box, S (same) lets the blank boxes below copy the amount, and B (break) stops "
+            "the copying, so you can check one bracket of years on its own.",
             "The calculator then adds a statement of account that looks like the notice: basic "
             "tax, SEF and penalties for each line, and the totals. With other rates, you add one"
             " line for each year or range of years instead.",

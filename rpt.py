@@ -101,8 +101,9 @@ RPT_SCRIPT = r"""
   function buildBrackets(year) {
     if (year === bkYear) return;
     bkYear = year;
-    var keep = {};
+    var keep = {}, keepMode = {};
     Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-av'), function (i) { keep[i.dataset.y1 + '-' + i.dataset.y2] = i.value; });
+    Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-mode'), function (m) { keepMode[m.dataset.k] = m.value; });
     var rows = BRACKETS.filter(function (b) { return b[1] < year; });
     for (var y = 2020; y < year; y++) rows.push([y, y]);
     var list = $('bk-list'); list.innerHTML = '';
@@ -115,13 +116,33 @@ RPT_SCRIPT = r"""
       inp.type = 'number'; inp.id = 'bk' + i; inp.className = 'bk-av'; inp.step = 'any'; inp.min = '0'; inp.inputMode = 'decimal';
       inp.placeholder = 'amount'; inp.dataset.y1 = r[0]; inp.dataset.y2 = r[1];
       inp.value = keep[r[0] + '-' + r[1]] || '';
-      row.appendChild(lab); row.appendChild(inp);
+      // S = same: a blank box follows the amount above it; B = break: the amounts above stop here, so a blank box
+      // and the blank boxes after it are not owed (Butch 2026-12-01: to see only 1985-1991, type 580 and pick B)
+      var sel = document.createElement('select'); sel.className = 'bk-mode'; sel.dataset.k = r[0] + '-' + r[1];
+      sel.setAttribute('aria-label', 'Same or break, ' + lab.firstChild.textContent);
+      [['s', 'S'], ['b', 'B']].forEach(function (o) { var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
+      sel.value = keepMode[r[0] + '-' + r[1]] || 's';
+      row.appendChild(lab); row.appendChild(inp); row.appendChild(sel);
       if (r[1] < 1992) {  // before RA 7160 took effect: PD 464 rules
         var sm2 = document.createElement('small'); sm2.textContent = 'PD 464: 2% a month, up to 24%'; lab.appendChild(sm2);
       }
       list.appendChild(row);
     });
     $('bk-now-label').textContent = year + ' (this year)';
+  }
+
+  // the amount each fixed line carries: a typed amount, or with S the amount above it; B breaks the chain, so
+  // after a typed amount with B (or at a blank B box) nothing is carried down until a new amount is typed
+  function bkChain() {
+    var above = 0, out = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-row'), function (row) {
+      var inp = row.querySelector('.bk-av'), brk = row.querySelector('.bk-mode').value === 'b';
+      var typed = parseFloat(String(inp.value).replace(/,/g, '')) || 0;
+      if (typed > 0) above = typed; else if (brk) above = 0;
+      out.push({ inp: inp, av: above });
+      if (brk) above = 0;
+    });
+    return { rows: out, last: above };
   }
 
   var rolledNote = '';
@@ -158,8 +179,7 @@ RPT_SCRIPT = r"""
     var avFrom = '';
     if (qz) {
       buildBrackets(Math.floor(num('taxyear')) || ph.getUTCFullYear());
-      var lastAbove = 0;
-      Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-av'), function (i) { var v = parseFloat(i.value); if (v > 0) lastAbove = v; });
+      var lastAbove = bkChain().last;
       var nowTyped = parseFloat($('bk-now').value) || 0;
       if (nowTyped > 0) { av = nowTyped; avFrom = 'step5'; }
       else if (lastAbove > 0) { av = lastAbove; avFrom = 'above'; }
@@ -295,10 +315,8 @@ RPT_SCRIPT = r"""
       buildBrackets(year);
       // a blank box follows the amount written above it, as on the notice (Butch 2026-12-01); boxes above the
       // first amount stay out (those years are paid)
-      var above = 0;
-      Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-av'), function (inp) {
-        var a1 = +inp.dataset.y1, a2 = +inp.dataset.y2, typed = parseFloat(String(inp.value).replace(/,/g, '')) || 0;
-        if (typed > 0) above = typed;
+      bkChain().rows.forEach(function (c) {
+        var inp = c.inp, a1 = +inp.dataset.y1, a2 = +inp.dataset.y2, above = c.av;
         inp.placeholder = above ? 'same, ' + above.toLocaleString('en-PH') : 'amount';
         lines.push({ y: a1, y2: a2, av: above, ph: PHASE[a1] && a1 === a2 ? PHASE[a1] : 100, fixed: true });
       });
@@ -377,7 +395,7 @@ RPT_SCRIPT = r"""
     // this year: quarters paid now, grouped when they carry the same rate (e.g. "Q1-Q3" at 24% and "Q4" at -10%)
     var groups = [];
     quarters.forEach(function (x) {
-      if (x.st !== 'now') return;
+      if (x.st !== 'now' || !(av > 0)) return;  // no assessed value for this year (e.g. B picked above): no lines
       var key = x.amnesty ? 'a' : x.months ? 'm' + x.months : 'd';
       var g = groups.length && groups[groups.length - 1].key === key ? groups[groups.length - 1] : null;
       if (!g) { g = { key: key, q1: x.q, q2: x.q, b: 0, s: 0, i: 0, bA: 0, sA: 0, iA: 0 }; groups.push(g); }
@@ -779,9 +797,11 @@ def rpt_page():
                             "built-in provincial rates, as on its notice of delinquency: in 2020 and 2021 only 35% and "
                             "70% of the increase over the 2003-2019 value is taxed. Years before 1992 fell under the old "
                             "Real Property Tax Code (PD 464, Sec. 66): their penalty is 2% a month, up to 24%. "
-                            "This year's box, left blank, also follows the amount above it.",
+                            "This year's box, left blank, also follows the amount above it. Beside each box, S (same) lets the next "
+                            "blank boxes copy the amount; B (break) stops the copying there, so to see only 1985-1991, type "
+                            "its amount and pick B.",
                             class_="hint block-hint"),
-                        t.div(t.span("Years for which tax is due"), t.span("Assessed value (₱)"), class_="bk-head"),
+                        t.div(t.span("Years for which tax is due"), t.span("Assessed value (₱)"), t.span("S / B"), class_="bk-head"),
                         t.div(id="bk-list"),
                         t.div(t.label("", id="bk-now-label", for_="bk-now"),
                               t.input(type="number", id="bk-now", step="any", min="0", inputmode="decimal"),

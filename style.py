@@ -1867,7 +1867,7 @@ CSS += """
 """
 # step 5 with the built-in provincial rates: fixed lines of years, like the notice of delinquency (Butch 2026-12-01)
 CSS += """
-.rpt-form .bk-head, .rpt-form .bk-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0 12px;
+.rpt-form .bk-head, .rpt-form .bk-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 52px; gap: 0 8px;
   align-items: center; max-width: 520px; }
 .rpt-form .bk-head { margin-top: 12px; padding-bottom: 6px; font-weight: 600; font-size: .86em; color: var(--muted); border-bottom: 1.5px solid var(--line); }
 .rpt-form .bk-row { padding: 5px 0; border-bottom: 1px dashed var(--line); }
@@ -1887,4 +1887,8 @@ CSS += """
 CSS += """
 .rpt-form input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 .rpt-form input[type=number]::-webkit-outer-spin-button, .rpt-form input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+"""
+CSS += """
+/* S (same) / B (break) beside each fixed year box of the RPT calculator */
+.rpt-form .bk-row select.bk-mode { width: 100%; max-width: none; height: 42px; padding: 0 4px; text-align: center; font-weight: 700; }
 """
