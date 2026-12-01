@@ -33,7 +33,8 @@ Quezon Province, Provincial Ordinance No. 2022-010 (Revised Revenue Code of 2022
 - Sec. 45 sharing 35/40/25 and SEF split equally; Sec. 47 interest 2% a month "on the unpaid amount
   or a fraction thereof", at most 36 months, counted for each quarter from its own deadline (Butch chose this
   2026-11-28 over copying office receipts, which charged one block rate, e.g. 20% on Q1-Q3 paid Nov 3, 2026).
-  A quarter paid on time in the same payment as late quarters still gets the 10% discount, as on the receipts.
+  No discount while anything is delinquent, even late quarters or earlier years settled in the same payment
+  (Sec. 44, "without any delinquency"; Butch 2026-12-01, overriding the office practice on receipts).
 """
 
 import json
@@ -257,7 +258,14 @@ RPT_SCRIPT = r"""
     // delinquency: no unpaid earlier year and no quarter of this year past due, even when it is settled in this same
     // payment (built-in code Sec. 44, last line: "only ... to properties without any delinquency"; Butch 2026-12-01
     // chose this over the office practice on the notice and the Nov 3 receipt, which gave Q4 the 10%)
-    var delinquent = !priorClear || anyLate || unpaidLate.length > 0;
+    // earlier years listed in step 2 are delinquent too, even when they are paid in this same payment
+    // (Sec. 44, "without any delinquency"; Butch 2026-12-01)
+    var owedEarlier = qz ? bkChain().rows.some(function (c) { return c.av > 0 && +c.inp.dataset.y1 < year; })
+      : Array.prototype.some.call(document.querySelectorAll('#years-list .year-row'), function (row) {
+          var mt = String(row.querySelector('.y-years').value).match(/^\s*(\d{4})/);
+          return mt && +mt[1] < year && +mt[1] >= 1974 && Array.prototype.some.call(document.querySelectorAll('#years-list .y-av'), function (i) { return parseFloat(i.value) > 0; });
+        });
+    var delinquent = !priorClear || owedEarlier || anyLate || unpaidLate.length > 0;
     var disc = 0, discNote = '';
     if (!delinquent) {
       if (qz) {
@@ -439,7 +447,7 @@ RPT_SCRIPT = r"""
       'after each quarter\'s deadline, the month of payment included' + (qz && yrs.length ? '; earlier years count from January of their year, as on a notice of delinquency.' : '.') + ' If you already paid ' + (lateNow.length > 1 ? 'them' : 'it') + ', set ' + (lateNow.length > 1 ? 'them' : 'it') + ' to "Paid" in step 5.');
     if (onTimeNow && delinquent) {
       var isAre = function (l) { return l.join(', ') + (l.length > 1 ? ' are' : ' is'); };
-      var why = !priorClear ? 'an earlier year is unpaid' : anyLate ? isAre(lateNow) + ' paid late' : isAre(unpaidLate) + ' unpaid';
+      var why = owedEarlier ? 'earlier years in step 2 are still unpaid, even if paid together now' : !priorClear ? 'an earlier year is unpaid' : anyLate ? isAre(lateNow) + ' paid late' : isAre(unpaidLate) + ' unpaid';
       notes.push('No discount, because ' + why + '. The discount is only for properties without any delinquency.');
     }
     if (!(av > 0) && !yrs.length) notes = ['Type the assessed value in step 3 (or in step 2 for the years due) to see the tax.'];
@@ -622,8 +630,8 @@ def _explanations():
                  "are counted as on a notice of delinquency, from January of their year with the month of payment included: "
                  "paid on December 1, last year's tax carries 48% and older years 72%."),
             t.li(t.b("No discount while anything is overdue. "), "The calculator gives the discount only when the property "
-                 "has no delinquency: no unpaid earlier year and no quarter of this year already past due, even if that "
-                 "quarter is paid in the same payment. Paid on December 1 together with late Q1 to Q3, Q4 gets no "
+                 "has no delinquency: no unpaid earlier year and no quarter of this year already past due, even if they "
+                 "are paid in the same payment. Paid on December 1 together with late Q1 to Q3, Q4 gets no "
                  "discount, because the property is not yet free of delinquency. Some offices give it anyway, so your "
                  "receipt may differ."),
             class_="rpt-steps",
@@ -871,14 +879,14 @@ def rpt_page():
                             for i, d in enumerate(["Mar 31", "Jun 30", "Sep 30", "Dec 31"])],
                           class_="quarter-grid"),
                     t.label(t.input(type="checkbox", id="prior-paid", name="prior-paid", checked=True), " ",
-                            "Taxes of earlier years are fully paid, or paid in this same payment", class_="choice prior-paid"),
+                            "Taxes of earlier years are fully paid", class_="choice prior-paid"),
                     _field("Discount for paying on time (%)", _num("disc", "10", maximum="20"),
                            "Set by your local ordinance, up to 20%.", row_id="disc-row", hidden=True),
                     t.p("Built-in provincial rates. Discount, worked out from the date: 10% if paid on or before the "
                         "installment deadlines, 15% if the whole year is paid on or before September 30 of the year before, and 20% "
                         "if paid two or more years in advance. The discount is for quarters paid now on or before their due "
-                        "date, even when late quarters are settled in the same payment, but not when an earlier "
-                        "year is unpaid.",
+                        "date, and only when the property has no delinquency: no late quarter and no unpaid earlier year, "
+                        "even if they are settled in the same payment.",
                         id="prov-disc", class_="hint block-hint"),
                     t.p("The year's tax is split into four equal quarters, due March 31, June 30, September 30 and "
                         "December 31. A quarter paid after its due date earns interest of 2% for each month or part of "
