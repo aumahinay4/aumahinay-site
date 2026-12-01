@@ -2008,7 +2008,7 @@ FINANCE_POSTS += [{'title': 'How a Local Government Salary Is Computed: Grade, S
           'belongs to the position, not to the person. A clerk and a department head are paid differently because '
           'their positions sit at different grades.',
           ('h', 'Piece Two: The Step'),
-          'Each salary grade has eight steps. Step 1 is the entry rate, and higher steps are granted under civil '
+          'Each salary grade has eight steps. Step 1 is the lowest rate, and higher steps are granted under civil '
           'service rules on step increments. The difference between steps is small compared with the difference '
           'between grades. In the third-tranche national table, SG 11 runs from ₱31,705 at Step 1 to ₱33,611 at '
           'Step 8.',
@@ -2086,9 +2086,10 @@ FINANCE_POSTS += [{'title': 'How a Local Government Salary Is Computed: Grade, S
            '/blog/local-government-income-class/'),
           ('h', 'The Budget Test Before Any Increase'),
           'Every option is subject to the personal services limit in Sections 325(a) and 331(b) of the Local '
-          'Government Code: 45 percent of the previous year’s regular income for first to third class local '
-          'governments, and 55 percent for fourth class or lower. The money comes only from local funds.',
-          'Suppose an invented third-class municipality had ₱150.0 million in regular income last year. Its limit '
+          'Government Code. For provinces, cities and municipalities, the cap is 45 percent of the previous year’s '
+          'regular income for first to third class, and 55 percent for fourth class or lower. Barangays have their own '
+          'limit under Section 331(b). The money comes only from local funds.',
+          'Suppose an invented third class municipality had ₱150.0 million in regular income last year. Its limit '
           'is 45% × ₱150.0M = ₱67.5 million. Its yearly cost of personal services at its own table (80 percent) is '
           '₱60.0 million.',
           ('point', 'Own class table', '₱60.0 million, within the ₱67.5 million limit.'),
@@ -2118,7 +2119,7 @@ FINANCE_POSTS += [{'title': 'How a Local Government Salary Is Computed: Grade, S
           ('h', 'Mistakes to Avoid'),
           ('point', 'Using the national table for a municipality', 'Annex A-1 applies to a municipality only when the '
                     'sanggunian has fully adopted it.'),
-          ('point', 'Using an old income class', 'The class from the January 1, 2025 reclassification is the one that '
+          ('point', 'Using an old income class', 'The class from the January 1, 2025, reclassification is the one that '
                     'counts now.'),
           ('point', 'Different rates for different offices', 'Any lower rate must be uniform across all positions.'),
           ('point', 'Jumping a tranche too early', 'The third tranche needs at least one year of the second.'),
