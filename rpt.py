@@ -236,11 +236,17 @@ RPT_SCRIPT = r"""
 
     // earlier unpaid years (optional): each year's four quarters, all late, with interest up to 36 months (Sec. 255)
     var ybody = $('years-body'); ybody.innerHTML = '';
-    var yrs = [], yNote = [];
+    var yrs = [], yNote = [], pre92 = false;
     Array.prototype.forEach.call(document.querySelectorAll('#years-list .year-row'), function (row) {
+      // a row is one year, or a range of years with the same assessed value, as on a notice of delinquency
+      // (e.g. 2003-2019 at ₱16,540); the range's tax and interest are worked year by year and each fund's interest
+      // is rounded once for the whole row
       var y = Math.floor(parseFloat(row.querySelector('.y-year').value)), yav = parseFloat(String(row.querySelector('.y-av').value).replace(/,/g, ''));
-      if (!(y >= 1992) || !(yav > 0)) return;
-      if (y >= year) { yNote.push(y); return; }
+      var y2 = Math.floor(parseFloat(row.querySelector('.y-to').value));
+      if (!(y2 >= y)) y2 = y;
+      if (!(y >= 1974) || !(yav > 0)) return;
+      if (y2 >= year) { yNote.push(y2 > y ? y + '-' + y2 : y); return; }
+      if (y < 1992) pre92 = true;
       // phase-in after a general revision (set by local ordinance, not by RA 7160): only 35% or 70% of the increase
       // is taxed that year, e.g. 16,540 + 35% of (19,200 - 16,540) = 17,471
       var ph_ = parseFloat(row.querySelector('.y-phase').value) || 100;
@@ -251,23 +257,28 @@ RPT_SCRIPT = r"""
       // a phased-in year is worked as two lines, as on the notice of delinquency: the tax on the old value, and
       // the tax on the part of the increase, each with its own interest rounded per fund
       var pieces = yav !== shown ? [old, r2(yav - old)] : [yav];
-      var yb = 0, ys = 0, yi = 0, ybI = 0, ysI = 0, yiI = 0, labels = [], amn = 0;
+      var yb = 0, ys = 0, yi = 0, ybI = 0, ysI = 0, yiI = 0, pcts = [], amn = 0, qLabels = [];
       pieces.forEach(function (pv, pi) {
         var pb = r2(pv * bRate / 100), ps = r2(pv * sRate / 100), pil = r2(pv * iRate / 100), bI = 0, sI = 0, iI = 0;
-        for (var k = 0; k < 4; k++) {
-          if (amnestyQ(k, y)) { if (!pi) amn++; continue; }
-          var m = monthsLate(y, k);
-          bI += part(pb, k) * m * 2 / 100; sI += part(ps, k) * m * 2 / 100; iI += part(pil, k) * m * 2 / 100;
-          if (!pi) labels.push('Q' + (k + 1) + ' ' + (m * 2) + '%');
+        for (var yy = y; yy <= y2; yy++) {
+          yb = r2(yb + pb); ys = r2(ys + ps); yi = r2(yi + pil);
+          for (var k = 0; k < 4; k++) {
+            if (amnestyQ(k, yy)) { if (!pi) amn++; continue; }
+            var m = monthsLate(yy, k);
+            bI += part(pb, k) * m * 2 / 100; sI += part(ps, k) * m * 2 / 100; iI += part(pil, k) * m * 2 / 100;
+            if (!pi) { pcts.push(m * 2); if (y2 === y) qLabels.push('Q' + (k + 1) + ' ' + (m * 2) + '%'); }
+          }
         }
-        yb = r2(yb + pb); ys = r2(ys + ps); yi = r2(yi + pil);
         ybI = r2(ybI + r2(bI)); ysI = r2(ysI + r2(sI)); yiI = r2(yiI + r2(iI));
       });
-      var same = labels.length > 1 && labels.every(function (l) { return l.split(' ')[1] === labels[0].split(' ')[1]; });
-      if (same) labels = [labels[0].replace(/^Q\d/, 'Q' + (amn + 1) + '-Q4') + (labels[0].split(' ')[1] === '72%' ? ' (36-month cap)' : '')];
-      var rate = amn === 4 ? 'amnesty, no interest' : (amn ? 'Q1-Q' + amn + ' amnesty; ' : '') + labels.join(', ');
+      var n = y2 - y + 1, rate;
+      var lo = Math.min.apply(null, pcts), hi = Math.max.apply(null, pcts);
+      if (!pcts.length) rate = 'amnesty, no interest';
+      else if (lo === hi) rate = 'interest ' + hi + '%' + (hi === 72 ? ' (36-month cap)' : '') + (amn ? ' on the quarters outside the amnesty' : '');
+      else if (n === 1) rate = (amn ? 'Q1-Q' + amn + ' amnesty; ' : '') + qLabels.join(', ');
+      else rate = 'interest from ' + lo + '% to ' + hi + '%';
       if (yav !== shown) rate = 'phase-in ' + ph_ + '% of the increase; ' + rate;
-      yrs.push({ y: y, av: yav, b: yb, s: ys, i: yi, bI: ybI, sI: ysI, iI: yiI, rate: rate });
+      yrs.push({ y: y, label: n > 1 ? y + '-' + y2 : String(y), n: n, av: yav, b: yb, s: ys, i: yi, bI: ybI, sI: ysI, iI: yiI, rate: rate });
     });
     yrs.sort(function (a, b) { return a.y - b.y; });
     var yTax = 0, yInt = 0, yrsDone = 0;
@@ -275,10 +286,11 @@ RPT_SCRIPT = r"""
       var tax = r2(r.b + r.s + r.i), it = r2(r.bI + r.sI + r.iI);
       yTax = r2(yTax + tax); yInt = r2(yInt + it);
       bDue = r2(bDue + r.b + r.bI); sDue = r2(sDue + r.s + r.sI); iDue = r2(iDue + r.i + r.iI);
-      addRow(ybody, [String(r.y), peso(tax), peso(it), peso(r2(tax + it))]);
-      var small = document.createElement('small'); small.textContent = 'assessed value ' + peso(r.av) + '; ' + r.rate;
+      addRow(ybody, [r.label, peso(tax), peso(it), peso(r2(tax + it))]);
+      var small = document.createElement('small');
+      small.textContent = 'assessed value ' + peso(r.av) + (r.n > 1 ? ' (' + r.n + ' years)' : '') + '; ' + r.rate;
       ybody.lastChild.firstChild.appendChild(document.createElement('br')); ybody.lastChild.firstChild.appendChild(small);
-      csv.splice(yrsDone++ + 1, 0, [r.y, 'Q1-Q4', r.rate, r.b.toFixed(2), r.s.toFixed(2), r.i.toFixed(2), it.toFixed(2), r2(tax + it).toFixed(2)]);
+      csv.splice(yrsDone++ + 1, 0, [r.label, 'Q1-Q4', r.rate, r.b.toFixed(2), r.s.toFixed(2), r.i.toFixed(2), it.toFixed(2), r2(tax + it).toFixed(2)]);
     });
     var thisYear = r2(tb + ts + ti + tbAdj + tsAdj + tiAdj);
     $('years-out').hidden = !yrs.length;
@@ -292,6 +304,7 @@ RPT_SCRIPT = r"""
     var notes = [];
     if (rolledNote) notes.push(rolledNote);
     if (capNote) notes.push(capNote);
+    if (pre92) notes.push('Years before 1992 fell under the old Real Property Tax Code (PD 464); the calculator works them with the same 2% a month and 36-month cap, so check them with your treasurer\'s office.');
     if (yNote.length) notes.push('Earlier years must come before tax year ' + year + ', so ' + yNote.join(', ') + (yNote.length > 1 ? ' are' : ' is') + ' left out.');
     if (yrs.length) notes.push('The amount to pay includes ' + yrs.length + ' earlier year' + (yrs.length > 1 ? 's' : '') + ' (see "Earlier years" below). The treasurer applies a payment to the oldest year first (Sec. 250).');
     if (idleOn) notes.push('The idle land tax of ' + iRate + '% is added. It gets interest when late, but no discount, because the discount is only for the basic tax and the SEF (Sec. 251).');
@@ -412,7 +425,9 @@ def _check(id_, label, checked=False):
 def _year_template():
     """One earlier-year row, copied by the script each time "Add an earlier year" is pressed."""
     return t.template(t.div(
-        t.div(t.label("Tax year", t.input(type="number", class_="y-year", step="1", min="1992", max="2100", inputmode="numeric")),
+        t.div(t.label("From year", t.input(type="number", class_="y-year", step="1", min="1974", max="2100", inputmode="numeric")),
+              class_="field"),
+        t.div(t.label("To year (if a range)", t.input(type="number", class_="y-to", step="1", min="1974", max="2100", inputmode="numeric")),
               class_="field"),
         t.div(t.label("Assessed value (₱)", t.input(type="number", class_="y-av", step="any", min="0", inputmode="decimal")),
               class_="field"),
@@ -721,7 +736,9 @@ def rpt_page():
                 t.fieldset(
                     t.legend("5. Earlier unpaid years (optional)"),
                     t.p("Add each earlier year that is still unpaid, with the assessed value on that year's tax "
-                        "declaration (it may differ from this year's). If your local ordinance phases in a general revision, "
+                        "declaration. When several years in a row had the same assessed value, put them in one line "
+                        "with \"From year\" and \"To year\", as on a notice of delinquency; add a new line each time "
+                        "the assessed value changed. If your local ordinance phases in a general revision, "
                         "pick 35% or 70% of the increase and enter the assessed value before the revision. Every quarter of an earlier year is late, so each gets interest of 2% a month, "
                         "up to 36 months. The rates and choices above are used for every year.",
                         class_="hint block-hint"),
