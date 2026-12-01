@@ -103,7 +103,6 @@ RPT_SCRIPT = r"""
     bkYear = year;
     var keep = {};
     Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-av'), function (i) { keep[i.dataset.y1 + '-' + i.dataset.y2] = i.value; });
-    Array.prototype.forEach.call(document.querySelectorAll('#bk-list .bk-pen'), function (i) { keep['pen' + i.parentNode.querySelector('.bk-av').dataset.y1] = i.value; });
     var rows = BRACKETS.filter(function (b) { return b[1] < year; });
     for (var y = 2020; y < year; y++) rows.push([y, y]);
     var list = $('bk-list'); list.innerHTML = '';
@@ -117,14 +116,8 @@ RPT_SCRIPT = r"""
       inp.placeholder = 'paid'; inp.dataset.y1 = r[0]; inp.dataset.y2 = r[1];
       inp.value = keep[r[0] + '-' + r[1]] || '';
       row.appendChild(lab); row.appendChild(inp);
-      if (r[1] < 1992) {  // before RA 7160: the penalty can be typed from the ledger
-        row.className += ' bk-old';
-        var pen = document.createElement('input');
-        pen.type = 'number'; pen.className = 'bk-pen'; pen.step = 'any'; pen.min = '0'; pen.inputMode = 'decimal';
-        pen.placeholder = 'penalty (₱)'; pen.setAttribute('aria-label', 'Penalty for ' + lab.textContent + ', from the ledger');
-        pen.value = keep['pen' + r[0]] || '';
-        var pl = document.createElement('span'); pl.className = 'bk-pen-label'; pl.textContent = 'Penalty from the ledger (₱), optional';
-        row.appendChild(pl); row.appendChild(pen);
+      if (r[1] < 1992) {  // before RA 7160 took effect: PD 464 rules
+        var sm2 = document.createElement('small'); sm2.textContent = 'PD 464: 2% a month, up to 24%'; lab.appendChild(sm2);
       }
       list.appendChild(row);
     });
@@ -291,9 +284,7 @@ RPT_SCRIPT = r"""
         var a1 = +inp.dataset.y1, a2 = +inp.dataset.y2, typed = parseFloat(String(inp.value).replace(/,/g, '')) || 0;
         if (typed > 0) above = typed;
         inp.placeholder = above ? 'same, ' + above.toLocaleString('en-PH') : 'paid';
-        var penBox = inp.parentNode.querySelector('.bk-pen');
-        var pen = penBox ? parseFloat(String(penBox.value).replace(/,/g, '')) || 0 : 0;
-        lines.push({ y: a1, y2: a2, av: above, ph: PHASE[a1] && a1 === a2 ? PHASE[a1] : 100, fixed: true, pen: pen });
+        lines.push({ y: a1, y2: a2, av: above, ph: PHASE[a1] && a1 === a2 ? PHASE[a1] : 100, fixed: true });
       });
     }
     if (!qz) Array.prototype.forEach.call(document.querySelectorAll('#years-list .year-row'), function (row) {
@@ -343,19 +334,10 @@ RPT_SCRIPT = r"""
         ybI = r2(ybI + r2(bI)); ysI = r2(ysI + r2(sI)); yiI = r2(yiI + r2(iI));
         plist.push({ av: pv, b: tB, s: tS, i: tI, bI: r2(bI), sI: r2(sI), iI: r2(iI) });
       });
-      // a penalty typed from the ledger for years before 1992 replaces the computed one (Butch 2026-12-01: the
-      // notice shows ₱14.48 for 1985-1991); it is split between the funds in proportion to their tax
-      if (ln.pen > 0) {
-        var tt = r2(yb + ys + yi);
-        ybI = r2(ln.pen * yb / tt); ysI = r2(ln.pen * ys / tt); yiI = r2(ln.pen - ybI - ysI);
-        plist = [{ av: plist[0].av, b: yb, s: ys, i: yi, bI: ybI, sI: ysI, iI: yiI }];
-        pcts = [];
-      }
       var n = y2 - y + 1, rate;
       var lo = Math.min.apply(null, pcts), hi = Math.max.apply(null, pcts);
-      if (ln.pen > 0) rate = 'penalty typed from the ledger';
-      else if (!pcts.length) rate = 'amnesty, no interest';
-      else if (lo === hi) rate = 'interest ' + hi + '%' + (hi === 72 ? ' (36-month cap)' : '') + (amn ? ' on the quarters outside the amnesty' : '');
+      if (!pcts.length) rate = 'amnesty, no interest';
+      else if (lo === hi) rate = 'interest ' + hi + '%' + (hi === 72 ? ' (36-month cap)' : hi === 24 && y2 < 1992 ? ' (PD 464 cap)' : '') + (amn ? ' on the quarters outside the amnesty' : '');
       else if (n === 1) rate = (amn ? 'Q1-Q' + amn + ' amnesty; ' : '') + qLabels.join(', ');
       else rate = 'interest from ' + lo + '% to ' + hi + '%';
       if (yav !== shown) rate = 'phase-in ' + ph_ + '% of the increase; ' + rate;
@@ -417,7 +399,7 @@ RPT_SCRIPT = r"""
     var notes = [];
     if (rolledNote) notes.push(rolledNote);
     if (capNote) notes.push(capNote);
-    if (pre92) notes.push('Years before 1992 fell under the old Real Property Tax Code (PD 464), before RA 7160 took effect: the calculator charges 2% a month up to 24%, unless you type the penalty from the treasurer\'s ledger in step 5.');
+    if (pre92) notes.push('Years before 1992 fell under the old Real Property Tax Code (PD 464), before RA 7160 took effect: its penalty is 2% a month, up to 24% of the tax (Sec. 66), so the calculator charges those years at most 24%.');
     if (yNote.length) notes.push('Earlier years must come before tax year ' + year + ', so ' + yNote.join(', ') + (yNote.length > 1 ? ' are' : ' is') + ' left out.');
     if (yrs.length) notes.push('The amount to pay includes ' + yrs.length + ' earlier year' + (yrs.length > 1 ? 's' : '') + ' (see "Statement of account" below). The treasurer applies a payment to the oldest year first (Sec. 250).');
     if (idleOn) notes.push('The idle land tax of ' + iRate + '% is added. It gets interest when late, but no discount, because the discount is only for the basic tax and the SEF (Sec. 251).');
@@ -850,7 +832,7 @@ def rpt_page():
                             "years and are left out. The years follow the general revisions of the "
                             "built-in provincial rates, as on its notice of delinquency: in 2020 and 2021 only 35% and "
                             "70% of the increase over the 2003-2019 value is taxed. Years before 1992 fell under the old "
-                            "Real Property Tax Code (PD 464), so their penalty can be typed from the treasurer's ledger. "
+                            "Real Property Tax Code (PD 464, Sec. 66): their penalty is 2% a month, up to 24%. "
                             "This year is the value in step 2.",
                             class_="hint block-hint"),
                         t.div(t.span("Years for which tax is due"), t.span("Assessed value (₱)"), class_="bk-head"),
@@ -989,7 +971,7 @@ def rpt_page():
             t.p("Sources: ", t.a("Local Government Code of 1991 (RA 7160)", href=law, rel="noopener"), ", Secs. 218, 233, 235, "
                 "236, 250, 251, 255, 257, 271, 272 and 273; ",
                 t.a("RA 12001", href="https://lawphil.net/statutes/repacts/ra2024/ra_12001_2024.html", rel="noopener"),
-                ", Secs. 29 and 30; RA 9513, Sec. 15(c); built-in provincial rates from a provincial Revised Revenue Code of 2022, "
+                ", Secs. 29 and 30; RA 9513, Sec. 15(c); PD 464 (Real Property Tax Code of 1974), Sec. 66, for years before 1992; built-in provincial rates from a provincial Revised Revenue Code of 2022, "
                 "Secs. 25, 39, 40, 41, 43, 44, 45, 47 and 52; discount, rounding and amnesty checked against an official "
                 "receipt (AF 56) and a tax clearance from the Provincial Treasurer's Office; interest, discount and "
                 "phase-in checked against a municipal treasurer's notice of delinquency. Last checked " + RPT_CHECKED + ".", class_="muted note sources-line"),
