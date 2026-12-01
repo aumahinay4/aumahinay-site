@@ -207,12 +207,15 @@ RPT_SCRIPT = r"""
     var amnestyQ = function (k, y) { return amnestyPay && (y || year) * 10000 + (DUE[k][0] + 1) * 100 + DUE[k][1] < 20240705; };
     // months of interest for quarter k of year y paid on the target date, at most 36 (Sec. 255):
     // - rates you type in: 2% for each month or part of a month after that quarter's own deadline;
-    // - built-in provincial rates: counted from January of the tax year, the month of payment included, as on a
-    //   municipal treasurer's Notice of Delinquency (Butch 2026-12-01): paid Dec 1, 2026, Q1-Q3 of 2026 carry 24%,
-    //   2025 carries 48%, 2024 and older 72%; this replaces the per-quarter rule chosen on 2026-11-28
+    // - built-in provincial rates, EARLIER years: counted from January of their year, the month of payment included,
+    //   as on a municipal treasurer's Notice of Delinquency (Butch 2026-12-01): paid Dec 1, 2026, 2025 carries 48%,
+    //   2024 and older 72%
     var LATE_RULE = qz ? 'january' : 'quarter';
-    var monthsLate = function (y, k) {
-      var start = LATE_RULE === 'quarter' ? y * 12 + DUE[k][0] : y * 12 - 1;
+    // this year's quarters always count from their own deadline, so the Quarter by quarter table shows how each one
+    // was computed (Butch 2026-12-01: paid Dec 1, Q1 +18%, Q2 +12%, Q3 +6%, Q4 on time -10%); earlier years keep the
+    // notice's count from January
+    var monthsLate = function (y, k, own) {
+      var start = (own || LATE_RULE === 'quarter') ? y * 12 + DUE[k][0] : y * 12 - 1;
       return Math.min(Math.max(payIdx - start, 1), 36);
     };
     for (var q = 0; q < 4; q++) {
@@ -224,7 +227,7 @@ RPT_SCRIPT = r"""
       if (st === 'now') anyNow = true;
       if (st === 'now' && past && amnestyQ(q)) { amnesty = true; amnestyNow.push('Q' + (q + 1)); }
       else if (st === 'now' && past) {  // late: every month or part of a month after the due date counts, up to 36
-        months = monthsLate(year, q);
+        months = monthsLate(year, q, true);
         anyLate = true; lateNow.push('Q' + (q + 1));
       }
       if (st === 'later' && past) unpaidLate.push('Q' + (q + 1));
@@ -420,7 +423,7 @@ RPT_SCRIPT = r"""
     if (unpaidLate.length) notes.push(unpaidLate.join(', ') + ' of this year ' + (unpaidLate.length > 1 ? 'are' : 'is') + ' past due and unpaid. The treasurer applies any payment to the oldest unpaid tax first (Sec. 250), so this payment would go there first.');
     if (amnestyNow.length) notes.push(amnestyNow.join(', ') + ' of ' + year + (amnestyNow.length > 1 ? ' were' : ' was') + ' unpaid before RA 12001 took effect on July 5, 2024, and this payment is within the two-year amnesty, so ' + (amnestyNow.length > 1 ? 'they carry' : 'it carries') + ' no interest (Sec. 30). The tax itself is still paid.');
     if (anyLate) notes.push('Interest is added because ' + lateNow.join(', ') + (lateNow.length > 1 ? ' are' : ' is') + ' marked "Unpaid" and past the due date: 2% for each month or part of a month ' +
-      (qz ? 'from January of the tax year, the month of payment included.' : 'after each quarter\'s deadline.') + ' If you already paid ' + (lateNow.length > 1 ? 'them' : 'it') + ', set ' + (lateNow.length > 1 ? 'them' : 'it') + ' to "Paid" in step 5.');
+      'after each quarter\'s deadline, the month of payment included' + (qz && yrs.length ? '; earlier years count from January of their year, as on a notice of delinquency.' : '.') + ' If you already paid ' + (lateNow.length > 1 ? 'them' : 'it') + ', set ' + (lateNow.length > 1 ? 'them' : 'it') + ' to "Paid" in step 5.');
     if (onTimeNow && delinquent) {
       var isAre = function (l) { return l.join(', ') + (l.length > 1 ? ' are' : ' is'); };
       var why = !priorClear ? 'an earlier year is unpaid' : anyLate ? isAre(lateNow) + ' paid late' : isAre(unpaidLate) + ' unpaid';
@@ -609,11 +612,11 @@ def _explanations():
             t.li(t.b("Discount or interest, quarter by quarter. "), "Each quarter marked \"Unpaid\" is compared with the "
                  "target date of payment. Paid on or before its due date, it can earn the discount for prompt or advance "
                  "payment, which the law caps at 20% of the annual tax (Sec. 251). Paid after its due date, it earns interest of 2% "
-                 "for each month or part of a month, for at most 36 months, or 72% in all (Sec. 255). With rates you type "
-                 "in, each quarter's months are counted from its own deadline: paid in November, Q1 is eight months late (16%), "
-                 "Q2 five months (10%) and Q3 two months (4%). With the built-in provincial rates, the calculator counts as "
-                 "treasurer's offices do on a notice of delinquency: from January of the tax year, with the month of payment "
-                 "included. Paid on December 1, Q1 to Q3 all carry 24%, last year's tax 48%, and older years 72%."),
+                 "for each month or part of a month, for at most 36 months, or 72% in all (Sec. 255). This year's quarters "
+                 "are counted from each one's own deadline: paid on December 1, Q1 is nine months late (18%), Q2 six months "
+                 "(12%) and Q3 three months (6%), while Q4 is still on time. With the built-in provincial rates, earlier years "
+                 "are counted as on a notice of delinquency, from January of their year with the month of payment included: "
+                 "paid on December 1, last year's tax carries 48% and older years 72%."),
             t.li(t.b("No discount while anything is overdue. "), "With rates you type in, the calculator gives the discount only when the property "
                  "has no delinquency: no unpaid earlier year and no quarter of this year already past due. With the built-in "
                  "provincial rates, quarters paid late in the same payment do not take away the discount on a quarter "
@@ -873,9 +876,7 @@ def rpt_page():
                         id="prov-disc", class_="hint block-hint"),
                     t.p("The year's tax is split into four equal quarters, due March 31, June 30, September 30 and "
                         "December 31. A quarter paid after its due date earns interest of 2% for each month or part of "
-                        "a month, up to 36 months: with the built-in provincial rates, counted from January of the tax year "
-                        "with the month of payment included, as on a treasurer's notice of delinquency; with rates you type "
-                        "in, counted from each quarter's own deadline. Mark the quarters already paid as \"Paid\"; every quarter "
+                        "a month after its own deadline, the month of payment included, up to 36 months. Mark the quarters already paid as \"Paid\"; every quarter "
                         "marked \"Unpaid\" is added to the amount to pay: a discount if paid on time, interest if late.", class_="hint block-hint"),
                 ),
                 id="rpt", class_="card rpt-form", novalidate=True, autocomplete="off",  # no restored choices from an earlier visit (Butch 2026-11-28)
