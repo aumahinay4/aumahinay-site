@@ -33,8 +33,9 @@ Quezon Province, Provincial Ordinance No. 2022-010 (Revised Revenue Code of 2022
 - Sec. 45 sharing 35/40/25 and SEF split equally; Sec. 47 interest 2% a month "on the unpaid amount
   or a fraction thereof", at most 36 months, counted for each quarter from its own deadline (Butch chose this
   2026-11-28 over copying office receipts, which charged one block rate, e.g. 20% on Q1-Q3 paid Nov 3, 2026).
-  No discount while anything is delinquent, even late quarters or earlier years settled in the same payment
-  (Sec. 44, "without any delinquency"; Butch 2026-12-01, overriding the office practice on receipts).
+  Built-in rates follow the Provincial Treasurer's Order of Payment (Butch 2026-12-02, final): interest from January
+  of the tax year, a quarter on time keeps its 10% even when late quarters or earlier years are settled in the same
+  payment, quarters and penalties cut to the centavo, and next year can be paid in advance in the same payment.
 """
 
 import json
@@ -218,6 +219,13 @@ RPT_SCRIPT = r"""
     // fraction of the year, as on the official receipt: ₱56.30 a year -> Q1 to Q3 ₱42.23, Q4 ₱14.07
     // (worked in whole centavos, so 5,630 × 3 / 4 = 4,222.5 rounds up to 4,223 instead of slipping to 4,222)
     var part = function (tot, q) { var c = Math.round(tot * 100); return (Math.round(c * (q + 1) / 4) - Math.round(c * q / 4)) / 100; };
+    // built-in provincial rates, as on the Provincial Treasurer's RPT Order of Payment (Butch 2026-12-02, final):
+    // Q1-Q3 are each a quarter of the year cut to the centavo and Q4 takes the rest (₱400.30 a year: 100.07 x 3 =
+    // 300.21, Q4 100.09), and a discount is cut, not rounded, to the centavo (10% of 100.09 = 10.009 -> 10.00);
+    // penalties stay rounded, as on both the order (24% of 300.21 = 72.05) and the notice (72% of 793.80 = 571.54)
+    var cut = function (n) { var sg = n < 0 ? -1 : 1; return sg * Math.floor(Math.abs(n) * 100 + 1e-6) / 100; };
+    var rd = qz ? cut : r2;
+    if (qz) part = function (tot, q) { var c = Math.round(tot * 100), qc = Math.floor(c / 4); return (q < 3 ? qc : c - 3 * qc) / 100; };
     var priorClear = $('prior-paid').checked;
     var quarters = [], anyLate = false, unpaidLate = [], lateNow = [], fullYear = true, anyNow = false, amnestyNow = [];
     // RA 12001 Sec. 30 amnesty: interest and penalties on real property tax left unpaid before the Act took effect
@@ -232,9 +240,9 @@ RPT_SCRIPT = r"""
     //   as on a municipal treasurer's Notice of Delinquency (Butch 2026-12-01): paid Dec 1, 2026, 2025 carries 48%,
     //   2024 and older 72%
     var LATE_RULE = qz ? 'january' : 'quarter';
-    // this year's quarters always count from their own deadline, so the Quarter by quarter table shows how each one
-    // was computed (Butch 2026-12-01: paid Dec 1, Q1 +18%, Q2 +12%, Q3 +6%, Q4 on time -10%); earlier years keep the
-    // notice's count from January
+    // built-in provincial rates: every late quarter, this year's too, counts from January of its year with the month of
+    // payment included, as on the notice of delinquency and the provincial Order of Payment (Butch 2026-12-02, final:
+    // paid Dec 2, 2026, Q1-Q3 are 12 months late, 24%); rates you type in count from each quarter's own deadline
     var monthsLate = function (y, k, own) {
       var start = (own || LATE_RULE === 'quarter') ? y * 12 + DUE[k][0] : y * 12 - 1;
       return Math.min(Math.max(payIdx - start, 1), 36);
@@ -248,7 +256,7 @@ RPT_SCRIPT = r"""
       if (st === 'now') anyNow = true;
       if (st === 'now' && past && amnestyQ(q)) { amnesty = true; amnestyNow.push('Q' + (q + 1)); }
       else if (st === 'now' && past) {  // late: every month or part of a month after the due date counts, up to 36
-        months = monthsLate(year, q, true);
+        months = monthsLate(year, q);
         anyLate = true; lateNow.push('Q' + (q + 1));
       }
       if (st === 'later' && past) unpaidLate.push('Q' + (q + 1));
@@ -265,7 +273,10 @@ RPT_SCRIPT = r"""
           var mt = String(row.querySelector('.y-years').value).match(/^\s*(\d{4})/);
           return mt && +mt[1] < year && +mt[1] >= 1974 && Array.prototype.some.call(document.querySelectorAll('#years-list .y-av'), function (i) { return parseFloat(i.value) > 0; });
         });
-    var delinquent = !priorClear || owedEarlier || anyLate || unpaidLate.length > 0;
+    // built-in provincial rates (Butch 2026-12-02, final, from the Order of Payment): late quarters and earlier years
+    // settled in this same payment do not take away the discount on a quarter still on time; rates you type in keep
+    // the strict reading of "without any delinquency"
+    var delinquent = !priorClear || unpaidLate.length > 0 || (!qz && (owedEarlier || anyLate));
     var disc = 0, discNote = '';
     if (!delinquent) {
       if (qz) {
@@ -300,14 +311,24 @@ RPT_SCRIPT = r"""
         // the discount is only for the basic tax and the SEF (Sec. 251), never for the idle land tax
         else { bAdj = -x.b * disc / 100; sAdj = -x.s * disc / 100; label = disc ? 'on time −' + disc + '%' : 'on time, no discount'; }
         tb = r2(tb + x.b); ts = r2(ts + x.s); ti = r2(ti + x.i);
-        if (bAdj > 0) { bInt += bAdj; sInt += sAdj; iInt += iAdj; } else { bDisc -= bAdj; sDisc -= sAdj; }
-        cells = ['Q' + x.q + ', due ' + x.due, label, peso(tax), peso(r2(bAdj + sAdj + iAdj)), peso(r2(tax + bAdj + sAdj + iAdj))];
+        // each quarter shows its share of the fund totals, so the quarters add up to the rounded totals exactly
+        var qa;
+        if (bAdj > 0) {
+          var p0 = r2(bInt) + r2(sInt) + r2(iInt);
+          bInt += bAdj; sInt += sAdj; iInt += iAdj;
+          qa = r2(r2(bInt) + r2(sInt) + r2(iInt) - p0);
+        } else {
+          var d0 = rd(bDisc) + rd(sDisc);
+          bDisc -= bAdj; sDisc -= sAdj;
+          qa = -r2(rd(bDisc) + rd(sDisc) - d0) || 0;
+        }
+        cells = ['Q' + x.q + ', due ' + x.due, label, peso(tax), peso(qa), peso(r2(tax + qa))];
       }
       addRow(qbody, cells, x.st !== 'now' ? 'not-now' : '');
     });
     // as on official receipts (AF 56 and a tax clearance, 2026-11-28): each fund's interest and each fund's discount is
     // worked on its own and rounded once, e.g. 16% of ₱200.15 = ₱32.02 basic and ₱32.02 SEF
-    var tbAdj = r2(r2(bInt) - r2(bDisc)), tsAdj = r2(r2(sInt) - r2(sDisc)), tiAdj = r2(iInt);
+    var tbAdj = r2(r2(bInt) - rd(bDisc)), tsAdj = r2(r2(sInt) - rd(sDisc)), tiAdj = r2(iInt);
     var bDue = r2(tb + tbAdj), sDue = r2(ts + tsAdj), iDue = r2(ti + tiAdj);
 
     // earlier unpaid years (optional): each year's four quarters, all late, with interest up to 36 months (Sec. 255)
@@ -355,6 +376,34 @@ RPT_SCRIPT = r"""
       if (ph_ < 100 && old > 0 && yav > old) yav = r2(old + (yav - old) * ph_ / 100);
       // a phased-in year is worked as two lines, as on the notice of delinquency: the tax on the old value, and
       // the tax on the part of the increase, each with its own interest rounded per fund
+      // a year in step 2 that is not over on the payment date (tax year 2027 with 2026 in step 2, paid Dec 2, 2026):
+      // its late quarters get interest and its quarters not yet due are on time, as on the Order of Payment
+      // ("2026 (1-3)" +24%, "2026 (4)" -10%); Butch 2026-12-02
+      var dueK = function (k) { return y * 10000 + (DUE[k][0] + 1) * 100 + DUE[k][1]; };
+      if (y === y2 && dueK(3) >= payNum) {
+        var yb_ = r2(yav * bRate / 100), ys_ = r2(yav * sRate / 100), yi_ = r2(yav * iRate / 100);
+        var lateK = [0, 1, 2, 3].filter(function (k) { return dueK(k) < payNum; });
+        var onK = [0, 1, 2, 3].filter(function (k) { return dueK(k) >= payNum; });
+        var ordQ = ['1st', '2nd', '3rd', '4th'];
+        var qLab = function (ks) { return y + ', ' + ordQ[ks[0]] + (ks.length > 1 ? '-' + ordQ[ks[ks.length - 1]] : '') + ' qtr'; };
+        var onDisc = qz ? 10 : 0;
+        [lateK, onK].forEach(function (ks, gi) {
+          if (!ks.length) return;
+          var gb = 0, gs = 0, gi_ = 0, bA = 0, sA = 0, iA = 0, m = gi ? 0 : monthsLate(y, ks[0]);
+          ks.forEach(function (k) {
+            var qb = part(yb_, k), qs = part(ys_, k), qi = part(yi_, k);
+            gb = r2(gb + qb); gs = r2(gs + qs); gi_ = r2(gi_ + qi);
+            if (!gi) { var mk = monthsLate(y, k); bA += qb * mk * 2 / 100; sA += qs * mk * 2 / 100; iA += qi * mk * 2 / 100; }
+            else { bA -= qb * onDisc / 100; sA -= qs * onDisc / 100; }
+          });
+          bA = gi ? rd(bA) : r2(bA); sA = gi ? rd(sA) : r2(sA); iA = r2(iA);
+          var lab = ks.length === 4 ? String(y) : qLab(ks);
+          yrs.push({ y: y + gi / 10, label: lab, n: 1, av: yav, shown: yav, ph: 100,
+                     pieces: [{ av: yav, b: gb, s: gs, i: gi_, bI: bA, sI: sA, iI: iA }],
+                     b: gb, s: gs, i: gi_, bI: bA, sI: sA, iI: iA, rate: gi ? (onDisc ? 'on time -' + onDisc + '%' : 'on time') : 'interest ' + (m * 2) + '%' });
+        });
+        return;
+      }
       var pieces = yav !== shown ? [old, r2(yav - old)] : [yav];
       var yb = 0, ys = 0, yi = 0, ybI = 0, ysI = 0, yiI = 0, pcts = [], amn = 0, qLabels = [], plist = [];
       pieces.forEach(function (pv, pi) {
@@ -396,7 +445,7 @@ RPT_SCRIPT = r"""
       bDue = r2(bDue + r.b + r.bI); sDue = r2(sDue + r.s + r.sI); iDue = r2(iDue + r.i + r.iI);
       r.pieces.forEach(function (pc, pi) {
         var yl = pi ? r.ph + '% of the increase' : r.label;
-        stLine(yl, pi ? '' : peso(r.shown).slice(1), pc.b, pc.s, pc.i, r2(pc.bI + pc.sI + pc.iI));
+        stLine(yl, pi || r.y % 1 ? '' : peso(r.shown).slice(1), pc.b, pc.s, pc.i, r2(pc.bI + pc.sI + pc.iI));
       });
     });
     // this year: quarters paid now, grouped when they carry the same rate (e.g. "Q1-Q3" at 24% and "Q4" at -10%)
@@ -414,8 +463,19 @@ RPT_SCRIPT = r"""
     var ord = ['1st', '2nd', '3rd', '4th'];
     groups.forEach(function (g, gi) {
       var ql = g.q1 === 1 && g.q2 === 4 ? '' : g.q1 === g.q2 ? ', ' + ord[g.q1 - 1] + ' qtr' : ', ' + ord[g.q1 - 1] + '-' + ord[g.q2 - 1] + ' qtr';
-      stLine(year + ql, gi ? '' : peso(av).slice(1), g.b, g.s, g.i, r2(r2(g.bA) + r2(g.sA) + r2(g.iA)));
+      stLine(year + ql, gi ? '' : peso(av).slice(1), g.b, g.s, g.i, r2((g.bA > 0 ? r2(g.bA) : rd(g.bA)) + (g.sA > 0 ? r2(g.sA) : rd(g.sA)) + r2(g.iA)));
     });
+    // next year paid in advance in this same payment (Order of Payment: 2027 at -10% on Dec 2, 2026); built-in
+    // rates: 15% for the whole year by September 30, otherwise 10% (Butch 2026-11-12); typed rates: the discount above
+    var advOn = $('adv-next').checked && av > 0, advDisc = 0;
+    $('adv-next-year').textContent = String(year + 1);
+    if (advOn) {
+      advDisc = qz ? ((pd[0] < year || (pd[0] === year && (pd[1] < 9 || (pd[1] === 9 && pd[2] <= 30)))) ? 15 : 10) : Math.min(num('disc'), 20);
+      var nb = r2(av * bRate / 100), ns = r2(av * sRate / 100), ni = r2(av * iRate / 100);
+      var nbD = rd(nb * advDisc / 100), nsD = rd(ns * advDisc / 100);
+      stLine(String(year + 1), peso(av).slice(1), nb, ns, ni, -r2(nbD + nsD));
+      bDue = r2(bDue + nb - nbD); sDue = r2(sDue + ns - nsD); iDue = r2(iDue + ni);
+    }
     var sbody = $('stmt-body'); sbody.innerHTML = '';
     var money = function (n) { var t = Math.abs(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return n < 0 ? '(' + t + ')' : t; };
     st.forEach(function (l) {
@@ -439,17 +499,19 @@ RPT_SCRIPT = r"""
     if (avFrom === 'above') notes.push('This year\'s assessed value, ' + peso(av) + ', follows the last amount in step 2, the same as in step 3.');
     if (pre92) notes.push('Years before 1992 fell under the old Real Property Tax Code (PD 464), before RA 7160 took effect: its penalty is 2% a month, up to 24% of the tax (Sec. 66), so the calculator charges those years at most 24%.');
     if (yNote.length) notes.push('Earlier years must come before tax year ' + year + ', so ' + yNote.join(', ') + (yNote.length > 1 ? ' are' : ' is') + ' left out.');
-    if (yrs.length) notes.push('The amount to pay includes ' + yrs.length + ' earlier year' + (yrs.length > 1 ? 's' : '') + ' (see "Statement of account" below). The treasurer applies a payment to the oldest year first (Sec. 250).');
+    var nYrs = yrs.filter(function (r) { return r.y % 1 === 0; }).length;
+    if (yrs.length) notes.push('The amount to pay includes ' + nYrs + ' earlier year' + (nYrs > 1 ? 's' : '') + ' (see "Statement of account" below). The treasurer applies a payment to the oldest year first (Sec. 250).');
     if (idleOn) notes.push('The idle land tax of ' + iRate + '% is added. It gets interest when late, but no discount, because the discount is only for the basic tax and the SEF (Sec. 251).');
     if (unpaidLate.length) notes.push(unpaidLate.join(', ') + ' of this year ' + (unpaidLate.length > 1 ? 'are' : 'is') + ' past due and unpaid. The treasurer applies any payment to the oldest unpaid tax first (Sec. 250), so this payment would go there first.');
     if (amnestyNow.length) notes.push(amnestyNow.join(', ') + ' of ' + year + (amnestyNow.length > 1 ? ' were' : ' was') + ' unpaid before RA 12001 took effect on July 5, 2024, and this payment is within the two-year amnesty, so ' + (amnestyNow.length > 1 ? 'they carry' : 'it carries') + ' no interest (Sec. 30). The tax itself is still paid.');
     if (anyLate) notes.push('Interest is added because ' + lateNow.join(', ') + (lateNow.length > 1 ? ' are' : ' is') + ' marked "Unpaid" and past the due date: 2% for each month or part of a month ' +
-      'after each quarter\'s deadline, the month of payment included' + (qz && yrs.length ? '; earlier years count from January of their year, as on a notice of delinquency.' : '.') + ' If you already paid ' + (lateNow.length > 1 ? 'them' : 'it') + ', set ' + (lateNow.length > 1 ? 'them' : 'it') + ' to "Paid" in step 5.');
+      (qz ? 'from January of the tax year, the month of payment included, as on the treasurer\'s order of payment.' : 'after each quarter\'s deadline, the month of payment included.') + ' If you already paid ' + (lateNow.length > 1 ? 'them' : 'it') + ', set ' + (lateNow.length > 1 ? 'them' : 'it') + ' to "Paid" in step 5.');
     if (onTimeNow && delinquent) {
       var isAre = function (l) { return l.join(', ') + (l.length > 1 ? ' are' : ' is'); };
       var why = owedEarlier ? 'earlier years in step 2 are still unpaid, even if paid together now' : !priorClear ? 'an earlier year is unpaid' : anyLate ? isAre(lateNow) + ' paid late' : isAre(unpaidLate) + ' unpaid';
       notes.push('No discount, because ' + why + '. The discount is only for properties without any delinquency.');
     }
+    if (advOn) notes.push('Next year, ' + (year + 1) + ', is paid in advance in this payment, with a ' + advDisc + '% discount (see "Statement of account").');
     if (!(av > 0) && !yrs.length) notes = ['Type the assessed value in step 3 (or in step 2 for the years due) to see the tax.'];
     $('out-note').textContent = notes.join(' ');
 
@@ -620,20 +682,25 @@ def _explanations():
             t.li(t.b("Four equal quarters. "), "The year's tax may be paid without interest in four equal installments, "
                  "due on or before March 31, June 30, September 30 and December 31 (Sec. 250). The calculator divides "
                  "the basic tax and the SEF by four; if the amount does not divide evenly, the centavos are rounded "
-                 "so that the quarters add up to the year's tax, as on an official receipt."),
+                 "so that the quarters add up to the year's tax. With the built-in provincial rates it works as on the "
+                 "treasurer's order of payment: Q1 to Q3 are cut to the centavo and Q4 takes the rest, so ₱400.30 a year "
+                 "is ₱100.07 for each of Q1 to Q3 and ₱100.09 for Q4."),
             t.li(t.b("Discount or interest, quarter by quarter. "), "Each quarter marked \"Unpaid\" is compared with the "
                  "target date of payment. Paid on or before its due date, it can earn the discount for prompt or advance "
                  "payment, which the law caps at 20% of the annual tax (Sec. 251). Paid after its due date, it earns interest of 2% "
-                 "for each month or part of a month, for at most 36 months, or 72% in all (Sec. 255). This year's quarters "
-                 "are counted from each one's own deadline: paid on December 1, Q1 is nine months late (18%), Q2 six months "
-                 "(12%) and Q3 three months (6%), while Q4 is still on time. With the built-in provincial rates, earlier years "
-                 "are counted as on a notice of delinquency, from January of their year with the month of payment included: "
-                 "paid on December 1, last year's tax carries 48% and older years 72%."),
-            t.li(t.b("No discount while anything is overdue. "), "The calculator gives the discount only when the property "
-                 "has no delinquency: no unpaid earlier year and no quarter of this year already past due, even if they "
-                 "are paid in the same payment. Paid on December 1 together with late Q1 to Q3, Q4 gets no "
-                 "discount, because the property is not yet free of delinquency. Some offices give it anyway, so your "
-                 "receipt may differ."),
+                 "for each month or part of a month, for at most 36 months, or 72% in all (Sec. 255). With rates you type "
+                 "in, each quarter's months are counted from its own deadline: paid in November, Q1 is eight months late (16%), "
+                 "Q2 five months (10%) and Q3 two months (4%). With the built-in provincial rates, the calculator counts as "
+                 "the treasurer's order of payment and notice of delinquency do: from January of the tax year, with the "
+                 "month of payment included. Paid on December 2, Q1 to Q3 are 12 months late and all carry 24%, last "
+                 "year's tax 48%, and older years 72%."),
+            t.li(t.b("No discount while anything is left unpaid. "), "With the built-in provincial rates, a quarter paid on "
+                 "time keeps its 10% discount even when late quarters or earlier years are settled in the same payment, as "
+                 "on the treasurer's order of payment: paid on December 2 with late Q1 to Q3, Q4 still gets 10%. Next year "
+                 "can be paid in advance in the same payment, at 10% (15% if paid by September 30). The discount is cut, "
+                 "not rounded, to the centavo, so 10% of ₱100.09 is ₱10.00. With rates you type in, the calculator follows "
+                 "the strict reading of \"without any delinquency\": a late quarter or an earlier year in the same payment "
+                 "takes the discount away."),
             class_="rpt-steps",
         ),
         t.p("As on official receipts, the basic tax and the SEF are worked out separately: each one's interest and each "
@@ -708,8 +775,8 @@ def _faq():
          "treasurer's office can show you how its figure was computed."),
         ("I am paying before the deadline. Why is there no discount?",
          "Check the quarters in step 5 and the box for earlier years. If an earlier year is unpaid, the calculator "
-         "treats the property as delinquent and gives no discount. A past-due quarter of this year does the same, "
-         "even when you pay it now. "
+         "treats the property as delinquent and gives no discount. With rates you type in, a past-due quarter of this "
+         "year or an earlier year paid now does the same; with the built-in provincial rates, it does not. "
          "Mark the quarters you have paid as \"Paid\" and tick the box if earlier years are settled."),
         ("I paid last year's tax late. Do I lose this year's discount?",
          "In the calculator, not by itself. Once last year is fully paid, including its interest, the property has no unpaid "
@@ -879,18 +946,24 @@ def rpt_page():
                             for i, d in enumerate(["Mar 31", "Jun 30", "Sep 30", "Dec 31"])],
                           class_="quarter-grid"),
                     t.label(t.input(type="checkbox", id="prior-paid", name="prior-paid", checked=True), " ",
-                            "Taxes of earlier years are fully paid", class_="choice prior-paid"),
+                            "Taxes of earlier years are fully paid, or listed in step 2", class_="choice prior-paid"),
+                    t.label(t.input(type="checkbox", id="adv-next", name="adv-next"), " ",
+                            "Also pay next year (", t.span("", id="adv-next-year"), ") in advance in this payment",
+                            class_="choice prior-paid"),
                     _field("Discount for paying on time (%)", _num("disc", "10", maximum="20"),
                            "Set by your local ordinance, up to 20%.", row_id="disc-row", hidden=True),
                     t.p("Built-in provincial rates. Discount, worked out from the date: 10% if paid on or before the "
                         "installment deadlines, 15% if the whole year is paid on or before September 30 of the year before, and 20% "
                         "if paid two or more years in advance. The discount is for quarters paid now on or before their due "
-                        "date, and only when the property has no delinquency: no late quarter and no unpaid earlier year, "
-                        "even if they are settled in the same payment.",
+                        "date, even when late quarters or earlier years are settled in the same payment, as on the treasurer's "
+                        "order of payment, but not while an earlier year or quarter is left unpaid. Next year paid in "
+                        "advance gets 10% (15% if paid by September 30).",
                         id="prov-disc", class_="hint block-hint"),
                     t.p("The year's tax is split into four equal quarters, due March 31, June 30, September 30 and "
                         "December 31. A quarter paid after its due date earns interest of 2% for each month or part of "
-                        "a month after its own deadline, the month of payment included, up to 36 months. Mark the quarters already paid as \"Paid\"; every quarter "
+                        "a month, up to 36 months: with the built-in provincial rates, counted from January of the tax "
+                        "year with the month of payment included, as on the treasurer's order of payment; with rates you "
+                        "type in, after each quarter's own deadline. Mark the quarters already paid as \"Paid\"; every quarter "
                         "marked \"Unpaid\" is added to the amount to pay: a discount if paid on time, interest if late.", class_="hint block-hint"),
                 ),
                 id="rpt", class_="card rpt-form", novalidate=True, autocomplete="off",  # no restored choices from an earlier visit (Butch 2026-11-28)
