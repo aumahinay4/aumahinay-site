@@ -520,6 +520,22 @@ details.answer[open] > summary { margin-bottom: 4px; }
 .glossary dd .codebox { margin: 12px 0 0; }
 .glossary dd .codebox pre { font-size: 14.1185px; padding: 12px 14px; }
 .glossary dd .word-after { color: var(--muted); font-size: 15.127px; }
+/* Treasury Glossary (/glossary/) and the term links in posts and notes (Butch 2026-12-02) */
+.gl-jump { margin: 14px 0 0; }
+.gl-letters { gap: 4px; margin: 0; }
+.gl-letters .tag { min-width: 30px; justify-content: center; text-align: center; }
+.gl-page .gl-letter { margin-top: 26px; scroll-margin-top: 80px; font-size: 1.5rem; color: var(--gold-ink); }
+.treasury-glossary { margin-top: 10px; }
+.treasury-glossary .term { scroll-margin-top: 80px; }
+.treasury-glossary dt { justify-content: flex-start; flex-wrap: wrap; }
+.gl-abbr { font: 700 12.5px var(--font-body); letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; color: var(--blue-ink); border: 1px solid color-mix(in srgb, var(--blue-ink) 40%, var(--line)); }
+.treasury-glossary dd .gl-law, .treasury-glossary dd .gl-see { color: var(--muted); font-size: 15.127px; text-align: left; }
+.treasury-glossary dd .gl-law b, .treasury-glossary dd .gl-see b, .treasury-glossary dd .gl-more b { color: var(--text); }
+.treasury-glossary dd .gl-more { text-align: left; font-size: 15.127px; }
+.gl-note { margin-top: 26px; }
+.gl-page .checked { text-align: left; }
+a.gl-term { color: inherit; font-weight: inherit; text-decoration: underline dotted; text-decoration-color: var(--blue-ink); text-underline-offset: 3px; }
+a.gl-term:hover { color: var(--blue-ink); text-decoration-style: solid; }
 @media (max-width: 640px) { .glossary .term { padding: 14px 12px; } .glossary dd .codebox pre { font-size: 13.1101px; padding: 12px; } }
 
 /* Blog categories: a small coloured label on each post, and filter pills above the posts */
@@ -1822,7 +1838,7 @@ CSS += """
 #search-panel .sp-k { display: inline-block; font-size: 0.612rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
   padding: 1.7px 6.8px; border-radius: 999px; margin-bottom: 3.4px; color: #fff; background: #50617f; }
 #search-panel .k-post { background: #12397f; } #search-panel .k-lesson { background: #2e7d4f; } #search-panel .k-note { background: #6f50b8; }
-#search-panel .k-calc { background: #c4513b; } #search-panel .k-book { background: #9a6500; } #search-panel .k-vocab { background: #2a6fb8; }
+#search-panel .k-gl { background: #2e7d6b; } #search-panel .k-calc { background: #c4513b; } #search-panel .k-book { background: #9a6500; } #search-panel .k-vocab { background: #2a6fb8; }
 #search-panel .sp-t { display: block; font-size: .85em; font-weight: 700; line-height: 1.3; text-align: left; }
 #search-panel .sp-d { display: block; font-size: 0.748rem; color: var(--muted); line-height: 1.4; margin-top: 1.7px; text-align: left; }
 #search-panel mark { background: rgba(246, 196, 83, .55); color: inherit; padding: 0 1px; border-radius: 1.7px; }

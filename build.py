@@ -14,6 +14,7 @@ from html import escape, unescape
 import json
 import re
 
+from treasury_glossary import GLOSSARY_URL, TERMS, term_id
 from pages import NOINDEX_URLS, ROUTES, live_notes, TUTORIALS, lesson_is_live, lesson_url, live_posts, not_found, post_teaser, post_url, PH, TUTORIAL
 
 DIST = Path(__file__).parent / "dist"
@@ -75,6 +76,8 @@ def search_kind(route):
         return ("Calculator", "calc") if "calculator" in route else ("Tool", "calc")
     if route.startswith("/book/"):
         return "Book", "book"
+    if route == GLOSSARY_URL:
+        return "Glossary", "gl"
     return "Page", "page"
 
 
@@ -98,6 +101,10 @@ def search_index(site):
         kind, css = search_kind(route)
         items.append({"u": route, "t": title, "d": unescape(desc.group(1)) if desc else "", "k": kind, "c": css,
                       "b": body[:4000]})
+    # each glossary term is its own result, so typing "RCD" shows its meaning and jumps right to it
+    for g in TERMS:
+        items.append({"u": f"{GLOSSARY_URL}#{term_id(g)}", "t": g["term"] + (f" ({g['abbr']})" if g.get("abbr") else ""),
+                      "d": g["means"], "k": "Glossary", "c": "gl", "b": " ".join([*g.get("also", []), g["law"]])})
     return json.dumps(items, ensure_ascii=False, separators=(",", ":"))
 
 
