@@ -1956,3 +1956,202 @@ FINANCE_POSTS += [{'title': 'First Class or Fifth? How a Local Government’s In
            'Read: Inside the Local Treasury, Part 35: The Salary Ceiling, How Section 325 Caps Personal Services',
            '/blog/personal-services-limit/'),
           ('ask', 'Is your local government close to a class boundary? Tell me what your three-year table shows.')]}]
+
+
+# Stand-alone Public Finance post (Butch 2026-12-02: how salary grades of 1st to 5th class municipalities are computed)
+FINANCE_POSTS += [{'title': 'How a Local Government Salary Is Computed: Grade, Step and Income Class',
+ 'slug': 'local-government-salary-by-income-class',
+ 'category': 'finance',
+ 'date': 'December 9, 2026',
+ 'publish_on': '2026-12-09 21:00',
+ 'summary': 'Two employees with the same salary grade can take home different pay if one works for a national '
+            'agency and the other for a municipality. This post shows, step by step and in pesos, how the pay of '
+            'local government personnel is computed from the salary grade, the step, the tranche and the income '
+            'class, using the third-tranche tables of DBM Local Budget Circular No. 172.',
+ 'body': ['Two friends graduated together and both landed government jobs at Salary Grade 11. One works in a '
+          'national agency. The other joined a third class municipality. When they compared payslips over lunch, '
+          'the national employee’s basic pay was ₱31,705 a month and the municipal employee’s was ₱25,364. Same '
+          'grade, same step, a difference of ₱6,341. Neither of them had made a mistake.',
+          '(The two friends are a made-up example. The amounts come from the official salary tables cited below.)',
+          'The gap is not an accident or a local decision made on a whim. It comes from a rule that ties the pay '
+          'of local personnel to the income class of the local government. This post walks through that rule one '
+          'piece at a time, so that any employee, budget officer or council member can find the right figure for '
+          'a position and check it against the official table.',
+          ('photo',
+           'blog/finance-lgu-salary.jpg',
+           'Four things decide the basic pay of a local government position: its salary grade, the step, the '
+           'tranche in force and the income class. (Illustration: Butch Mahinay, aumahinay.dev)',
+           'medium'),
+          ('h', 'The Rules Behind Every Local Payslip'),
+          'Four documents work together.',
+          ('point',
+           'Republic Act No. 11466',
+           'The Salary Standardization Law of 2019. Section 10 says the salaries of local government personnel '
+           'shall correspond to the income classification of the local government and shall not exceed a set '
+           'percentage of the national salary schedule. It also requires compliance with the personal services '
+           'limit and authorization from the sanggunian.'),
+          ('point',
+           'Executive Order No. 64, s. 2024',
+           'Signed on August 2, 2024. It updated the salary schedule in four tranches. For national agencies the '
+           'tranches start on January 1 of 2024, 2025, 2026 and 2027. For local governments, the implementation '
+           'period is not less than four years, and no tranche may start earlier than those dates.'),
+          ('point',
+           'DBM Local Budget Circular No. 172',
+           'Dated July 16, 2026. It covers the third tranche for local government personnel and carries the '
+           'salary tables, one for each group of income classes, as Annexes A-1 to A-7.'),
+          ('point',
+           'Republic Act No. 11964',
+           'The Automatic Income Classification Act, which decides whether a municipality is first, second, third, '
+           'fourth or fifth class. The first general reclassification under it took effect on January 1, 2025.'),
+          ('h', 'Piece One: The Salary Grade'),
+          'Every position in the plantilla carries a salary grade, written as SG followed by a number. The grade '
+          'belongs to the position, not to the person. A clerk and a department head are paid differently because '
+          'their positions sit at different grades.',
+          ('h', 'Piece Two: The Step'),
+          'Each salary grade has eight steps. Step 1 is the lowest rate, and higher steps are granted under civil '
+          'service rules on step increments. The difference between steps is small compared with the difference '
+          'between grades. In the third-tranche national table, SG 11 runs from ₱31,705 at Step 1 to ₱33,611 at '
+          'Step 8.',
+          ('h', 'Piece Three: The Tranche'),
+          'The same grade and step pay more each tranche. For SG 11, Step 1, the national table shows ₱30,024 in '
+          'the second tranche, ₱31,705 in the third and ₱33,387 in the fourth.',
+          'A local government does not move to the next tranche automatically on January 1. Under Circular No. '
+          '172, it may implement the third tranche only if it has already implemented the second tranche for at '
+          'least one year. The circular’s own example is a province that started the second tranche on September '
+          '1, 2025, so its third tranche may start no earlier than September 1, 2026. Section 325(g) of the Local '
+          'Government Code, cited in DBM Local Budget Circular No. 160, adds that salary increases or adjustments '
+          'shall in no case be made retroactive.',
+          ('h', 'Piece Four: The Income Class'),
+          'This is the piece that explains the lunch-table surprise. The national schedule is the 100 percent rate. '
+          'Executive Order No. 64 sets how much of it each local government may pay, by income class.',
+          ('point',
+           'Municipalities',
+           'First class, 90 percent. Second class, 85 percent. Third class, 80 percent. Fourth class, 75 percent. '
+           'Fifth class, 70 percent.'),
+          ('point',
+           'Provinces and cities',
+           'Special cities and first class, 100 percent. Second class, 95 percent. Third class, 90 percent. Fourth '
+           'class, 85 percent. Fifth class, 80 percent.'),
+          'The executive order still lists a sixth class (75 percent for provinces and cities, 65 percent for '
+          'municipalities). Republic Act No. 11964 now has only five classes, and the table in Circular No. 172 '
+          'stops at fifth class.',
+          ('quote', 'The salary grade says what the job is worth. The income class says how much of that worth a local '
+                    'government is allowed to pay.'),
+          ('h', 'Putting the Pieces Together'),
+          'The formula is short: the national rate for the grade, step and tranche, times the percentage for the '
+          'income class. The Department of Budget and Management has already done the multiplication and printed '
+          'the results, rounded to the peso, in the annexes of Circular No. 172.',
+          ('point', 'Annex A-1', 'Special cities and first class provinces and cities (the national rate, 100 percent).'),
+          ('point', 'Annex A-2', 'Second class provinces and cities (95 percent).'),
+          ('point', 'Annex A-3', 'Third class provinces and cities, and first class municipalities (90 percent).'),
+          ('point', 'Annex A-4', 'Fourth class provinces and cities, and second class municipalities (85 percent).'),
+          ('point', 'Annex A-5', 'Fifth class provinces and cities, and third class municipalities (80 percent).'),
+          ('point', 'Annex A-6', 'Fourth class municipalities (75 percent).'),
+          ('point', 'Annex A-7', 'Fifth class municipalities (70 percent).'),
+          ('h', 'A Worked Example, Class by Class'),
+          'Take SG 11, Step 1, third tranche. The national rate is ₱31,705 a month.',
+          ('point', 'First class municipality', '90% × ₱31,705 = ₱28,534.50, printed in Annex A-3 as ₱28,535.'),
+          ('point', 'Second class municipality', '85% × ₱31,705 = ₱26,949.25, printed in Annex A-4 as ₱26,949.'),
+          ('point', 'Third class municipality', '80% × ₱31,705 = ₱25,364.00, printed in Annex A-5 as ₱25,364.'),
+          ('point', 'Fourth class municipality', '75% × ₱31,705 = ₱23,778.75, printed in Annex A-6 as ₱23,779.'),
+          ('point', 'Fifth class municipality', '70% × ₱31,705 = ₱22,193.50, printed in Annex A-7 as ₱22,194.'),
+          'Over a year of basic pay, the gap adds up. At first class, ₱28,535 × 12 = ₱342,420. At fifth class, '
+          '₱22,194 × 12 = ₱266,328. The difference is ₱76,092 a year for the same position.',
+          ('photo',
+           'blog/finance-lgu-salary-table.jpg',
+           'Step 1 monthly pay for six salary grades, from the national rate to fifth class municipalities, as '
+           'printed in the third-tranche annexes of DBM Local Budget Circular No. 172. (Illustration: Butch '
+           'Mahinay, aumahinay.dev)',
+           'medium'),
+          'Always read the figure from the annex rather than computing your own. The annex is the official amount, '
+          'and its rounding is already done.',
+          ('h', 'The Percentage Is a Ceiling, and There Are Three Choices'),
+          'The class percentages are the most a local government may pay at its class, but the circular gives the '
+          'sanggunian three choices.',
+          ('point',
+           'Adopt the national rate',
+           'A local government may fully adopt Annex A-1, even above its class ceiling, if it stays within the '
+           'personal services limit and the budget authorizes it. The rate must apply uniformly to all positions.'),
+          ('point',
+           'Adopt its own class table',
+           'Fully adopt the annex that matches its current income class.'),
+          ('point',
+           'Adopt a lower rate',
+           'Apply a uniform percentage to its class table across all positions, when funds are not enough for the '
+           'full rate.'),
+          'Whatever the choice, it goes through an appropriation ordinance of the sanggunian. And the word '
+          '“uniform” matters: a local government may not pay one office at 90 percent and another at 80.',
+          ('cta',
+           'Read: First Class or Fifth? How a Local Government’s Income Class Is Decided, and Why It Matters',
+           '/blog/local-government-income-class/'),
+          ('h', 'The Budget Test Before Any Increase'),
+          'Every option is subject to the personal services limit. Section 325(a) of the Local Government Code sets it '
+          'for provinces, cities and municipalities at 45 percent of the previous year’s regular income for first to '
+          'third class, and 55 percent for fourth class or lower. Barangays follow their own limit under Section '
+          '331(b). The money comes only from local funds.',
+          'Suppose an invented third class municipality had ₱150.0 million in regular income last year. Its limit '
+          'is 45% × ₱150.0M = ₱67.5 million. Its yearly cost of personal services at its own table (80 percent) is '
+          '₱60.0 million.',
+          ('point', 'Own class table', '₱60.0 million, within the ₱67.5 million limit.'),
+          ('point', 'National rate', '₱60.0M ÷ 0.80 = ₱75.0 million, which is ₱7.5 million over the limit. (For '
+                    'simplicity, this assumes every personal services cost rises by the same proportion.)'),
+          'So this municipality can adopt its own class table but not the national rate, unless the cost of '
+          'personal services is brought down first.',
+          ('cta',
+           'Read: Inside the Local Treasury, Part 35: The Salary Ceiling, How Section 325 Caps Personal Services',
+           '/blog/personal-services-limit/'),
+          ('h', 'What About the Barangay?'),
+          'Barangay officials and employees receive honoraria, not salaries. Under Circular No. 172, the maximum '
+          'honoraria may be adjusted following the salary schedule adopted by the municipality or city where the '
+          'barangay is located, subject to the barangay’s own personal services limit under Section 331(b). If '
+          'barangay funds are not enough, the Sangguniang Barangay may adopt lower rates at a uniform percentage '
+          'for all barangay officials and employees.',
+          ('h', 'How to Check Your Own Payslip'),
+          ('point', '1. Find your salary grade and step', 'They are on your appointment and your latest notice of '
+                    'salary adjustment.'),
+          ('point', '2. Find your local government’s income class', 'Use the Department of Finance schedule under '
+                    'Department Order No. 074-2024, in effect since January 1, 2025.'),
+          ('point', '3. Find the tranche in force', 'Ask the human resource or budget office which tranche the '
+                    'appropriation ordinance adopted, and from what date.'),
+          ('point', '4. Find the annex', 'Match the class to Annex A-1 to A-7 of the circular for that tranche and '
+                    'read across to your grade and step.'),
+          ('point', '5. Apply the option chosen', 'If the ordinance adopted a lower uniform percentage, apply it to '
+                    'the annex figure.'),
+          ('h', 'Mistakes to Avoid'),
+          ('point', 'Using the national table for a municipality', 'Annex A-1 applies to a municipality only when the '
+                    'sanggunian has fully adopted it.'),
+          ('point', 'Using an old income class', 'The class from the January 1, 2025, reclassification is the one that '
+                    'counts now.'),
+          ('point', 'Different rates for different offices', 'Any lower rate must be uniform across all positions.'),
+          ('point', 'Jumping a tranche too early', 'The third tranche needs at least one year of the second.'),
+          ('point', 'Paying an increase retroactively', 'Salary adjustments start on the date set in the ordinance, '
+                    'never earlier.'),
+          ('cta',
+           'Read: Inside the Local Treasury, Part 7: From Budget to Check, How a Local Government Pays Its Bills',
+           '/blog/from-budget-to-check/'),
+          ('h', 'The Short Version'),
+          ('point', 'Four pieces', 'Salary grade, step, tranche and income class.'),
+          ('point', 'One formula', 'National rate × class percentage, read from the DBM annex.'),
+          ('point', 'Municipal ceilings', '90, 85, 80, 75 and 70 percent for first to fifth class.'),
+          ('point', 'Two limits', 'The class ceiling, unless the national rate is fully adopted, and the personal '
+                    'services limit, always.'),
+          ('h', 'Try It Yourself'),
+          'Pick one position in your office. Write down its salary grade, look up the Step 1 rate in Annex A-1 of '
+          'Circular No. 172, and multiply it by your local government’s class percentage. Then find the same '
+          'position in your class annex. If the two numbers match to the peso, you have read the system '
+          'correctly.',
+          ('h', 'Sources'),
+          ('source', '', 'DBM Local Budget Circular No. 172 (July 16, 2026), third tranche',
+           'https://www.dbm.gov.ph/wp-content/uploads/Issuances/2026/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-172-DATED-JULY-16-2026.pdf', ''),
+          ('source', '', 'DBM Local Budget Circular No. 165 (July 18, 2025), second tranche',
+           'https://www.dbm.gov.ph/wp-content/uploads/Issuances/2025/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-165.pdf', ''),
+          ('source', '', 'DBM Local Budget Circular No. 160 (August 12, 2024), first tranche',
+           'https://www.dbm.gov.ph/wp-content/uploads/Issuances/2024/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-160.pdf', ''),
+          ('source', '', 'Executive Order No. 64, s. 2024',
+           'https://lawphil.net/executive/execord/eo2024/eo_64_2024.html', ''),
+          ('source', '', 'Republic Act No. 11466, Salary Standardization Law of 2019',
+           'https://www.dbm.gov.ph/wp-content/uploads/RA/REPUBLIC-ACT-NO-11466-APPROVED-ON-JANUARY-8-2020.pdf', ''),
+          ('source', '', 'Republic Act No. 11964, Automatic Income Classification of Local Government Units Act',
+           'https://ldr.senate.gov.ph/sites/default/files/2024-03/ra%2011964.pdf', ''),
+          ('ask', 'Does your local government pay at its class rate or the full national rate? I would be glad to hear '
+                  'how your sanggunian decided.')]}]
