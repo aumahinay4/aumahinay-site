@@ -188,6 +188,62 @@ THEME_ICONS = Raw(
     '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
     '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
 )
+SEARCH_ICON = Raw('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>')
+# site search (Butch 2026-12-02): runs in the reader's browser on /search-index.json, which build.py makes from the
+# sitemap's pages only (nothing hidden or scheduled). No ads, nothing typed is saved or sent anywhere.
+SEARCH_PANEL = Raw(
+    '<div id="search-panel" role="dialog" aria-modal="true" aria-label="Search this site"><div class="sp-box"><div class="sp-head">'
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>'
+    '<input id="sp-in" type="search" placeholder="Search posts, lessons, notes, tools" autocomplete="off" aria-label="Search">'
+    '<button class="sp-close" type="button">Close</button></div>'
+    '<div class="sp-count" id="sp-count" aria-live="polite">Type a word like RPT, cedula or RCD</div><ul id="sp-list"></ul></div></div>'
+)
+SEARCH_SCRIPT = r"""
+(function () {
+  var P = document.getElementById("search-panel"), B = document.getElementById("search-btn");
+  if (!P || !B) return;
+  var I = document.getElementById("sp-in"), L = document.getElementById("sp-list"), C = document.getElementById("sp-count"), X = null, HINT = C.textContent;
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+  function mark(s, w) {
+    s = esc(s);
+    w.forEach(function (x) { s = s.replace(new RegExp("(" + esc(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>"); });
+    return s;
+  }
+  function run() {
+    var q = I.value.trim().toLowerCase();
+    if (!q) { L.innerHTML = ""; C.textContent = HINT; return; }
+    if (!X) { C.textContent = "Loading…"; return; }
+    var w = q.split(/\s+/), r = [];
+    X.forEach(function (e) {
+      var t = e.t.toLowerCase(), d = e.d.toLowerCase(), b = e.b.toLowerCase(), s = 0;
+      for (var i = 0; i < w.length; i++) {
+        var m = (t.indexOf(w[i]) >= 0 ? 10 : 0) + (d.indexOf(w[i]) >= 0 ? 4 : 0) + (b.indexOf(w[i]) >= 0 ? 1 : 0);
+        if (!m) return;
+        s += m;
+      }
+      r.push([s, e]);
+    });
+    r.sort(function (a, b) { return b[0] - a[0]; });
+    C.textContent = r.length ? r.length + (r.length === 1 ? " match" : " matches") : "No matches. Try another word.";
+    L.innerHTML = r.slice(0, 40).map(function (p) {
+      var e = p[1];
+      return '<li><a href="' + esc(e.u) + '"><span class="sp-k k-' + e.c + '">' + esc(e.k) + '</span><span class="sp-t">' + mark(e.t, w) +
+             '</span><span class="sp-d">' + mark(e.d, w) + "</span></a></li>";
+    }).join("");
+  }
+  function open() {
+    P.classList.add("open"); document.documentElement.style.overflow = "hidden"; I.focus();
+    if (!X) fetch("/search-index.json").then(function (r) { return r.json(); }).then(function (j) { X = j; run(); })
+      .catch(function () { C.textContent = "Search could not load. Please try again."; });
+  }
+  function close() { P.classList.remove("open"); document.documentElement.style.overflow = ""; B.focus(); }
+  B.addEventListener("click", open);
+  P.querySelector(".sp-close").addEventListener("click", close);
+  P.addEventListener("click", function (e) { if (e.target === P) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && P.classList.contains("open")) close(); });
+  I.addEventListener("input", run);
+})();
+"""
 THEME_BUTTON_SCRIPT = """
 (function () {
   var root = document.documentElement, btn = document.getElementById("theme-btn"), bar = document.getElementById("theme-color");
@@ -389,6 +445,7 @@ def layout(title, active, body, description=None, url=None, og_type="website", s
                     t.a(t.span(SITE["short_name"], class_="bn"), t.span(SITE["tagline_short"], class_="bt"),
                         href="/", class_="brand-line", aria_label=f"{SITE['short_name']}, home"),
                     top_nav(active),
+                    t.button(SEARCH_ICON, type="button", id="search-btn", class_="search-btn", aria_label="Search this site", title="Search"),
                     t.button(THEME_ICONS, type="button", id="theme-btn", class_="theme-btn", aria_label="Dark mode", aria_pressed="false",
                              title="Light or dark mode"),
                     # phones and tablets (Butch 2026-11-23, mobile pattern file): a second line in the top bar with a round
@@ -427,7 +484,9 @@ def layout(title, active, body, description=None, url=None, og_type="website", s
                                       class_="legal-links"),
                                class_="foot-row"),
                            class_="wrap"), class_="legal"),
+            SEARCH_PANEL,
             t.script(Raw(MENU_SCRIPT)),
+            t.script(Raw(SEARCH_SCRIPT)),
             t.script(Raw(THEME_BUTTON_SCRIPT)),
             t.script(Raw(SWIPE_SCRIPT % json.dumps(swipe_pages()))),
             CERT_VIEWER if 'class="cert-thumb"' in t.render(body) else None,

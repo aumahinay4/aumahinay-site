@@ -1796,6 +1796,41 @@ CSS += """
 :root[data-theme="dark"] .theme-btn .i-sun { display: block; }
 :root[data-theme="dark"] .theme-btn .i-moon { display: none; }
 @media (min-width: 1025px) { .theme-btn { margin-left: 6px; } }
+/* site search (Butch 2026-12-02): magnifier beside the dark mode button opens a navy and gold search panel */
+.search-btn { flex: none; align-self: center; display: grid; place-content: center; width: 34px; height: 34px; padding: 0; margin: 0 8px 0 auto;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .15s, color .15s; }
+.search-btn + .theme-btn { margin-left: 0; }
+.search-btn:hover, .search-btn:focus-visible { border-color: var(--gold-ink); color: var(--gold-ink); }
+.search-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+@media (min-width: 1025px) { .search-btn { margin-left: 6px; } }
+#search-panel { position: fixed; inset: 0; z-index: 50; background: rgba(7, 22, 52, .55); display: none; }
+#search-panel.open { display: block; }
+#search-panel .sp-box { max-width: 720px; margin: 70px auto 0; background: var(--bg); border-top: 4px solid var(--gold); border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35); overflow: hidden; max-height: calc(100dvh - 110px); display: flex; flex-direction: column; }
+#search-panel .sp-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--navy); }
+#search-panel .sp-head svg { width: 22px; height: 22px; fill: none; stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; flex: none; }
+#search-panel input { flex: 1; min-width: 0; font: inherit; font-size: 1.1rem; padding: 9px 12px; border-radius: 8px; border: 0;
+  background: #fff; color: #0d1d3d; color-scheme: light; outline: 2px solid transparent; }
+#search-panel input:focus { outline-color: var(--gold); }
+#search-panel .sp-close { background: none; border: 0; color: #fff; font: inherit; font-size: .9rem; cursor: pointer; padding: 6px; }
+#search-panel .sp-close:hover, #search-panel .sp-close:focus-visible { color: var(--gold); }
+#search-panel .sp-count { padding: 10px 16px 4px; font-size: .85rem; color: var(--muted); }
+#search-panel ul { list-style: none; margin: 0; padding: 4px 8px 12px; overflow: auto; }
+#search-panel li a { display: block; padding: 10px; border-radius: 8px; text-decoration: none; color: var(--text); border-bottom: 1px solid var(--line); }
+#search-panel li a:hover, #search-panel li a:focus-visible { background: rgba(246, 196, 83, .15); }
+#search-panel .sp-k { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 4px; color: #fff; background: #50617f; }
+#search-panel .k-post { background: #12397f; } #search-panel .k-lesson { background: #2e7d4f; } #search-panel .k-note { background: #6f50b8; }
+#search-panel .k-calc { background: #c4513b; } #search-panel .k-book { background: #9a6500; } #search-panel .k-vocab { background: #2a6fb8; }
+#search-panel .sp-t { display: block; font-weight: 700; line-height: 1.3; text-align: left; }
+#search-panel .sp-d { display: block; font-size: .88rem; color: var(--muted); line-height: 1.4; margin-top: 2px; text-align: left; }
+#search-panel mark { background: rgba(246, 196, 83, .55); color: inherit; padding: 0 1px; border-radius: 2px; }
+@media (max-width: 640px) {
+  .search-btn { width: 32px; height: 32px; margin-right: 6px; }
+  #search-panel { background: var(--bg); }
+  #search-panel .sp-box { margin: 0; border-radius: 0; max-height: 100dvh; height: 100dvh; box-shadow: none; border-top: 0; }
+  #search-panel .sp-head { padding: 10px; }
+}
 """
 CSS += """
 /* Figures follow the chosen mode (Butch 2026-11-27): in dark mode, white-paper charts and diagrams turn dark
