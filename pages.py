@@ -12,6 +12,8 @@ from content import ABOUT, ALTOS, ALTOS_SERIES, BLOG, BLOG_CATEGORIES, CERTIFICA
 from highlight import highlight
 from share_cards import card_for
 from glossary import GLOSSARY, GLOSSARY_INTRO
+import re
+from treasury_glossary import GLOSSARY_CHECKED, GLOSSARY_URL, TERMS as GL_TERMS, TREASURY_INTRO, TREASURY_NOTE, term_id
 from lessons import LAST_CHECKED, LESSONS, TUTORIAL
 from vocab import MODULES, VOCAB, module_url, word_source
 from notes import NOTES, NOTES_INFO, OUTLINE, note_url
@@ -1123,6 +1125,8 @@ def courses():
         photo_title(NOTES_INFO["title"]),
         t.p(NOTES_INFO["intro"], class_="lead"),
         t.p(NOTES_INFO["disclaimer"], class_="muted"),
+        t.p("New to a word like RCD, SEF or assessed value? ", t.a("See the Treasury Glossary", Raw(" &rarr;"), href=GLOSSARY_URL),
+            class_="gl-cta"),
         t.div([note_card(n) for n in live], class_="lesson-list") if live else
         None,  # no "comes out" banner or "Coming next" list: AdSense treats upcoming rosters as unfinished pages
         description=f"Free study notes on local treasury work in the Philippines: local revenue, "
@@ -1134,17 +1138,17 @@ def courses():
 def note_block(b):
     # class "say" marks what the Listen recording reads, one per part of audio.note_parts (it highlights each in turn)
     if isinstance(b, str):
-        return t.p(b, class_="say")
+        return t.p(link_terms(b), class_="say")
     kind = b[0]
     if kind == "h":
         return t.h2(b[1], class_="say")
     if kind == "list":
-        return t.ul([t.li(x, class_="say") for x in b[1]])
+        return t.ul([t.li(link_terms(x), class_="say") for x in b[1]])
     if kind == "tip":
-        return t.p(t.b("Tip: "), b[1], class_="tip say")
+        return t.p(t.b("Tip: "), link_terms(b[1]), class_="tip say")
     if kind == "table":
         # shown as stacked rows (label, then text) so it reads well on phones
-        return t.div([t.div(t.p(t.b(row[0]), class_="row-label"), t.p(row[1]), class_="level-row say") for row in b[2]], class_="level-rows")
+        return t.div([t.div(t.p(t.b(row[0]), class_="row-label"), t.p(link_terms(row[1])), class_="level-row say") for row in b[2]], class_="level-rows")
     raise ValueError(kind)
 
 
@@ -1162,7 +1166,7 @@ def note_page(n):
             listen_box(n, "note"),  # Butch 2026-11-28: the blog's Listen voice on Study Notes too
             t.p(n["summary"], class_="lead say"),
             t.p("✓ Last checked: " + NOTES_INFO["checked"] + " · against " + n.get("checked_against", "RA 7160 (Local Government Code) and its amendments"), class_="checked"),
-            [note_block(b) for b in n["body"]],
+            with_terms(lambda: [note_block(b) for b in n["body"]]),
             t.div(t.h3(ex_title, class_="say"), t.ol([t.li(s_, class_="say") for s_ in steps]), t.p(t.b("Answer: "), ex_answer, class_="say"), class_="card example"),
             # a link to a blog post shows only once that post is live (no links to unpublished pages)
             t.p(n["link"][0], " ", t.a(n["link"][1] + " →", href=n["link"][2])) if n.get("link") and post_is_live(n["link"][2]) else None,
@@ -1610,7 +1614,7 @@ def is_chart(path):
 
 def blog_block(x):
     if isinstance(x, str):
-        return t.p(x)
+        return t.p(link_terms(x))
     kind, *rest = x
     if kind == "h":
         return t.h3(rest[0], id=heading_id(rest[0]))
@@ -1623,7 +1627,7 @@ def blog_block(x):
         return t.figure(t.img(src=asset_url(path), alt=caption, loading="lazy"), t.figcaption(caption),
                         class_=" ".join(["screenshot", *size, *(["chart"] if is_chart(path) else [])]))
     if kind == "point":
-        return t.p(t.b(rest[0] + "."), " ", rest[1], class_="point")
+        return t.p(t.b(rest[0] + "."), " ", link_terms(rest[1]), class_="point")
     if kind == "source":
         before, label, url, after = rest
         return t.p(before, t.a(label, href=url, target="_blank", rel="noopener"), after, class_="muted source")
@@ -1903,7 +1907,7 @@ def blog_post(b):
         t.p(b["summary"], class_="lead") if b.get("summary") else "",
         t.hr(class_="lead-rule") if b.get("summary") else "",
         post_contents(b),
-        [blog_block(x) for x in b["body"]],
+        with_terms(lambda: [blog_block(x) for x in b["body"]]),
         class_="post",
         data_cat=b["category"],
     )
@@ -2480,7 +2484,8 @@ def start_here():
         step(2, "blue", "Learn the basics", "Read the Study Notes in order",
              "Each note explains one part of local treasury work in plain words, gives a worked example, and ends "
              "with a 10-question quiz. Read them from Note 1, since each one builds on the notes before it.",
-             [item(f"Note {n['number']}", n["title"], note_url(n), "with quiz") for n in notes[:3]],
+             [*(item(f"Note {n['number']}", n["title"], note_url(n), "with quiz") for n in notes[:3]),
+              item("Glossary", "Treasury words in plain language", GLOSSARY_URL, f"{len(GL_TERMS)} terms, A to Z")],
              (f"All {len(notes)} study notes", NOTES_INFO["url"]) if len(notes) > 3 else None),
         step(3, "green", "See the work up close", "Go inside the local treasury",
              "Longer posts on what really happens in a treasury office: where a local government’s money comes from, "
@@ -2716,7 +2721,116 @@ def disclaimer():
         "is not an official government issuance or legal advice, and is not endorsed by any office.")
 
 
-PARTS = {"/": home, START_URL: start_here, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page}
+# ---- Treasury Glossary (Butch 2026-12-02) ----
+# /glossary/: plain-word meanings of treasury terms, A to Z (treasury_glossary.py). Posts and study notes link
+# a term the first time it appears in their body text, so a reader can look it up in one tap.
+
+def _term_patterns():
+    abbrs, names, key = [], [], {}
+    for g in GL_TERMS:
+        if g.get("link") is False:
+            continue
+        if g.get("abbr") and g["abbr"] not in ("OR", "CA", "TD", "ND", "AV"):  # short forms that are also everyday words
+            abbrs.append(g["abbr"]); key[g["abbr"]] = g
+        for name in [g["term"], *g.get("also", [])]:
+            if name.isupper():
+                abbrs.append(name); key[name] = g
+            else:
+                names.append(name.lower()); key[name.lower()] = g
+    alt = lambda xs: "|".join(re.escape(x) for x in sorted(xs, key=len, reverse=True))
+    return re.compile(rf"\b(?:(?P<a>{alt(abbrs)})|(?i:(?P<n>{alt(names)})))s?\b"), key
+
+
+GLOSS_RE, GLOSS_KEY = _term_patterns()
+_gloss_seen = None  # the terms already linked on the page being built; None = do not link
+
+
+def with_terms(build):
+    """Build a post or note body, linking each glossary term the first time it appears."""
+    global _gloss_seen
+    _gloss_seen = set()
+    try:
+        return build()
+    finally:
+        _gloss_seen = None
+
+
+def link_terms(text):
+    if _gloss_seen is None or not isinstance(text, str):
+        return text
+    out, pos = [], 0
+    for m in GLOSS_RE.finditer(text):
+        g = GLOSS_KEY[m.group("a") or m.group("n").lower()]
+        if term_id(g) in _gloss_seen:
+            continue
+        _gloss_seen.add(term_id(g))
+        out += [text[pos:m.start()], t.a(m.group(0), href=f"{GLOSSARY_URL}#{term_id(g)}", class_="gl-term",
+                                         title=g["term"] + (f" ({g['abbr']})" if g.get("abbr") else ""))]
+        pos = m.end()
+    return out + [text[pos:]] if out else text
+
+
+def page_title(href):
+    """The title of a live note or post, or None if it is scheduled or unknown (no links to unpublished pages)."""
+    for n in NOTES:
+        if note_url(n) == href:
+            return f"Study Note {n['number']}: {n['title']}" if note_is_live(n) else None
+    for b in live_posts():
+        if post_url(b) == href:
+            return b["title"]
+    return None
+
+
+def glossary_term(g):
+    more = next(((href, page_title(href)) for href in g.get("more", []) if page_title(href)), None)
+    by_name = {x["term"]: x for x in GL_TERMS}
+    see = [by_name[s_] for s_ in g.get("see", [])]
+    return t.div(
+        t.dt(t.span(g["term"]), t.span(g["abbr"], class_="gl-abbr") if g.get("abbr") else None),
+        t.dd(
+            t.p(g["means"]),
+            t.p(t.b("Also called: "), ", ".join(g["also"])) if g.get("also") else None,
+            t.p(t.b("Law: "), g["law"], class_="gl-law"),
+            t.p(t.b("Read more: "), t.a(more[1], Raw(" &rarr;"), href=more[0]), class_="gl-more") if more else None,
+            t.p(t.b("See also: "), [[", " if i else "", t.a(x["term"], href="#" + term_id(x))] for i, x in enumerate(see)],
+                class_="gl-see") if see else None,
+        ),
+        class_="term", id=term_id(g),
+    )
+
+
+def treasury_glossary():
+    letters = {}
+    for g in GL_TERMS:
+        letters.setdefault(g["term"][0].upper(), []).append(g)
+    ld = {"@context": "https://schema.org", "@type": "DefinedTermSet", "name": "Treasury Glossary",
+          "url": f"https://{SITE['domain']}{GLOSSARY_URL}",
+          "hasDefinedTerm": [{"@type": "DefinedTerm", "name": g["term"], "description": g["means"],
+                              "url": f"https://{SITE['domain']}{GLOSSARY_URL}#{term_id(g)}",
+                              **({"termCode": g["abbr"]} if g.get("abbr") else {})} for g in GL_TERMS]}
+    return part(
+        "Treasury Glossary", GLOSSARY_URL,
+        t.div(
+            t.p("Glossary", class_="eyebrow"),
+            t.h1("Treasury words in plain language"),
+            t.p(TREASURY_INTRO, class_="lead"),
+            t.p(f"✓ Last checked: {GLOSSARY_CHECKED} · {len(GL_TERMS)} terms", class_="checked"),
+            t.nav(t.p([t.a(L, href=f"#letter-{L.lower()}", class_="tag") for L in letters], class_="word-index gl-letters"),
+                  aria_label="Jump to a letter", class_="gl-jump"),
+            [t.section(t.h2(L, id=f"letter-{L.lower()}", class_="gl-letter"),
+                       t.dl([glossary_term(g) for g in gs], class_="glossary treasury-glossary")) for L, gs in letters.items()],
+            t.p(TREASURY_NOTE, class_="muted gl-note"),
+            class_="lesson-page gl-page",
+        ),
+        description="Plain-word meanings of Philippine local treasury terms, A to Z: RCD, RAAF, SEF, assessed value, "
+                    "cedula, NTA and more, each with the law it comes from.",
+        url=GLOSSARY_URL,
+        seo_title=f"Treasury Glossary: Local Treasury Terms in Plain Words · {SITE['short_name']}",
+        json_ld=ld,
+    )
+
+
+PARTS = {"/": home, START_URL: start_here, GLOSSARY_URL: treasury_glossary, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page}
 
 
 def _full_page(build):
