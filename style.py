@@ -1076,7 +1076,8 @@ CSS += """
 .cb-page .cb-form figcaption { font-size: .92em; line-height: 1.45; text-align: left; color: var(--muted); }
 .cb-page .cb-form figcaption b { color: var(--text); }
 .cb-page .ledger { background: var(--surface); border: 1px solid var(--line); }
-.cb-page .ledger th, .cb-page .ledger td { text-align: left; white-space: normal; min-width: 5.5em; vertical-align: top; }
+.cb-page .ledger th, .cb-page .ledger td { text-align: left; white-space: normal; min-width: 5.5em; vertical-align: top; word-break: normal; overflow-wrap: normal; hyphens: manual; }
+.cb-page .ledger td:nth-child(3) { min-width: 11em; }
 .cb-page .ledger td.num, .cb-page .ledger th.num { text-align: right; white-space: nowrap; min-width: 0; }
 .cb-page .ledger tfoot td { font-weight: 800; border-top: 2px solid var(--text); border-bottom: 3px double var(--text); }
 .cb-page .ledger thead th { white-space: normal; vertical-align: bottom; }
@@ -1091,6 +1092,48 @@ CSS += """
 .cb-page .cb-diffs p { margin: 3px 0; text-align: left; }
 .cb-page .cb-tag { font-weight: 700; color: var(--blue-ink); }
 #cash-book-practice { scroll-margin-top: 96px; }
+/* the full RCD, as in the ALTOS demo (LTOM Book II, Annex 18): A4 sheet scaled to fit the screen */
+.cb-page .sheet-wrap { width: 100%; max-width: 796px; overflow-x: auto; margin: 14px 0 4px; border: 1px solid #cfd5e2; }
+.cb-page .sheet-wrap.fitted { overflow: hidden; }
+.cb-page .sheet { width: 794px; box-sizing: border-box; background: #fff; color: #000; padding: 30px 34px; font: 12px/1.35 "Times New Roman", Times, serif; transform-origin: 0 0; position: relative; text-align: left; }
+.cb-page .sheet:after { content: "SAMPLE ONLY · NOT VALID"; position: absolute; left: 50%; top: 45%; transform: translate(-50%,-50%) rotate(-28deg); font: 800 64px var(--font-display, sans-serif); color: rgba(194,24,91,.10); white-space: nowrap; pointer-events: none; }
+.cb-page .sheet p { margin: 0 0 4px; font-size: 12px; line-height: 1.35; text-align: left; color: #000; }
+.cb-page .sheet table { box-shadow: none; border-radius: 0; font-size: 12px; }
+.cb-page .sheet .rcdtitle { text-align: center; font-size: 15px; font-weight: bold; margin: 2px 0 6px; }
+.cb-page .sheet .lgu { text-align: center; font-weight: bold; font-size: 14px; margin: 0; border-bottom: 1px solid #000; display: inline-block; padding: 0 30px; }
+.cb-page .sheet .lgucap { text-align: center; font-size: 10px; margin: 0; }
+.cb-page .sheet .printed { text-align: center; font-size: 10px; margin: 2px 0 8px; }
+.cb-page .sheet .hdr { width: 100%; margin: 8px 0; border-collapse: collapse; background: transparent; border: 0; }
+.cb-page .sheet .hdr td { padding: 2px 4px; border: none; font-size: 12px; background: transparent; color: #000; }
+.cb-page .sheet .u { border-bottom: 1px solid #000 !important; font-weight: bold; }
+.cb-page .sheet table.g { width: 100%; border-collapse: collapse; margin: 4px 0 8px; background: #fff; border: 0; }
+.cb-page .sheet table.g th, .cb-page .sheet table.g td { border: 1px solid #000; padding: 3px 5px; vertical-align: top; font-size: 12px; color: #000; background: #fff; white-space: normal; font-family: inherit; }
+.cb-page .sheet table.g th { background: #f0f0f0; font-weight: bold; text-align: center; }
+.cb-page .sheet .small th, .cb-page .sheet .small td { font-size: 10px !important; }
+.cb-page .sheet .r { text-align: right; } .cb-page .sheet .c { text-align: center; } .cb-page .sheet .b { font-weight: bold; }
+.cb-page .sheet .sec { font-weight: bold; margin-top: 10px; } .cb-page .sheet .ind { padding-left: 12px; }
+.cb-page .sheet .two { width: 100%; border-collapse: collapse; background: transparent; border: 0; }
+.cb-page .sheet .two > tbody > tr > td, .cb-page .sheet .two > tr > td { vertical-align: top; width: 50%; padding: 0 6px 0 0; border: none; background: transparent; }
+.cb-page .sheet .dsum { background: transparent; border: 0; }
+.cb-page .sheet .dsum td { border: none; padding: 2px 4px; font-size: 12px; background: transparent; color: #000; }
+.cb-page .sheet .dsum .amt { text-align: right; border-bottom: 1px solid #000; min-width: 90px; }
+.cb-page .sheet .sigline { width: 100%; border-collapse: collapse; margin-top: 26px; background: transparent; border: 0; }
+.cb-page .sheet .sigline td { border: none; padding: 1px 4px; text-align: center; font-size: 12px; background: transparent; color: #000; }
+.cb-page .sheet .sigline .nm { border-bottom: 1px solid #000; font-weight: bold; width: 65%; }
+.cb-page .sheet .sigline .dt { border-bottom: 1px solid #000; } .cb-page .sheet .sigline .cap { font-size: 10px; }
+.cb-page .sheet .certbox { width: 100%; border-collapse: collapse; margin-top: 12px; background: transparent; border: 0; }
+.cb-page .sheet .certbox > tbody > tr > td, .cb-page .sheet .certbox > tr > td { width: 50%; vertical-align: top; border: 1px solid #000; padding: 6px 8px; font-size: 12px; background: #fff; color: #000; }
+.cb-page .sheet td, .cb-page .sheet th { text-align: left; }
+.cb-page .sheet table.g th { text-align: center; }
+.cb-page .sheet .ind, .cb-page .sheet .sec { color: #000; text-align: left; font-family: inherit; }
+.cb-page .sheet td.r, .cb-page .sheet .dsum td.amt { text-align: right; }
+.cb-page .sheet td.c, .cb-page .sheet div.c, .cb-page .sheet p.c { text-align: center; }
+.cb-page .sheet p.r { text-align: right; }
+.cb-page .sheet .sigline td { text-align: center; }
+.cb-page .sheet .dsum { width: 100%; }
+.cb-page .sheet td, .cb-page .sheet th { word-break: normal; overflow-wrap: normal; hyphens: manual; min-width: 0; }
+.cb-page .pinch { display: none; }
+@media (max-width: 820px) { .cb-page .pinch { display: block; } }
 @media (max-width: 1024px) { #cash-book-practice { scroll-margin-top: 130px; } }
 """
 CSS += """

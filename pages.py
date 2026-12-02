@@ -1533,6 +1533,127 @@ def cb_form(title, meta, head, rows, total):
     )
 
 
+_ONES = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
+         "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"]
+_TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"]
+
+
+def _big_words(n):
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("-" + _ONES[n % 10] if n % 10 else "")
+    if n < 1000:
+        return _ONES[n // 100] + " Hundred" + (" " + _big_words(n % 100) if n % 100 else "")
+    for d, name in ((10 ** 9, "Billion"), (10 ** 6, "Million"), (1000, "Thousand")):
+        if n >= d:
+            return _big_words(n // d) + " " + name + (" " + _big_words(n % d) if n % d else "")
+    return ""
+
+
+def rcd_words(amount):
+    """'Nine thousand pesos only.' as written on the RCD (same wording as the ALTOS demo)."""
+    cents = int(round(amount * 100))
+    p, c = divmod(cents, 100)
+    w = (_big_words(p) or "Zero").lower()
+    w = w[:1].upper() + w[1:] + (" peso" if p == 1 else " pesos")
+    return w + (f" & {c:02d}/100." if c else " only.")
+
+
+def rcd_sheet(r):
+    """The full RCD, laid out like the ALTOS demo's printed RCD (LTOM Book II, Annex 18). Python port of
+    rcdSheet() in static/altos-demo.js."""
+    m = CB.money
+    td, th = t.td, t.th
+
+    def qft(x):
+        return [td(str(x[0]), class_="c"), td(x[1], class_="c"), td(x[2], class_="c")] if x else [td(), td(), td()]
+
+    def sig(name, cap, date):
+        return t.table(t.tr(td(name.upper() if name else Raw("&nbsp;"), class_="nm"), td(date if name else "", class_="dt")),
+                       t.tr(td(cap, class_="cap"), td("Date", class_="cap")), class_="sigline")
+
+    a1 = r["a1"]
+    a2 = r["a2"]
+    c = r["c"]
+    return t.div(t.div(
+        t.div("REPORT OF COLLECTIONS AND DEPOSITS (RCD)", class_="rcdtitle"),
+        t.div(t.p(r["lgu"], class_="lgu"), style="text-align:center"), t.p("Name of LGU", class_="lgucap"),
+        t.p("Practice sample, made-up data · layout as in the ALTOS demo (LTOM Book II, Annex 18)", class_="printed"),
+        t.table(t.tr(td("Fund :", style="width:24%;white-space:nowrap"), td(r["fund"], class_="u"), td("Date :", style="width:12%"),
+                     td(r["date"], class_="u", style="width:22%")),
+                t.tr(td("Name of Accountable Officer :", style="white-space:nowrap"), td(r["officer"].upper(), class_="u"),
+                     td("Report No. :"), td(r["report"], class_="u")), class_="hdr"),
+        t.div("A. COLLECTIONS", class_="sec"),
+        t.div("1. For Collectors", class_="ind"),
+        t.table(t.tr(th("Type (Form No.)", rowspan="2"), th("Official Receipt/Serial No.", colspan="2"), th("Amount", rowspan="2")),
+                t.tr(th("From"), th("To")),
+                [t.tr(td(x[0]), td(x[1], class_="c"), td(x[2], class_="c"), td(m(x[3]), class_="r")) for x in a1]
+                or t.tr(td(Raw("&nbsp;")), td(), td(), td()), class_="g"),
+        t.div("2. For Liquidating Officers/Treasurers", class_="ind", style="margin-top:6px"),
+        t.table(t.tr(th("Name of Accountable Officer"), th("Report No."), th("Amount")),
+                [t.tr(td(x[0]), td(x[1], class_="c"), td(m(x[2]), class_="r")) for x in a2] or t.tr(td(Raw("&nbsp;")), td(), td()),
+                t.tr(td("Total", colspan="2", class_="r b"), td(m(r["collections"]), class_="r b")), class_="g"),
+        t.div("B. REMITTANCES/DEPOSITS", class_="sec"),
+        t.table(t.tr(th("Accountable Officer/Bank"), th("Reference"), th("Amount")),
+                [t.tr(td(x[0]), td(x[1]), td(m(x[2]), class_="r")) for x in r["b"]] or t.tr(td("None"), td(), td("-", class_="r")),
+                t.tr(td("Total", colspan="2", class_="r b"), td(m(r["remitted"]) if r["remitted"] else "-", class_="r b")), class_="g"),
+        t.div("C. ACCOUNTABILITY FOR ACCOUNTABLE FORMS", class_="sec"),
+        t.table(t.tr(th("Name of Form & No.", rowspan="3"), th("Beginning Balance", colspan="3"), th("Receipts", colspan="3"),
+                     th("Issued", colspan="3"), th("Ending Balance", colspan="3")),
+                t.tr([[th("Qty.", rowspan="2"), th("Inclusive Serial Nos.", colspan="2")] for _ in range(4)]),
+                t.tr([[th("From"), th("To")] for _ in range(4)]),
+                [t.tr(td(x[0]), qft(x[1]), qft(x[2]), qft(x[3]), qft(x[4])) for x in c]
+                or t.tr(td("None (no official receipts issued by this officer in this report)", colspan="13", class_="c")),
+                class_="g small"),
+        t.div("D. SUMMARY OF COLLECTIONS AND REMITTANCES/DEPOSITS", class_="sec"),
+        t.table(t.tr(
+            td(t.table(
+                t.tr(td("Beginning Balance:", colspan="2"), td(m(r["begin"]) if r["begin"] else "-", class_="amt")),
+                t.tr(td("Add: Collections", colspan="3")),
+                t.tr(td(style="width:20px"), td("Cash:"), td(m(r["cash"]) if r["cash"] else "-", class_="amt")),
+                t.tr(td(), td("Checks:"), td(m(r["checks_total"]) if r["checks_total"] else "-", class_="amt")),
+                t.tr(td(), td("TOTAL:", class_="b"), td(m(r["collections"]), class_="amt b")),
+                t.tr(td("Less: Remittance/Deposit to Cashier/Treasurer/Depository Bank:", colspan="2"),
+                     td(m(r["remitted"]) if r["remitted"] else "-", class_="amt")),
+                t.tr(td("Balance:", colspan="2", class_="b"), td(m(r["balance"]) if r["balance"] else "-", class_="amt b")),
+                class_="dsum")),
+            td(t.div("List of Checks", class_="ind"),
+               t.table(t.tr(th("Check No."), th("Payor"), th("Amount")),
+                       [t.tr(td(x[0]), td(x[1]), td(m(x[2]), class_="r")) for x in r["checks"]]
+                       or t.tr(td("-", class_="c"), td(), td("-", class_="r")), class_="g small"))), class_="two"),
+        t.table(t.tr(
+            td(t.div("CERTIFICATION", class_="b c"),
+               t.p("I hereby certify that the foregoing report of collections and deposits and accountability of accountable "
+                   "forms is true and correct."),
+               sig(r["cert"][0], "Name and Signature – Accountable Officer", r["date"]),
+               t.p(r["cert"][1], class_="small c", style="margin:0")),
+            td(t.div("VERIFICATION AND ACKNOWLEDGMENT", class_="b c"),
+               [t.p(r["ver_note"], style="font-style:italic")] if r["ver_note"] else [
+                   t.p("I hereby certify that the foregoing report of the collection has been verified and acknowledge receipt of "
+                       + rcd_words(r["remitted"])),
+                   t.p("PHP " + m(r["remitted"]), class_="r b"),
+                   sig(r["ver"][0], r["ver"][2], r["date"]),
+                   t.p(r["ver"][1], class_="small c", style="margin:0")])), class_="certbox"),
+        class_="sheet"), class_="sheet-wrap")
+
+
+# the RCD keeps its A4 layout and is scaled down to fit a phone (same as the ALTOS demo); without the script it scrolls
+SHEET_SCRIPT = """
+(function () {
+  function fit() {
+    document.querySelectorAll('.cb-page .sheet-wrap').forEach(function (w) {
+      var sh = w.firstElementChild, k = Math.min(1, w.clientWidth / sh.offsetWidth);
+      sh.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+      w.style.height = (sh.offsetHeight * k) + 'px'; w.classList.add('fitted');
+    });
+  }
+  fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
+  document.addEventListener('toggle', fit, true);
+})();
+"""
+
+
 def cb_block(b):
     if isinstance(b, str):
         return t.p(b)
@@ -1555,6 +1676,8 @@ def cb_block(b):
         return t.div(t.p(t.b("By the end of this part, you will be able to:")), t.ul([t.li(x) for x in b[1]]), class_="card learn")
     if k == "form":
         return cb_form(*b[1:])
+    if k == "rcd":
+        return [rcd_sheet(b[1]), t.p("The form keeps its printed layout. Pinch to zoom in on a phone.", class_="cb-cite pinch")]
     if k == "diffs":
         return t.div([t.div(t.p(t.b(topic)), t.p(t.span("LTOM: ", class_="cb-tag"), ltom), t.p(t.span("GAM for LGUs: ", class_="cb-tag"), gam),
                             class_="level-row") for topic, ltom, gam in b[1]], class_="level-rows cb-diffs")
@@ -1587,6 +1710,7 @@ def cb_page(p):
             t.p("Tap your answer. A green ✓ means you got it right; a red ✗ means try to learn the right one, shown in green."),
             practice_list(p["quiz"]),
             [t.h2("Laws and rules cited"), t.ul([t.li(x) for x in p["sources"]], class_="note-sources")],
+            t.script(Raw(SHEET_SCRIPT)),
             react_box(CB.part_url(p)),
             t.div(
                 t.a(f"← Part {prv['number']}", href=CB.part_url(prv)) if prv else t.span(),

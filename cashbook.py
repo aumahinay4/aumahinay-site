@@ -69,6 +69,21 @@ def table(title, meta, head, rows, total=None):
     return ("form", title, meta, list(head), rows, total)
 
 
+def rcd(fund, date, officer, report, a1=(), a2=(), b=(), c=(), begin=D(0), checks=(), cert=("", ""),
+        ver=("", "", "Name and Signature"), ver_note=None):
+    """A full Report of Collections and Deposits, laid out like the one in the ALTOS demo (LTOM Book II, Annex 18).
+    a1: [(form, from, to, amount)] own receipts; a2: [(officer, report no., amount)]; b: [(officer or bank, ref, amount)];
+    c: [(form, beginning, receipts, issued, ending)], each a (qty, from, to) or None; checks: [(check no., payor, amount)]."""
+    collections = sum((D(x[3]) for x in a1), D(0)) + sum((D(x[2]) for x in a2), D(0))
+    remitted = sum((D(x[2]) for x in b), D(0))
+    chk = sum((D(x[2]) for x in checks), D(0))
+    return ("rcd", {"lgu": LGU, "fund": fund, "date": date, "officer": officer, "report": report,
+                    "a1": list(a1), "a2": list(a2), "b": list(b), "c": list(c), "begin": D(begin),
+                    "cash": collections - chk, "checks_total": chk, "collections": collections,
+                    "remitted": remitted, "balance": D(begin) + collections - remitted, "checks": list(checks),
+                    "cert": cert, "ver": ver, "ver_note": ver_note})
+
+
 def check_sum(rows, col):
     return sum((D(r[col]) for r in rows if r[col] is not None), D(0))
 
@@ -112,38 +127,23 @@ P1_TRY_FORM1, P1_TRY_BAL, _, _ = ledger(
 )
 
 
-def rcd_collector(title, report, ors, total, forms):
-    """The collector's RCD in four short tables: collections, remittance, accountable forms, summary."""
-    first, last = ors[0][0], ors[-1][0]
-    return [
-        table(title, [("LGU", LGU), ("Fund", "General Fund"), ("Accountable officer", "Ana Reyes, Collector"),
-                      ("Date", report[1]), ("Report No.", report[0])],
-              ["Type (Form No.)", "Official Receipt No. (from – to)", "Amount"],
-              [["AF No. 51", f"{first} – {last}", total]],
-              ["", "Total collections", total]),
-        table("Remittances and deposits", [],
-              ["Accountable officer / bank", "Reference", "Amount"],
-              [["Carla Santos, Liquidating Officer", f"RCD No. {report[0]}", total]]),
-        table("Accountability for accountable forms (AF No. 51)", [],
-              ["", "Quantity", "Serial numbers"], forms),
-        table("Summary of collections and remittances", [],
-              ["", "Amount"],
-              [["Undeposited collections, last report", D(0)],
-               ["Collections, this report", total],
-               ["Remitted to the Liquidating Officer", total],
-               ["Balance", D(0)]]),
-    ]
+COL_VER = ("Carla Santos", "Liquidating Officer", "Name and Signature")
+P1_RCD = rcd(
+    "General Fund", "March 1, 2027", "Ana Reyes", "01-045",
+    a1=[("AF No. 51", "0012501", "0012506", P1_TOTAL)],
+    b=[("Carla Santos, Liquidating Officer", "RCD No. 01-045", P1_TOTAL)],
+    c=[("AF No. 51 (Official Receipt)", (50, "0012501", "0012550"), None, (6, "0012501", "0012506"),
+        (44, "0012507", "0012550"))],
+    checks=[("LBP 7745120", "Gold Rice Trading", D("4200"))],
+    cert=("Ana Reyes", "Collector"), ver=COL_VER)
 
-
-P1_RCD = rcd_collector(
-    "Report of Collections and Deposits (RCD) of the collector", ("01-045", "March 1, 2027"), P1_ORS, P1_TOTAL,
-    [["Beginning balance", "50", "0012501 – 0012550"], ["Received", "0", "—"],
-     ["Issued (including the cancelled one)", "6", "0012501 – 0012506"], ["Ending balance", "44", "0012507 – 0012550"]])
-
-P1_TRY_RCD = rcd_collector(
-    "Answer: RCD No. 01-046 of the collector", ("01-046", "March 2, 2027"), P1_TRY_ORS, P1_TRY_TOTAL,
-    [["Beginning balance", "44", "0012507 – 0012550"], ["Received", "0", "—"],
-     ["Issued", "5", "0012507 – 0012511"], ["Ending balance", "39", "0012512 – 0012550"]])
+P1_TRY_RCD = rcd(
+    "General Fund", "March 2, 2027", "Ana Reyes", "01-046",
+    a1=[("AF No. 51", "0012507", "0012511", P1_TRY_TOTAL)],
+    b=[("Carla Santos, Liquidating Officer", "RCD No. 01-046", P1_TRY_TOTAL)],
+    c=[("AF No. 51 (Official Receipt)", (44, "0012507", "0012550"), None, (5, "0012507", "0012511"),
+        (39, "0012512", "0012550"))],
+    cert=("Ana Reyes", "Collector"), ver=COL_VER)
 
 # ---------------------------------------------------------------- Part 2: the liquidating officer
 BEN_1 = D("5400")      # Ben Cruz, RCD 02-031, OR 0011201 to 0011208
@@ -160,19 +160,16 @@ BEN_2 = D("4850")      # March 2, RCD 02-032
 CARLA_OWN_2 = D("10650")  # March 2, OR 0013005 to 0013010
 LO_2 = P1_TRY_TOTAL + BEN_2 + CARLA_OWN_2
 
-P2_LO_RCD = [
-    table("RCD of the Liquidating Officer, collections",
-          [("LGU", LGU), ("Fund", "General Fund"), ("Accountable officer", "Carla Santos, Liquidating Officer"),
-           ("Date", "March 1, 2027"), ("Report No.", "112")],
-          ["Name of accountable officer", "Report No.", "Amount"],
-          [["Ana Reyes, Collector", "01-045", P1_TOTAL],
-           ["Ben Cruz, Collector", "02-031", BEN_1],
-           ["Carla Santos (own collections, AF No. 51, OR 0013001 – 0013004)", "—", CARLA_OWN_1_TOTAL]],
-          ["", "Total", LO_1]),
-    table("Remittances and deposits", [],
-          ["Accountable officer / bank", "Reference", "Amount"],
-          [["Municipal Treasurer", "RCD No. 112", LO_1]]),
-]
+LO_VER = ("Municipal Treasurer", "Municipal Treasurer", "Name and Signature – Cashier/Treasurer")
+P2_LO_RCD = rcd(
+    "General Fund", "March 1, 2027", "Carla Santos", "112",
+    a1=[("AF No. 51", "0013001", "0013004", CARLA_OWN_1_TOTAL)],
+    a2=[("Ana Reyes", "01-045", P1_TOTAL), ("Ben Cruz", "02-031", BEN_1)],
+    b=[("Municipal Treasurer", "RCD No. 112", LO_1)],
+    c=[("AF No. 51 (Official Receipt)", (50, "0013001", "0013050"), None, (4, "0013001", "0013004"),
+        (46, "0013005", "0013050"))],
+    checks=[("LBP 7745120", "Gold Rice Trading", D("4200"))],
+    cert=("Carla Santos", "Liquidating Officer"), ver=LO_VER)
 
 P2_FORM2, P2_FORM2_BAL, _, _ = ledger(
     "Cashbook (Liquidating Officer), LTOM Form No. 2",
@@ -183,14 +180,14 @@ P2_FORM2, P2_FORM2_BAL, _, _ = ledger(
     head=("Date", "Report No.", "Particulars", "Debit", "Credit", "Balance on hand"),
 )
 
-P2_TRY_RCD = table(
-    "Answer: RCD No. 113 of the Liquidating Officer, collections",
-    [("Date", "March 2, 2027"), ("Report No.", "113")],
-    ["Name of accountable officer", "Report No.", "Amount"],
-    [["Ana Reyes, Collector", "01-046", P1_TRY_TOTAL],
-     ["Ben Cruz, Collector", "02-032", BEN_2],
-     ["Carla Santos (own collections, OR 0013005 – 0013010)", "—", CARLA_OWN_2]],
-    ["", "Total", LO_2])
+P2_TRY_RCD = rcd(
+    "General Fund", "March 2, 2027", "Carla Santos", "113",
+    a1=[("AF No. 51", "0013005", "0013010", CARLA_OWN_2)],
+    a2=[("Ana Reyes", "01-046", P1_TRY_TOTAL), ("Ben Cruz", "02-032", BEN_2)],
+    b=[("Municipal Treasurer", "RCD No. 113", LO_2)],
+    c=[("AF No. 51 (Official Receipt)", (46, "0013005", "0013050"), None, (6, "0013005", "0013010"),
+        (40, "0013011", "0013050"))],
+    cert=("Carla Santos", "Liquidating Officer"), ver=LO_VER)
 
 P2_TRY_FORM2, P2_TRY_BAL, _, _ = ledger(
     "Answer: Cashbook (Liquidating Officer), March 2",
@@ -205,26 +202,23 @@ P2_TRY_FORM2, P2_TRY_BAL, _, _ = ledger(
 LO_3 = D("12400")            # March 3, LO RCD 114
 CIB_OPEN = D("2500000")      # Cash in Bank, General Fund, LBP current account, March 1
 
+T_VER = ("", "", "Name and Signature")
+T_NOTE = ("Not filled in: this is the Treasurer’s own RCD. The validated deposit slips are attached instead "
+          "(LTOM Book II, Annex 18, instruction A.11).")
+T_CERT = ("Municipal Treasurer", "Municipal Treasurer")
 P3_T_RCD = [
-    table("RCD of the Treasurer, March 1",
-          [("Accountable officer", "Municipal Treasurer"), ("Date", "March 1, 2027"), ("Report No.", "063")],
-          ["Source of collections", "Report No.", "Amount"],
-          [["Carla Santos, Liquidating Officer", "112", LO_1]], ["", "Total collections", LO_1]),
-    table("Remittances and deposits, March 1", [],
-          ["Bank", "Reference", "Amount"],
-          [["None today: received after the bank's cut-off", "—", D(0)]],
-          ["", "Undeposited, to be deposited the next banking day", LO_1]),
-    table("RCD of the Treasurer, March 2",
-          [("Date", "March 2, 2027"), ("Report No.", "064")],
-          ["Source of collections", "Report No.", "Amount"],
-          [["Undeposited collections, RCD No. 063", "063", LO_1],
-           ["Carla Santos, Liquidating Officer", "113", LO_2]], ["", "Total to account for", LO_1 + LO_2]),
-    table("Remittances and deposits, March 2", [],
-          ["Bank", "Reference", "Amount"],
-          [["LBP, General Fund current account", "Deposit slip 0045871", LO_1],
-           ["LBP, General Fund current account", "Deposit slip 0045872", LO_2]],
-          ["", "Total deposited", LO_1 + LO_2]),
+    rcd("General Fund", "March 1, 2027", "Municipal Treasurer", "063",
+        a2=[("Carla Santos, Liquidating Officer", "112", LO_1)],
+        checks=[("LBP 7745120", "Gold Rice Trading", D("4200"))], cert=T_CERT, ver=T_VER, ver_note=T_NOTE),
+    rcd("General Fund", "March 2, 2027", "Municipal Treasurer", "064", begin=LO_1,
+        a2=[("Carla Santos, Liquidating Officer", "113", LO_2)],
+        b=[("LBP, General Fund current account", "DS 0045871", LO_1),
+           ("LBP, General Fund current account", "DS 0045872", LO_2)], cert=T_CERT, ver=T_VER, ver_note=T_NOTE),
 ]
+
+P3_TRY_RCD = rcd("General Fund", "March 3, 2027", "Municipal Treasurer", "065",
+                 a2=[("Carla Santos, Liquidating Officer", "114", LO_3)],
+                 b=[("LBP, General Fund current account", "DS 0045873", LO_3)], cert=T_CERT, ver=T_VER, ver_note=T_NOTE)
 
 P3_CIT, P3_CIT_BAL, P3_CIT_DR, P3_CIT_CR = ledger(
     "Cashbook – Cash in Treasury (LTOM Annex 12)",
@@ -461,9 +455,9 @@ PARTS = [
             "Because the treasurer has designated a Liquidating Officer, she prepares it in five copies: four go "
             "to the Liquidating Officer and she keeps the fifth (LTOM Book II, Section 89; GAM for LGUs, Section 65). "
             "Her report number follows one series per year; 01-045 here means collector number 01, report 045.",
-            *P1_RCD,
-            ("cite", "Layout: LTOM Book II, Annex 18 (Report of Collections and Deposits), shortened. The "
-                     "certification is signed by Ana; the verification portion by the Liquidating Officer."),
+            P1_RCD,
+            ("cite", "Layout: the RCD as printed in the ALTOS demo, which follows LTOM Book II, Annex 18. Ana signs the "
+                     "certification; the Liquidating Officer signs the verification and acknowledgment."),
             ("h", "Step 3: Post to the Collector's Cashbook"),
             "Ana's own cashbook is LTOM Form No. 1. Its instructions say: the Debit column takes the total "
             "collections per RCD, the Credit column takes the amount remitted to the Liquidating Officer, and the "
@@ -478,7 +472,7 @@ PARTS = [
                 table("Official receipts issued, March 2 (AF No. 51)", [],
                       ["OR No.", "Payor", "Nature of collection", "Amount", "Paid in"], P1_TRY_ORS),
             ], [
-                *P1_TRY_RCD, P1_TRY_FORM1,
+                P1_TRY_RCD, P1_TRY_FORM1,
                 f"Total collections: ₱{money(P1_TRY_TOTAL)}. Five receipts were issued, so 39 remain "
                 "(0012512 to 0012550). The balance on hand is ₱0.00.",
             ]),
@@ -551,9 +545,10 @@ PARTS = [
             table("Carla's own receipts, March 1 (AF No. 51)", [], ["OR No.", "Payor", "Nature of collection",
                                                                    "Amount", "Paid in"],
                   CARLA_OWN_1, ["", "", "Total", CARLA_OWN_1_TOTAL, ""]),
-            *P2_LO_RCD,
-            ("cite", "Layout: LTOM Book II, Annex 18, instruction 6 \"For Liquidating Officers/Treasurers\": the name of "
-                     "the officer remitting, the report number, and the amount."),
+            P2_LO_RCD,
+            ("cite", "Carla's own receipts go in A.1 (For Collectors); the collectors' reports go in A.2 (For Liquidating "
+                     "Officers/Treasurers), with the officer's name, report number and amount (LTOM Book II, Annex 18, "
+                     "instruction 6)."),
             ("h", "Step 3: Post to the Liquidating Officer's Cashbook"),
             "LTOM Form No. 2 is kept per fund. The Debit column takes the collections turned over by the collectors "
             "together with the Liquidating Officer's own collections; the Credit column takes what she turns over to "
@@ -652,9 +647,9 @@ PARTS = [
             ("yourturn", [
                 f"On Wednesday, March 3, Carla turns over LO RCD No. 114 for ₱{money(LO_3)} before the bank's "
                 "cut-off, and the Treasurer deposits it the same day with deposit slip 0045873. Prepare the "
-                "Treasurer's entries (RCD No. 065) in both cashbooks.",
+                "Treasurer's RCD No. 065 and the entries in both cashbooks.",
             ], [
-                P3_TRY_CIT, P3_TRY_CIB,
+                P3_TRY_RCD, P3_TRY_CIT, P3_TRY_CIB,
                 f"Cash in Treasury ends at ₱{money(P3_TRY_CIT_BAL)}. Cash in Bank ends at "
                 f"₱{money(P3_TRY_CIB_BAL)}: ₱{money(CIB_OPEN)} + ₱{money(LO_1)} + ₱{money(LO_2)} + "
                 f"₱{money(LO_3)}.",
@@ -1005,3 +1000,9 @@ from notes_2_10 import _spread  # noqa: E402  (moves the right answer around A t
 
 for _p in PARTS:
     _p["quiz"] = _spread(_p["quiz"])
+
+# the full RCDs (Parts 1-3) must agree with the cashbooks
+assert P1_RCD[1]["collections"] == P1_TOTAL and P1_RCD[1]["balance"] == 0 and P1_RCD[1]["cash"] == D("4800")
+assert P2_LO_RCD[1]["collections"] == LO_1 and P2_TRY_RCD[1]["collections"] == LO_2
+assert P3_T_RCD[0][1]["balance"] == LO_1
+assert P3_T_RCD[1][1]["balance"] == 0 and P3_TRY_RCD[1]["balance"] == 0
