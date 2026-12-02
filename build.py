@@ -10,7 +10,9 @@ from content import SITE
 from lessons import LESSONS
 from datetime import datetime
 from email.utils import format_datetime
-from html import escape
+from html import escape, unescape
+import json
+import re
 
 from pages import NOINDEX_URLS, ROUTES, live_notes, TUTORIALS, lesson_is_live, lesson_url, live_posts, not_found, post_teaser, post_url, PH, TUTORIAL
 
@@ -52,6 +54,51 @@ def sitemap(site):
                    if (route != "/study-notes/" or live_notes()) and route not in NOINDEX_URLS)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+
+
+# Site search (Butch 2026-12-02): the search box reads this list in the reader's browser.
+# Only the sitemap's pages go in, so hidden, scheduled and noindex pages never show up.
+SEARCH_SKIP = {"/", "/privacy/", "/terms/", "/disclaimer/", "/contact/"}
+
+
+def search_kind(route):
+    """The coloured label on a search result, and its CSS class."""
+    if route.startswith("/blog/"):
+        return "Post", "post"
+    if route.startswith("/tutorials/english-exam-vocabulary/"):
+        return "Vocabulary", "vocab"
+    if route.startswith("/tutorials/"):
+        return "Lesson", "lesson"
+    if route.startswith("/study-notes/"):
+        return "Study note", "note"
+    if route.startswith("/tools/"):
+        return ("Calculator", "calc") if "calculator" in route else ("Tool", "calc")
+    if route.startswith("/book/"):
+        return "Book", "book"
+    return "Page", "page"
+
+
+def _plain(fragment):
+    return unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def search_index(site):
+    items = []
+    for loc in re.findall(r"<loc>([^<]+)</loc>", sitemap(site)):
+        route = loc.removeprefix(site)
+        page = DIST / route.strip("/") / "index.html"
+        if route in SEARCH_SKIP or not page.exists():
+            continue
+        html = page.read_text(encoding="utf-8")
+        title = _plain(re.search(r"<title>(.*?)</title>", html, re.S).group(1))
+        title = re.split(r" [·|—] ", title)[0]
+        desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+        main = re.search(r"<main.*?</main>", html, re.S)
+        body = _plain(re.sub(r"<(script|style)\b.*?</\1>", " ", main.group(0) if main else "", flags=re.S))
+        kind, css = search_kind(route)
+        items.append({"u": route, "t": title, "d": unescape(desc.group(1)) if desc else "", "k": kind, "c": css,
+                      "b": body[:4000]})
+    return json.dumps(items, ensure_ascii=False, separators=(",", ":"))
 
 
 # Lesson 0 has no publish date; the Tutorials page went live on this day.
@@ -131,6 +178,9 @@ def build():
         (DIST / "ads.txt").write_text(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n")
     (DIST / "sitemap.xml").write_text(sitemap(site), encoding="utf-8")
     (DIST / "feed.xml").write_text(feed(site), encoding="utf-8")
+    (DIST / "search-index.json").write_text(search_index(site), encoding="utf-8")
+    # the search list is for the search box only: keep it out of Google
+    (DIST / "_headers").write_text("/search-index.json\n  X-Robots-Tag: noindex\n")
     # IndexNow key file: proves to Bing and other IndexNow engines that this site sends the pings
     (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n")
     # GitHub Pages custom domain file
