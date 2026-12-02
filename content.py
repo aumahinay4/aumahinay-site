@@ -751,7 +751,8 @@ BLOG = [
             "otherwise the calculator treats them as unpaid and late, and adds interest instead "
             "of the discount. For example, if you paid the first three quarters on time and now "
             "pay the fourth by December 31, mark Q1 to Q3 \"Paid\" and the 10% discount applies to "
-            "Q4.",
+            "Q4. To pay next year's tax in the same payment, tick \"Also pay next year in advance\"; "
+            "it is added with its own discount, as on the treasurer's order of payment.",
             ("h", "Three Ways to Pay the Same ₱500"),
             "Let us take the same residential lot, with the built-in rates: market value "
             "₱500,000, assessed value ₱25,000, yearly tax ₱500. Here is what the calculator shows"
@@ -768,15 +769,14 @@ BLOG = [
             ("point",
              "Paid late",
              "Tax year 2026, nothing paid until November 20, 2026. Interest is 2% for each month or "
-             "part of a month after each quarter's deadline, the month of payment included. The "
-             "first quarter is eight months late (16%), the second five months (10%) and the "
-             "third two months (4%): ₱37.50 of interest on ₱375. The fourth quarter is not "
-             "yet due, but it gets no discount, because the discount is only for properties "
-             "without any delinquency: ₱125. You pay ₱537.50."),
-            "On this small lot, the gap between the best habit and the worst is ₱137.50 a year. It "
+             "part of a month, counted from January with the month of payment included, as "
+             "the treasurer's order of payment does. January to November is 11 months, so the "
+             "first three quarters each carry 22%: ₱82.50 of interest on ₱375. The fourth quarter "
+             "is not yet due, so it still earns the 10% discount: ₱112.50. You pay ₱570."),
+            "On this small lot, the gap between the best habit and the worst is ₱170 a year. It "
             "grows with the property. A ₱1.5 million house has an assessed value of "
             "₱375,000 and a yearly tax of ₱7,500. Paid two years ahead, it costs ₱6,000. Paid as "
-            "late as in the third example, it costs ₱8,062.50. That is a difference of ₱2,062.50, "
+            "late as in the third example, it costs ₱8,550. That is a difference of ₱2,550, "
             "every year, for the same house.",
             ("quote", "The law sets the tax. When you pay decides what it finally costs."),
             ("h", "Where Your Money Goes"),
