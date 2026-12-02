@@ -1969,7 +1969,7 @@ FINANCE_POSTS += [{'title': 'How a Local Government Salary Is Computed: Grade, S
             'local government personnel is computed from the salary grade, the step, the tranche and the income '
             'class, using the third-tranche tables of DBM Local Budget Circular No. 172.',
  'body': ['Two friends graduated together and both landed government jobs at Salary Grade 11. One works in a '
-          'national agency. The other joined a third-class municipality. When they compared payslips over lunch, '
+          'national agency. The other joined a third class municipality. When they compared payslips over lunch, '
           'the national employee’s basic pay was ₱31,705 a month and the municipal employee’s was ₱25,364. Same '
           'grade, same step, a difference of ₱6,341. Neither of them had made a mistake.',
           '(The two friends are a made-up example. The amounts come from the official salary tables cited below.)',
@@ -2085,15 +2085,16 @@ FINANCE_POSTS += [{'title': 'How a Local Government Salary Is Computed: Grade, S
            'Read: First Class or Fifth? How a Local Government’s Income Class Is Decided, and Why It Matters',
            '/blog/local-government-income-class/'),
           ('h', 'The Budget Test Before Any Increase'),
-          'Every option is subject to the personal services limit in Sections 325(a) and 331(b) of the Local '
-          'Government Code. For provinces, cities and municipalities, the cap is 45 percent of the previous year’s '
-          'regular income for first to third class, and 55 percent for fourth class or lower. Barangays have their own '
-          'limit under Section 331(b). The money comes only from local funds.',
+          'Every option is subject to the personal services limit. Section 325(a) of the Local Government Code sets it '
+          'for provinces, cities and municipalities at 45 percent of the previous year’s regular income for first to '
+          'third class, and 55 percent for fourth class or lower. Barangays follow their own limit under Section '
+          '331(b). The money comes only from local funds.',
           'Suppose an invented third class municipality had ₱150.0 million in regular income last year. Its limit '
           'is 45% × ₱150.0M = ₱67.5 million. Its yearly cost of personal services at its own table (80 percent) is '
           '₱60.0 million.',
           ('point', 'Own class table', '₱60.0 million, within the ₱67.5 million limit.'),
-          ('point', 'National rate', '₱60.0M ÷ 0.80 = ₱75.0 million, which is ₱7.5 million over the limit.'),
+          ('point', 'National rate', '₱60.0M ÷ 0.80 = ₱75.0 million, which is ₱7.5 million over the limit. (For '
+                    'simplicity, this assumes every personal services cost rises by the same proportion.)'),
           'So this municipality can adopt its own class table but not the national rate, unless the cost of '
           'personal services is brought down first.',
           ('cta',
