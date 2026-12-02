@@ -1924,7 +1924,7 @@ def blog():
                 "My own stories and thoughts, from treasury work and building software to life beyond the office.",
                 class_="lead",
             ),
-            series_banner() if posts_live else "",
+            "",  # ALTOS series card removed from the Blog page now the series is complete (Butch 2026-12-02)
             posts,
             t.script(Raw(f'(function(){{var m=/^#cat-(\\w+)$/.exec(location.hash);var o={json.dumps({k: "learn" for k in LEARN_SERIES})};'
                          'var r=m&&document.getElementById("cat-"+(o[m[1]]||m[1]));if(r)r.checked=true;'
