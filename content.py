@@ -620,7 +620,7 @@ LEARN_SERIES = {
     "data": "Data Analytics",
     "bi": "Business Intelligence",
     "pm": "Project Management",
-    "health": "Health Insurance for Filipinos",  # Butch 2026-12-02: include it in Learn
+    "health": "Health & Benefits",  # Butch 2026-12-02: his 3-part series, under Learn
 }
 # The ALTOS Framework series page (Butch 2026-11-11): one page at /blog/altos-framework/ that lists the
 # series in reading order. Parts that are not live yet show as "Coming" with their date and turn into

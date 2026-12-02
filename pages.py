@@ -1573,6 +1573,12 @@ def blog_block(x):
         return t.p(t.a(rest[0], href=rest[1], class_="btn primary"), class_="cta")
     if kind == "ask":
         return t.p(rest[0], " ", t.a("Email me", href=f"mailto:{SITE['email']}"), ".", class_="ask")
+    if kind == "table":  # ("table", [header cells], [[row cells], ...]), e.g. the Health & Benefits tables
+        head, rows = rest
+        return t.div(t.table(t.thead(t.tr([t.th(h) for h in head])),
+                             t.tbody([t.tr([t.td(c, data_label=h) for h, c in zip(head, row)]) for row in rows])),
+                     # wordy tables become one card per row on phones; short number tables stay as tables
+                     class_="table-wrap post-table" + (" cards" if any(len(c) > 30 for row in rows for c in row) else ""))
     raise ValueError(f"unknown blog block {kind!r}")
 
 
