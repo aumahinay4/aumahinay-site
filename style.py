@@ -537,6 +537,40 @@ details.answer[open] > summary { margin-bottom: 4px; }
 a.gl-term { color: inherit; font-weight: inherit; text-decoration: underline dotted; text-decoration-color: var(--blue-ink); text-underline-offset: 3px; }
 a.gl-term:hover { color: var(--blue-ink); text-decoration-style: solid; }
 @media (max-width: 640px) { .glossary .term { padding: 14px 12px; } .glossary dd .codebox pre { font-size: 13.1101px; padding: 12px; } }
+.gl-faq { margin-top: 22px; text-align: left; font-weight: 600; }
+/* Popular treasury topics box on the Blog page (proposed 2026-12-03) */
+.popular-box { position: relative; margin: 18px 0 20px; padding: 18px 20px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.popular-box::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 4px; background: var(--rainbow); border-radius: var(--radius) var(--radius) 0 0; }
+.popular-box .pop-title { margin: 2px 0 10px; font-size: 1.18rem; color: var(--text); }
+.pop-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.pop-list a { display: flex; align-items: flex-start; gap: 12px; padding: 9px 4px; color: var(--text); text-decoration: none; border-top: 1px solid var(--line); }
+.pop-list li:first-child a { border-top: 0; }
+.pop-list a:hover b { color: var(--blue-ink); }
+.pop-num { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-content: center; font: 700 15px var(--font-display); color: var(--gold); background: var(--navy-deep); }
+.pop-list b { display: block; font-family: var(--font-display); font-weight: 600; line-height: 1.3; }
+.pop-meta { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); }
+.popular-box .pop-more { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid var(--line); text-align: left; font-weight: 600; }
+@media (min-width: 900px) { .pop-list { grid-template-columns: 1fr 1fr; column-gap: 24px; } .pop-list li:nth-child(2) a { border-top: 0; } }
+@media (max-width: 640px) { .popular-box { padding: 16px 12px 12px; } .pop-num { width: 26px; height: 26px; font-size: 13.5px; } .pop-list b { font-size: 16px; } .pop-meta { font-size: 13px; } }
+/* Treasury FAQ page (proposed 2026-12-03) */
+.faq-jump { margin: 16px 0 4px; padding: 14px 18px; border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--gold) 10%, transparent); }
+.faq-toc { margin: 0; padding-left: 22px; }
+.faq-toc li { margin: 5px 0; text-align: left; }
+.faq-toc li::marker { color: var(--gold-ink); font-weight: 700; }
+.faq-item { margin-top: 20px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--blue-ink); scroll-margin-top: 80px; }
+.faq-page .faq-item:nth-of-type(5n+2) { border-left-color: var(--green-ink); } .faq-page .faq-item:nth-of-type(5n+3) { border-left-color: var(--coral-ink); }
+.faq-page .faq-item:nth-of-type(5n+4) { border-left-color: var(--violet-ink); } .faq-page .faq-item:nth-of-type(5n+5) { border-left-color: var(--gold-ink); }
+.faq-page h2.faq-q { margin: 0 0 8px; font-size: 1.2rem; line-height: 1.3; }
+.faq-item p { margin: 8px 0 0; }
+.faq-item .faq-law, .faq-item .faq-terms { text-align: left; font-size: 15.127px; color: var(--muted); }
+.faq-item .faq-law b, .faq-item .faq-terms b, .faq-label b { color: var(--text); }
+.faq-more { margin-top: 8px; }
+.faq-more .faq-label { margin: 0; font-size: 15.127px; text-align: left; }
+.faq-more ul { margin: 2px 0 0; padding-left: 20px; }
+.faq-more li { margin: 3px 0; font-size: 15.127px; font-weight: 600; }
+.faq-ask { margin-top: 24px; text-align: left; font-weight: 600; }
+.faq-page .checked { text-align: left; }
+@media (max-width: 640px) { .faq-item { padding: 14px 12px; } .faq-jump { padding: 12px 12px 12px 14px; } }
 
 /* Blog categories: a small coloured label on each post, and filter pills above the posts */
 .post > .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -1838,7 +1872,7 @@ CSS += """
 #search-panel .sp-k { display: inline-block; font-size: 0.612rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
   padding: 1.7px 6.8px; border-radius: 999px; margin-bottom: 3.4px; color: #fff; background: #50617f; }
 #search-panel .k-post { background: #12397f; } #search-panel .k-lesson { background: #2e7d4f; } #search-panel .k-note { background: #6f50b8; }
-#search-panel .k-gl { background: #2e7d6b; } #search-panel .k-calc { background: #c4513b; } #search-panel .k-book { background: #9a6500; } #search-panel .k-vocab { background: #2a6fb8; }
+#search-panel .k-gl { background: #2e7d6b; } #search-panel .k-faq { background: #8a5a00; } #search-panel .k-calc { background: #c4513b; } #search-panel .k-book { background: #9a6500; } #search-panel .k-vocab { background: #2a6fb8; }
 #search-panel .sp-t { display: block; font-size: .85em; font-weight: 700; line-height: 1.3; text-align: left; }
 #search-panel .sp-d { display: block; font-size: 0.748rem; color: var(--muted); line-height: 1.4; margin-top: 1.7px; text-align: left; }
 #search-panel mark { background: rgba(246, 196, 83, .55); color: inherit; padding: 0 1px; border-radius: 1.7px; }

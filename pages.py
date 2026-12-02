@@ -15,6 +15,7 @@ from highlight import highlight
 from share_cards import card_for
 from glossary import GLOSSARY, GLOSSARY_INTRO
 import re
+from faq import FAQ, FAQ_CHECKED, FAQ_INTRO, FAQ_NOTE, FAQ_URL
 from treasury_glossary import GLOSSARY_CHECKED, GLOSSARY_URL, TERMS as GL_TERMS, TREASURY_INTRO, TREASURY_NOTE, term_id
 from lessons import LAST_CHECKED, LESSONS, TUTORIAL
 from vocab import MODULES, VOCAB, module_url, word_source
@@ -1971,10 +1972,33 @@ def blog_filters(posts):
     )
 
 
+# Popular posts box on the Blog page (proposed 2026-12-03). No visitor counts are read here: these are the
+# core treasury topics new readers come for (amilyar, where the money comes from, income class, privacy at
+# the counter, year-end). Only live posts show, up to five; swap slugs here to change the list.
+POPULAR_POSTS = ["how-to-use-the-rpt-calculator", "where-your-towns-money-comes-from", "local-government-income-class",
+                 "your-data-at-the-treasury-counter", "year-end-in-the-treasury"]
+
+
+def popular_box(posts):
+    by_slug = {b["slug"]: b for b in posts}
+    picks = [by_slug[s_] for s_ in POPULAR_POSTS if s_ in by_slug][:5]
+    if len(picks) < 3:
+        return ""
+    return t.section(
+        t.h2("Popular treasury topics", class_="pop-title"),
+        t.ol([t.li(t.a(t.span(str(i), class_="pop-num", aria_hidden="true"),
+                       t.span(t.b(b["title"]), t.span(CATEGORY[b["category"]][0], " · ", f"{reading_minutes(b)} min read",
+                                                      class_="pop-meta")),
+                       href=post_url(b))) for i, b in enumerate(picks, 1)], class_="pop-list"),
+        t.p(t.a("Quick answers: Treasury FAQ", Raw(" &rarr;"), href=FAQ_URL), class_="pop-more"),
+        class_="popular-box", aria_label="Popular treasury topics",
+    )
+
+
 def blog():
     posts_live = live_posts()
     if posts_live:
-        posts = [blog_filters(posts_live), t.div([post_card(b) for b in posts_live], class_="post-list")]
+        posts = [popular_box(posts_live), blog_filters(posts_live), t.div([post_card(b) for b in posts_live], class_="post-list")]
     else:
         posts = t.div(
             t.h3("First posts coming soon"),
@@ -2922,6 +2946,7 @@ def treasury_glossary():
                   aria_label="Jump to a letter", class_="gl-jump"),
             [t.section(t.h2(L, id=f"letter-{L.lower()}", class_="gl-letter"),
                        t.dl([glossary_term(g) for g in gs], class_="glossary treasury-glossary")) for L, gs in letters.items()],
+            t.p("Want short answers instead? ", t.a("See the Treasury FAQ", Raw(" &rarr;"), href=FAQ_URL), class_="gl-faq"),
             t.p(TREASURY_NOTE, class_="muted gl-note"),
             class_="lesson-page gl-page",
         ),
@@ -2933,7 +2958,63 @@ def treasury_glossary():
     )
 
 
-PARTS = {"/": home, START_URL: start_here, GLOSSARY_URL: treasury_glossary, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page}
+# ---- Treasury FAQ (proposed 2026-12-03): short answers that link out to the full note, post or tool ----
+def faq_id(f):
+    return "q-" + re.sub(r"[^a-z0-9]+", "-", f["q"].lower().replace("'", "")).strip("-")[:60].rstrip("-")
+
+
+def faq_link_title(href):
+    """Title for a FAQ 'Read more' link, or None when the page is scheduled (no links to unpublished pages)."""
+    if href == RPT_URL:
+        return "Real Property Tax Calculator (free tool)"
+    return page_title(href)
+
+
+def faq_item(f):
+    by_name = {x["term"]: x for x in GL_TERMS}
+    links = [(h, faq_link_title(h)) for h in f["links"]]
+    links = [(h, title) for h, title in links if title][:3]
+    terms = [by_name[x] for x in f.get("terms", [])]
+    return t.section(
+        t.h2(f["q"], class_="faq-q"),
+        t.p(f["a"]),
+        t.p(t.b("Law: "), f["law"], class_="faq-law"),
+        t.div(t.p(t.b("Read more"), class_="faq-label"),
+              t.ul([t.li(t.a(title, Raw(" &rarr;"), href=h)) for h, title in links]), class_="faq-more") if links else None,
+        t.p(t.b("Words to know: "), [[", " if i else "", t.a(g["term"], href=f"{GLOSSARY_URL}#{term_id(g)}")]
+                                     for i, g in enumerate(terms)], class_="faq-terms") if terms else None,
+        class_="faq-item", id=faq_id(f),
+    )
+
+
+def faq_page():
+    ld = {"@context": "https://schema.org", "@type": "FAQPage", "url": f"https://{SITE['domain']}{FAQ_URL}",
+          "mainEntity": [{"@type": "Question", "name": f["q"],
+                          "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in FAQ]}
+    return part(
+        "Treasury FAQ", FAQ_URL,
+        t.div(
+            t.p("FAQ", class_="eyebrow"),
+            t.h1("Local treasury questions, answered"),
+            t.p(FAQ_INTRO, class_="lead"),
+            t.p(f"✓ Last checked: {FAQ_CHECKED} · {len(FAQ)} questions", class_="checked"),
+            t.div(t.ol([t.li(t.a(f["q"], href="#" + faq_id(f))) for f in FAQ], class_="faq-toc"),
+                  role="navigation", aria_label="Questions on this page", class_="faq-jump"),
+            [faq_item(f) for f in FAQ],
+            t.p("Have a question that is not here? ", t.a("Email me", href=f"mailto:{SITE['email']}"),
+                ", or look up a word in the ", t.a("Treasury Glossary", href=GLOSSARY_URL), ".", class_="faq-ask"),
+            t.p(FAQ_NOTE, class_="muted gl-note"),
+            class_="lesson-page faq-page",
+        ),
+        description="Short answers to common Philippine local treasury questions: how real property tax (amilyar) "
+                    "is computed, when it is due, the cedula, business tax, receipts and deposits, with the law for each.",
+        url=FAQ_URL,
+        seo_title=f"Local Treasury FAQ: Amilyar, Cedula, Business Tax · {SITE['short_name']}",
+        json_ld=ld,
+    )
+
+
+PARTS = {"/": home, START_URL: start_here, GLOSSARY_URL: treasury_glossary, FAQ_URL: faq_page, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page}
 
 
 def _full_page(build):
