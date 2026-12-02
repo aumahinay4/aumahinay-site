@@ -33,7 +33,8 @@ SERIES = {
     ),
     "note": (
         "The Municipality of Maliwanag and every name, receipt number, check number and amount in this "
-        "practice are made up. The forms are shortened to the columns being practiced. Written in a personal "
+        "practice are made up. The cashbooks are drawn on the sample forms in the LTOM 2nd Edition; other forms are "
+        "shortened to the columns being practiced. Written in a personal "
         "capacity for learning; always follow the forms and instructions of your own accountant and COA auditor."
     ),
     "checked": "December 2026",
@@ -48,7 +49,7 @@ def money(x):
 
 
 def ledger(title, meta, opening, entries, head=("Date", "Reference", "Particulars", "Debit", "Credit", "Balance"),
-           foot=False):
+           foot=False, kind=None):
     """A cashbook page as a ("form", ...) block, with the running balance computed here.
     opening = (date, text, amount); entries = [(date, ref, particulars, debit or None, credit or None)].
     Returns (block, closing balance, total debit, total credit)."""
@@ -62,7 +63,10 @@ def ledger(title, meta, opening, entries, head=("Date", "Reference", "Particular
         cr_total += cr or 0
         rows.append([date, ref, part, dr, cr, bal])
     total = ["", "", "Totals" if foot else None, dr_total, cr_total, bal] if foot else None
-    return ("form", title, meta, list(head), rows, total), bal, dr_total, cr_total
+    if kind is None:  # which LTOM sample form the page is drawn on
+        kind = next((k for w, k in (("Collector", "f1"), ("Liquidating", "f2"), ("Treasury", "a12"), ("Bank", "a13"),
+                                    ("Advance", "a14")) if w in title), None)
+    return ("form", title, meta, list(head), rows, total, kind), bal, dr_total, cr_total
 
 
 def table(title, meta, head, rows, total=None):
@@ -338,9 +342,10 @@ P5_TRY_CA, P5_TRY_BAL_MAR31, _, _ = ledger(
      ("Mar 31", "Payroll 2027-03-B", "Salaries paid to 39 employees", None, CA_2_PAID)],
 )
 P5_TRY_CA_APR, P5_TRY_BAL_APR1, _, _ = ledger(
-    "Answer: the same cashbook on April 1", [],
+    "Answer: the same cashbook on April 1", [("Disbursing Officer", "Elena Ramos"), ("Fund", "General Fund")],
     ("Apr 1", "Balance brought forward", P5_TRY_BAL_MAR31),
     [("Apr 1", "OR 0014093", "Refund of unclaimed salary of 1 employee", None, CA_2_REFUND)],
+    kind="a14",
 )
 
 # ---------------------------------------------------------------- Part 6: month-end
@@ -385,7 +390,7 @@ P6_CIT_WRONG = table(
     [["Mar 3", "", "Balance brought forward", None, None, P3_CIT_BAL],
      ["Mar 3", "RCD 065", "Collections turned over by the Liquidating Officer", LO_3, None, LO_3],
      ["Mar 3", "RCD 065", "Deposit, DS 0045873", LO_3, None, D(0)]],
-    ["", "", "Totals", LO_3 * 2, D(0), D(0)])
+    ["", "", "Totals", LO_3 * 2, D(0), D(0)]) + ("a12",)
 
 DIFFERENCES = [
     ["Certifications on the disbursement voucher",

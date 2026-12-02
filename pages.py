@@ -1520,7 +1520,81 @@ def cb_cell(v):
     return t.td(CB.money(v), class_="num")
 
 
-def cb_form(title, meta, head, rows, total):
+# The LTOM 2nd Edition sample cashbook forms (Book II, Annexes 12-14 and LTOM Forms 1-2): what each one is called,
+# its header line(s) and its columns, so each practice page is drawn on the same blank the book shows.
+LTOM_CB = {
+    "f1": ("LTOM Book II, LTOM Form No. 1: Cashbook (Collector)", ["Collector"], None,
+           ["Date", "Report No.", "Particulars", "Collections Debit", "Remitted to LO Credit", "Balance on Hand"]),
+    "f2": ("LTOM Book II, LTOM Form No. 2: Cashbook (Liquidating Officer)", ["Fund"], None,
+           ["Date", "Report No.", "Debit", "Credit", "Balance on Hand"]),
+    "a12": ("LTOM Book II, Annex 12: Cashbook (Cash in Treasury)", [None, "Fund"], "CASH IN TREASURY",
+            ["Date", "Particulars", "Reference", "Debit", "Credit", "Balance"]),
+    "a13": ("LTOM Book II, Annex 13: Cashbook (Cash in Bank)", ["Bank Account No.", "Fund"], "CASH IN BANK",
+            ["Date", "Particulars", "Reference", "Debit", "Credit", "Balance"]),
+    "a14": ("LTOM Book II, Annex 14: Cashbook (Cash Advance)", ["Disbursing Officer", "Fund"], "CASH ADVANCES",
+            ["Date", "Particulars", "Reference", "Debit", "Credit", "Balance"]),
+}
+_META_KEY = {"Collector": "Collector", "Fund": "Fund", "Bank Account No.": "Bank account",
+             "Disbursing Officer": "Disbursing Officer"}
+_META_DEFAULT = {"Fund": "General Fund", "Bank Account No.": "LBP current account"}
+
+
+def ltom_cashbook(title, meta, rows, total, kind):
+    """A cashbook page filled in on the LTOM sample form: CASHBOOK, the LGU line, the header line(s) and the
+    gold column heads of the book. rows are [date, ref, particulars, debit, credit, balance]."""
+    source, lines, group, head = LTOM_CB[kind]
+    md = dict(meta or [])
+    m = lambda v: "" if v is None else (v if isinstance(v, str) else CB.money(v))
+
+    def cells(r, last):
+        date, ref, part, dr, cr, bal = r
+        if kind == "f1":
+            vals = [date, ref, part, dr, cr, bal]
+        elif kind == "f2":
+            vals = [date, ref or part, dr, cr, bal]
+        else:
+            vals = [date, part, ref, dr, cr, bal]
+        n = len(vals)
+        return [t.td(m(v), class_="r" if i >= n - 3 else ("c" if i == 0 else None)) for i, v in enumerate(vals)]
+
+    body = []
+    for i, r in enumerate(rows):
+        eod = i == len(rows) - 1 or rows[i + 1][0] != r[0]  # ruled at the end of each day (Annex 12, instruction C)
+        body.append(t.tr(cells(r, eod), class_="eod" if eod else None))
+    foot = None
+    if total:
+        tr = list(total)
+        tr[2] = tr[2] or "Totals"
+        if kind == "f2":
+            tr[1] = tr[2]
+        foot = t.tfoot(t.tr(cells(tr, True), class_="tot"))
+
+    def line(label):
+        if label is None:
+            return t.td()
+        v = md.get(_META_KEY[label]) or _META_DEFAULT.get(label, "")
+        return t.td([f"{label}: ", t.span(v, class_="fill")])
+
+    if group:
+        thead = t.thead(t.tr([t.th(h, rowspan="2") for h in head[:3]] + [t.th(group, colspan="3")]),
+                        t.tr([t.th(h) for h in head[3:]]))
+    else:
+        thead = t.thead(t.tr([t.th(h) for h in head]))
+    sheet = t.div(
+        t.p("CASHBOOK", class_="cbk-title"),
+        t.p(t.span(md.get("LGU", CB.LGU), class_="lgu")), t.p("LGU", class_="lgucap"),
+        t.table(t.tr([line(x) for x in lines], class_=f"n{len(lines)}"), class_="cbk-hdr"),
+        t.table(thead, t.tbody(body), foot, class_=f"cbk-grid k-{kind}"),
+        class_="sheet cbk")
+    return t.figure(
+        t.figcaption(t.b(title), t.br(), t.span(f"Drawn on the sample form in {source}", class_="muted")),
+        t.div(sheet, class_="sheet-wrap"),
+        class_="cb-form cb-ltom")
+
+
+def cb_form(title, meta, head, rows, total, kind=None):
+    if kind:
+        return ltom_cashbook(title, meta, rows, total, kind)
     nums = {i for r in rows + ([total] if total else []) for i, c in enumerate(r) if c is not None and not isinstance(c, str)}
     return t.figure(
         t.figcaption(t.b(title), [t.span([" · " if i else t.br(), f"{k}: ", t.b(v)]) for i, (k, v) in enumerate(meta)] if meta else None),
@@ -1675,7 +1749,7 @@ def cb_block(b):
     if k == "promise":
         return t.div(t.p(t.b("By the end of this part, you will be able to:")), t.ul([t.li(x) for x in b[1]]), class_="card learn")
     if k == "form":
-        return cb_form(*b[1:])
+        return [cb_form(*b[1:]), t.p("The form keeps its printed layout. Pinch to zoom in on a phone.", class_="cb-cite pinch") if len(b) > 6 else None]
     if k == "rcd":
         return [rcd_sheet(b[1]), t.p("The form keeps its printed layout. Pinch to zoom in on a phone.", class_="cb-cite pinch")]
     if k == "diffs":

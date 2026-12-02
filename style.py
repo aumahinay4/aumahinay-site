@@ -1132,6 +1132,28 @@ CSS += """
 .cb-page .sheet .sigline td { text-align: center; }
 .cb-page .sheet .dsum { width: 100%; }
 .cb-page .sheet td, .cb-page .sheet th { word-break: normal; overflow-wrap: normal; hyphens: manual; min-width: 0; }
+/* cashbooks drawn on the LTOM 2nd Edition sample forms (Book II, Annexes 12-14, LTOM Forms 1-2): Arial, gold column heads */
+.cb-page .sheet.cbk { width: 680px; padding: 26px 30px 30px; font: 13px/1.4 Arial, Helvetica, sans-serif; }
+.cb-page .sheet.cbk:after { font-size: 52px; }
+.cb-page .sheet.cbk p { text-align: center; font-size: 13px; }
+.cb-page .sheet.cbk .cbk-title { font-weight: bold; font-size: 15px; margin: 0 0 6px; }
+.cb-page .sheet.cbk .lgu { display: inline-block; min-width: 260px; border-bottom: 1px solid #000; padding: 0 20px; font-size: 14px; }
+.cb-page .sheet.cbk .lgucap { font-style: italic; font-weight: bold; font-size: 12px; margin: 0 0 10px; }
+.cb-page .sheet .cbk-hdr { width: 100%; border-collapse: collapse; background: transparent; border: 0; margin: 0 0 12px; }
+.cb-page .sheet .cbk-hdr td { white-space: nowrap; border: none; padding: 2px 0; font-size: 13px; background: transparent; color: #000; }
+.cb-page .sheet .cbk-hdr tr.n2 td:last-child { text-align: right; }
+.cb-page .sheet .cbk-hdr .fill { display: inline-block; min-width: 170px; border-bottom: 1px solid #000; font-weight: bold; padding: 0 6px; text-align: left; }
+.cb-page .sheet .cbk-grid { width: 100%; border-collapse: collapse; background: #fff; border: 0; table-layout: auto; }
+.cb-page .sheet .cbk-grid th { background: #f2d07c; color: #000; font-weight: bold; font-size: 12.5px; text-align: center; vertical-align: middle; padding: 6px 5px; border: 0; border-left: 1px solid #fff; line-height: 1.25; }
+.cb-page .sheet .cbk-grid thead tr:first-child th:first-child { border-left: 0; }
+.cb-page .sheet .cbk-grid td { border: 0; border-bottom: 1px solid #e9cf86; border-left: 1px solid #e9cf86; padding: 5px 6px; font-size: 12.5px; color: #000; background: #fff; vertical-align: top; white-space: normal; text-align: left; }
+.cb-page .sheet .cbk-grid td:first-child { border-left: 0; white-space: nowrap; }
+.cb-page .sheet .cbk-grid td.r { text-align: right; white-space: nowrap; }
+.cb-page .sheet .cbk-grid td.c { text-align: center; }
+.cb-page .sheet .k-a12 td:nth-child(3), .cb-page .sheet .k-a13 td:nth-child(3), .cb-page .sheet .k-a14 td:nth-child(3), .cb-page .sheet .k-f1 td:nth-child(2), .cb-page .sheet .k-f2 td:nth-child(2) { white-space: nowrap; }
+.cb-page .sheet .cbk-grid tr.eod td { border-bottom: 1.5px solid #000; }
+.cb-page .sheet .cbk-grid tr.tot td { font-weight: bold; border-bottom: 3px double #000; }
+.cb-page .cb-ltom figcaption .muted { font-size: .85em; }
 .cb-page .pinch { display: none; }
 @media (max-width: 820px) { .cb-page .pinch { display: block; } }
 @media (max-width: 1024px) { #cash-book-practice { scroll-margin-top: 130px; } }
