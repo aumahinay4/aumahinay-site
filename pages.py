@@ -14,6 +14,7 @@ from share_cards import card_for
 from glossary import GLOSSARY, GLOSSARY_INTRO
 from lessons import LAST_CHECKED, LESSONS, TUTORIAL
 from vocab import MODULES, VOCAB, module_url, word_source
+import cashbook as CB
 from notes import NOTES, NOTES_INFO, OUTLINE, note_url
 from rpt import RPT_URL, rpt_page
 from altos_demo import DEMO_URL, demo_page
@@ -1315,6 +1316,7 @@ def tutorials():
         t.div(t.p(t.b("Where to begin. "), TUTORIAL["setup"]), class_="card setup"),
         t.div(t.p(t.b("Our promise. "), TUTORIAL["pledge"]), class_="card setup pledge"),
         t.div([lesson_card(x) for x in shown], class_="lesson-list"),  # lessons not yet published stay hidden
+        cb_section(),
         vocab_section(),
         *words_to_know(),
         t.p(
@@ -1474,6 +1476,132 @@ def module_page(m):
         og_type="article",
         json_ld=article_ld(f"{VOCAB['title']}, Module {m['number']}: {m['title']}", m["summary"], module_url(m),
                            kind="LearningResource"),
+    )
+
+
+# ---- Cash Book Practice (third tutorial series, Butch 2026-12-02): receipt to cashbook, voucher to cashbook ----
+
+def cb_is_live(p):
+    """Parts go live at their publish_on time, "YYYY-MM-DD HH:MM" Philippine time (Sundays 9 pm)."""
+    return p.get("publish_on") is None or p["publish_on"] <= ph_now()
+
+
+def live_cb_parts():
+    return [p for p in CB.PARTS if SHOW_SCHEDULED or cb_is_live(p)]
+
+
+def cb_card(p):
+    return t.a(
+        t.div(t.span(f"Part {p['number']}", class_="badge"), t.span("worked forms · your turn · quiz", class_="muted"),
+              t.span("Checked " + short_month(CB.SERIES["checked"]), class_="badge checked"), class_="meta"),
+        t.h3(p["title"]),
+        t.p(p["summary"]),
+        t.span("Start the practice →", class_="go"),
+        href=CB.part_url(p), class_="card lesson",
+    )
+
+
+def cb_section():
+    parts = live_cb_parts()
+    if not parts:
+        return None
+    return [
+        t.h2(CB.SERIES["title"], id=CB.SERIES["slug"]),
+        t.p(CB.SERIES["intro"]),
+        t.div([cb_card(p) for p in parts], class_="lesson-list"),
+    ]
+
+
+def cb_cell(v):
+    if v is None:
+        return t.td("", class_="num")
+    if isinstance(v, str):
+        return t.td(v)
+    return t.td(CB.money(v), class_="num")
+
+
+def cb_form(title, meta, head, rows, total):
+    nums = {i for r in rows + ([total] if total else []) for i, c in enumerate(r) if c is not None and not isinstance(c, str)}
+    return t.figure(
+        t.figcaption(t.b(title), [t.span([" · " if i else t.br(), f"{k}: ", t.b(v)]) for i, (k, v) in enumerate(meta)] if meta else None),
+        t.div(t.table(
+            t.thead(t.tr([t.th(h, class_="num" if i in nums else None) for i, h in enumerate(head)])),
+            t.tbody([t.tr([cb_cell(c) for c in r]) for r in rows]),
+            t.tfoot(t.tr([cb_cell(c) if c is not None else t.td("") for c in total], class_="total")) if total else None,
+            class_="rpt-table ledger"), class_="table-scroll"),
+        class_="cb-form",
+    )
+
+
+def cb_block(b):
+    if isinstance(b, str):
+        return t.p(b)
+    k = b[0]
+    if k == "h":
+        return t.h2(b[1])
+    if k == "steps":
+        return t.ol([t.li(x) for x in b[1]], class_="cb-steps")
+    if k == "list":
+        return t.ul([t.li(x) for x in b[1]])
+    if k == "tip":
+        return t.p(t.b("Tip: "), b[1], class_="tip")
+    if k == "cite":
+        return t.p(t.b("Source: "), b[1], class_="cb-cite")
+    if k == "quote":
+        return t.blockquote(t.p(b[1]))
+    if k == "link":  # shown only once the linked note is live (no links to unpublished pages)
+        return t.p(b[1], " ", t.a(b[2] + " →", href=b[3])) if post_is_live(b[3]) else None
+    if k == "promise":
+        return t.div(t.p(t.b("By the end of this part, you will be able to:")), t.ul([t.li(x) for x in b[1]]), class_="card learn")
+    if k == "form":
+        return cb_form(*b[1:])
+    if k == "diffs":
+        return t.div([t.div(t.p(t.b(topic)), t.p(t.span("LTOM: ", class_="cb-tag"), ltom), t.p(t.span("GAM for LGUs: ", class_="cb-tag"), gam),
+                            class_="level-row") for topic, ltom, gam in b[1]], class_="level-rows cb-diffs")
+    if k == "yourturn":
+        return t.div(
+            t.h3("Your turn"),
+            [cb_block(x) for x in b[1]],
+            t.details(t.summary("Show answer"), [cb_block(x) for x in b[2]], class_="answer"),
+            class_="card example cb-try",
+        )
+    raise ValueError(k)
+
+
+def cb_page(p):
+    i = CB.PARTS.index(p)
+    prv = CB.PARTS[i - 1] if i else None
+    nxt = CB.PARTS[i + 1] if i + 1 < len(CB.PARTS) else None
+    title = f"{CB.SERIES['title']}, Part {p['number']}: {p['title']}"
+    return part(
+        title, "/tutorials/",
+        t.div(
+            t.a("← " + CB.SERIES["title"], href=f"/tutorials/#{CB.SERIES['slug']}", class_="crumb"),
+            t.p(f"{CB.SERIES['title']} · Part {p['number']} of {len(CB.PARTS)}", class_="eyebrow"),
+            t.h1(p["title"], class_="lesson-title"),
+            t.p(p["summary"], class_="lead"),
+            t.p("✓ Last checked: " + CB.SERIES["checked"] + " · against the LTOM 2nd Edition, the GAM for LGUs and RA 7160", class_="checked"),
+            t.p(CB.SERIES["note"], class_="muted"),
+            [cb_block(b) for b in p["body"]],
+            t.h2("Check yourself"),
+            t.p("Tap your answer. A green ✓ means you got it right; a red ✗ means try to learn the right one, shown in green."),
+            practice_list(p["quiz"]),
+            [t.h2("Laws and rules cited"), t.ul([t.li(x) for x in p["sources"]], class_="note-sources")],
+            react_box(CB.part_url(p)),
+            t.div(
+                t.a(f"← Part {prv['number']}", href=CB.part_url(prv)) if prv else t.span(),
+                t.a(f"Part {nxt['number']} →", href=CB.part_url(nxt)) if nxt and (SHOW_SCHEDULED or cb_is_live(nxt))
+                else t.span() if nxt  # no "comes out" line for unpublished parts (AdSense)
+                else t.span("This is the last part of the practice.", class_="muted"),
+                class_="lesson-nav",
+            ),
+            class_="lesson-page vocab-page cb-page",
+        ),
+        description=f"{title}. {p['summary']}",
+        seo_title=f"{p['title']} · {CB.SERIES['title']}",
+        og_type="article",
+        url=CB.part_url(p),
+        json_ld=article_ld(title, p["summary"], CB.part_url(p), kind="LearningResource"),
     )
 
 
@@ -1865,7 +1993,8 @@ def post_is_live(url):
     if url.startswith("/study-notes/") and url != NOTES_INFO["url"]:
         return any(note_url(n) == url and note_is_live(n) for n in NOTES) or not any(note_url(n) == url for n in NOTES)
     if url.startswith("/tutorials/") and url != "/tutorials/":
-        scheduled = [(module_url(m), module_is_live(m)) for m in MODULES] + [(lesson_url(x), lesson_is_live(x)) for x in LESSONS]
+        scheduled = ([(module_url(m), module_is_live(m)) for m in MODULES] + [(lesson_url(x), lesson_is_live(x)) for x in LESSONS]
+                     + [(CB.part_url(p), cb_is_live(p)) for p in CB.PARTS])
         return all(live for u, live in scheduled if u == url)
     if not url.startswith("/blog/") or url in ("/blog/", SERIES_URL):
         return True
@@ -2573,6 +2702,7 @@ ROUTES[DEMO_URL] = demo_page  # a whole page of its own: no site layout, so no a
 # one page per published lesson; scheduled lessons appear on their publish_on date
 ROUTES.update({lesson_url(x): _full_page(lambda x=x: lesson_page(x)) for x in LESSONS if lesson_is_live(x)})
 ROUTES.update({module_url(m): _full_page(lambda m=m: module_page(m)) for m in MODULES if module_is_live(m)})
+ROUTES.update({CB.part_url(p): _full_page(lambda p=p: cb_page(p)) for p in CB.PARTS if cb_is_live(p)})
 ROUTES.update({note_url(n): _full_page(lambda n=n: note_page(n)) for n in NOTES if note_is_live(n)})
 
 

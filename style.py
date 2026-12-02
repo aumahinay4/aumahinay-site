@@ -1071,6 +1071,29 @@ CSS += """
 ol.coming li { margin: 4px 0; text-align: left; }
 """
 CSS += """
+/* Cash Book Practice (Butch 2026-12-02): forms as real ledgers that scroll sideways on phones */
+.cb-page .cb-form { margin: 18px 0 6px; }
+.cb-page .cb-form figcaption { font-size: .92em; line-height: 1.45; text-align: left; color: var(--muted); }
+.cb-page .cb-form figcaption b { color: var(--text); }
+.cb-page .ledger { background: var(--surface); border: 1px solid var(--line); }
+.cb-page .ledger th, .cb-page .ledger td { text-align: left; white-space: normal; min-width: 5.5em; vertical-align: top; }
+.cb-page .ledger td.num, .cb-page .ledger th.num { text-align: right; white-space: nowrap; min-width: 0; }
+.cb-page .ledger tfoot td { font-weight: 800; border-top: 2px solid var(--text); border-bottom: 3px double var(--text); }
+.cb-page .ledger thead th { white-space: normal; vertical-align: bottom; }
+.cb-page .table-scroll + * { margin-top: 0; }
+.cb-page .cb-steps li, .cb-page ul li { text-align: left; margin: 5px 0; }
+.cb-page .cb-cite { font-size: .88em; color: var(--muted); text-align: left; margin-top: 6px; }
+.cb-page .tip { padding: 10px 14px; background: color-mix(in srgb, var(--gold) 16%, var(--surface)); border-left: 4px solid var(--gold); text-align: left; }
+.cb-page .cb-try { margin: 26px 0 10px; border-left: 5px solid var(--green-ink); }
+.cb-page .cb-try h3 { margin: 0 0 6px; color: var(--green-ink); }
+.cb-page .cb-diffs { display: grid; gap: 8px; margin: 10px 0; }
+.cb-page .cb-diffs .level-row { background: var(--surface); border-left: 4px solid var(--blue-ink); padding: 8px 14px; }
+.cb-page .cb-diffs p { margin: 3px 0; text-align: left; }
+.cb-page .cb-tag { font-weight: 700; color: var(--blue-ink); }
+#cash-book-practice { scroll-margin-top: 96px; }
+@media (max-width: 1024px) { #cash-book-practice { scroll-margin-top: 130px; } }
+"""
+CSS += """
 /* Home banner: no navy stripe on the left (Butch 2026-11-10); plain thin border like the cards. */
 .hero { border-left: 1px solid var(--line); }
 """
