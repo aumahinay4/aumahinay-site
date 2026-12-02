@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import math
+import re
 from urllib.parse import quote
 from datetime import datetime, timedelta, timezone
 from html import escape
@@ -1172,6 +1174,7 @@ def note_page(n):
             [t.h2("Laws and rules cited"), t.ul([t.li(x) for x in n["sources"]], class_="note-sources")] if n.get("sources") else None,
             t.p(NOTES_INFO["disclaimer"], class_="muted"),
             react_box(note_url(n)),
+            related_for_note(n),
             t.div(
                 t.span(),
                 t.a(f"Note {nxt['number']} →", href=note_url(nxt)) if nxt and (SHOW_SCHEDULED or note_is_live(nxt))
@@ -2258,21 +2261,121 @@ def post_photo(b):
     return next((x[1] for x in b["body"] if isinstance(x, tuple) and x[0] == "photo" and (STATIC / x[1]).exists()), None)
 
 
-def related_posts(b, posts, skip=()):
-    """'Keep reading': up to three other live posts, same category first (newest first), then the newest others."""
-    others = sorted((p for p in posts if p is not b and p not in skip), key=post_day, reverse=True)
-    picks = [p for p in others if b.get("series") and p.get("series") == b["series"]][:3]  # same Learn series first
-    picks += [p for p in others if p["category"] == b["category"] and p not in picks][:3 - len(picks)]
-    picks += [p for p in others if p not in picks][:3 - len(picks)]
+RELATED_STOP = set("""a about after all also an and any are as at be been before being between both but by can
+could did do does doing for from had has have how i if in into is it its just like made make makes many may more most
+much my new no not now of on one only or other our out over own part parts same should so some such than that the
+their them then there these they this those through to too under up us use used using very was way we were what when
+where which while who why will with without would you your yes series principle note notes study guide basics
+explained simple plain words first second third every each why what how lgu lgus year day later coming last
+long since really happen happens time thing things set two three four five six seven eight nine ten down bring get
+gets got still even back know""".split())
+
+
+# topics that sit close together: public money (treasury, finance, public administration, the ALTOS principles,
+# study notes), tech (the Learn series) and my own stories (Personal, Software & ALTOS)
+RELATED_GROUP = {"treasury": "gov", "finance": "gov", "pa": "gov", "altos": "gov", "notes": "gov",
+                 "learn": "tech", "software": "story", "personal": "story"}
+
+
+def _related_words(text):
+    """Plain keywords of a title or summary: lower case, no small words, plurals folded ("taxes" -> "tax")."""
+    out = []
+    for w in re.findall(r"[a-z0-9]+", text.lower()):
+        if len(w) < 3 or w in RELATED_STOP or w.isdigit():
+            continue
+        for end, to in (("ies", "y"), ("sses", "ss"), ("xes", "x"), ("s", "")):
+            if w.endswith(end) and not w.endswith("ss") and len(w) > len(end) + 2:
+                w = w[: -len(end)] + to
+                break
+        out.append(w)
+    return out
+
+
+def related_pool():
+    """Every LIVE blog post and study note, as dicts the matcher can score. Built from live_posts() and
+    live_notes(), so a scheduled page joins on its own day and hidden tools never appear (AdSense)."""
+    pool, altos = [], {id(x[2]) for x in series_posts()}
+    for p in live_posts():
+        pool.append({"url": post_url(p), "item": p, "kind": "post", "category": "altos" if id(p) in altos else p["category"],
+                     "series": p.get("series") or ("altos" if id(p) in altos else None),
+                     "title": _related_words(p["title"].split(": ", 1)[-1] if learn_part(p) or id(p) in altos else p["title"]),
+                     "text": _related_words(p.get("summary") or post_teaser(p)),
+                     "day": post_day(p)})
+    for n in live_notes():
+        pool.append({"url": note_url(n), "item": n, "kind": "note", "category": "notes", "series": "notes",
+                     "title": _related_words(n["title"]), "text": _related_words(n["summary"]),
+                     "day": (n.get("publish_on") or "")[:10]})
+    return pool
+
+
+def related_picks(url, skip_urls=(), skip_series=None, n=3):
+    """Up to n live pages most like the page at url: shared keywords in the title count most, the summary
+    less, rare words more than common ones; same topic breaks ties, then the newest. Pages already linked
+    from this page (newer/older, the series box) are left out so the three are new places to go."""
+    pool = related_pool()
+    me = next((x for x in pool if x["url"] == url), None)
+    if me is None:
+        return []
+    docs = len(pool)
+    df = {}
+    for x in pool:
+        for w in set(x["title"]) | set(x["text"]):
+            df[w] = df.get(w, 0) + 1
+    idf = {w: math.log(docs / c) for w, c in df.items()}
+    mine_t, mine_x = set(me["title"]), set(me["text"])
+
+    def score(x):
+        theirs_t, theirs_x = set(x["title"]), set(x["text"])
+        s = sum(idf[w] * (3 if w in theirs_t else 1) for w in mine_t & (theirs_t | theirs_x))
+        s += sum(idf[w] * (1.5 if w in theirs_t else 0.5) for w in (mine_x - mine_t) & (theirs_t | theirs_x))
+        if x["category"] == me["category"]:
+            s += 4
+        elif RELATED_GROUP.get(x["category"]) == RELATED_GROUP.get(me["category"]):
+            s += 3
+        return s
+
+    cands = [x for x in pool if x is not me and x["url"] not in skip_urls
+             and not (skip_series and x["series"] == skip_series)]
+    cands.sort(key=lambda x: (score(x), x["day"]), reverse=True)
+    return cands[:n]
+
+
+def related_card(x):
+    if x["kind"] == "note":
+        n = x["item"]
+        return t.a(t.span(t.span(f"Study Note {n['number']}", class_="cat cat-gold"), t.span(f"{len(n['practice'])}-question quiz", class_="muted")),
+                   t.b(n["title"][:1].upper() + n["title"][1:]), href=x["url"], class_="related-card")
+    p = x["item"]
+    return t.a(t.span(category_label(p), t.span(f"{reading_minutes(p)} min read", class_="muted")),
+               t.b(p["title"]), href=x["url"], class_="related-card")
+
+
+def related_section(picks):
     if not picks:
         return ""
     return t.section(
-        t.h2("Keep reading", class_="post-section"),
-        t.div([t.a(t.span(category_label(p), t.span(f"{reading_minutes(p)} min read", class_="muted")),
-                   t.b(p["title"]), href=post_url(p), class_="related-card") for p in picks],
-              class_="related"),
+        t.h2("Related reading", class_="post-section"),
+        t.div([related_card(x) for x in picks], class_="related"),
         class_="keep-reading",
+        aria_label="Related reading",
     )
+
+
+def related_posts(b, posts, skip=()):
+    """'Related reading' (Butch 2026-12-02): three live posts or study notes on the same subject. Parts of this
+    post's own series are left out (the series box already lists them), and so are the Newer/Older posts."""
+    in_altos = any(x[2] is b for x in series_posts())
+    series = b.get("series") or ("altos" if in_altos else None)
+    return related_section(related_picks(post_url(b), [post_url(p) for p in skip if p], series))
+
+
+def related_for_note(n):
+    """Related reading under a study note: other live notes are reached by Note n -> links, so pick from both."""
+    i = NOTES.index(n)
+    skip = [note_url(NOTES[i + 1])] if i + 1 < len(NOTES) else []
+    if n.get("link"):
+        skip.append(n["link"][2])
+    return related_section(related_picks(note_url(n), skip))
 
 
 # ---- The ALTOS Framework series page (Butch 2026-11-11) ----
