@@ -1119,9 +1119,9 @@ BLOG = [
         ],
 },
     {
-        "date": "December 4, 2026",
+        "date": "December 2, 2026",
         "title": "The ALTOS Framework, Principle 10: Build to Outlast the Builder",
-        "publish_on": "2026-12-04 21:00",  # blog rotation, one series a day (Butch 2026-11-14)
+        "publish_on": "2026-12-02 21:00",  # moved up from Dec 4 to finish the ALTOS series (Butch 2026-12-02)
         "slug": "altos-framework-build-to-outlast-the-builder",
         "category": "software",
         "summary": "Records, rules and systems must keep working after the person who set them up has left. A reform "
