@@ -15,6 +15,7 @@ import json
 import re
 
 from treasury_glossary import GLOSSARY_URL, TERMS, term_id
+from faq import FAQ, FAQ_URL
 from pages import NOINDEX_URLS, ROUTES, live_notes, TUTORIALS, lesson_is_live, lesson_url, live_posts, not_found, post_teaser, post_url, PH, TUTORIAL
 
 DIST = Path(__file__).parent / "dist"
@@ -78,6 +79,8 @@ def search_kind(route):
         return "Book", "book"
     if route == GLOSSARY_URL:
         return "Glossary", "gl"
+    if route == FAQ_URL:
+        return "FAQ", "faq"
     return "Page", "page"
 
 
@@ -105,6 +108,10 @@ def search_index(site):
     for g in TERMS:
         items.append({"u": f"{GLOSSARY_URL}#{term_id(g)}", "t": g["term"] + (f" ({g['abbr']})" if g.get("abbr") else ""),
                       "d": g["means"], "k": "Glossary", "c": "gl", "b": " ".join([*g.get("also", []), g["law"]])})
+    # each FAQ question is its own result too, so a search for "cedula" shows the short answer
+    from pages import faq_id
+    for f in FAQ:
+        items.append({"u": f"{FAQ_URL}#{faq_id(f)}", "t": f["q"], "d": f["a"], "k": "FAQ", "c": "faq", "b": f["law"]})
     return json.dumps(items, ensure_ascii=False, separators=(",", ":"))
 
 
