@@ -1121,8 +1121,8 @@ CSS += """
 .cb-page .sheet .sigline td { border: none; padding: 1px 4px; text-align: center; font-size: 12px; background: transparent; color: #000; }
 .cb-page .sheet .sigline .nm { border-bottom: 1px solid #000; font-weight: bold; width: 65%; }
 .cb-page .sheet .sigline .dt { border-bottom: 1px solid #000; } .cb-page .sheet .sigline .cap { font-size: 10px; }
-.cb-page .sheet .certbox { width: 100%; border-collapse: collapse; margin-top: 12px; background: transparent; border: 0; }
-.cb-page .sheet .certbox > tbody > tr > td, .cb-page .sheet .certbox > tr > td { width: 50%; vertical-align: top; border: 1px solid #000; padding: 6px 8px; font-size: 12px; background: #fff; color: #000; }
+.cb-page .sheet .certbox { width: 100%; border-collapse: collapse; margin-top: 12px; background: transparent; border: 0; table-layout: fixed; }
+.cb-page .sheet .certbox > tbody > tr > td, .cb-page .sheet .certbox > tr > td { width: 50%; vertical-align: top; border: 1px solid #000; padding: 6px 8px; font-size: 12px; background: #fff; color: #000; white-space: normal; }
 .cb-page .sheet td, .cb-page .sheet th { text-align: left; }
 .cb-page .sheet table.g th { text-align: center; }
 .cb-page .sheet .ind, .cb-page .sheet .sec { color: #000; text-align: left; font-family: inherit; }
