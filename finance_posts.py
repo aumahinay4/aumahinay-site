@@ -366,8 +366,8 @@ FINANCE_POSTS = [
 FINANCE_POSTS += [{'title': 'Local Finance Without Borders, Part 1: One Account, No Idle Cash, How a Treasury Manages Cash',
   'slug': 'local-finance-part-1-cash-management',
   'category': 'finance',
-  'date': "December 2, 2026",
-  'publish_on': "2026-12-02 21:00",
+  'date': "December 4, 2026",
+  'publish_on': "2026-12-04 21:00",  # swapped with ALTOS Principle 10 (Butch 2026-12-02)
   'summary': 'A local government must have cash ready when a bill falls due. This part explains the treasury single '
              'account idea from the IMF, the two cash tests in the PEFA framework, and how a Philippine local '
              'treasury can build a daily cash position and a monthly cash forecast.',
