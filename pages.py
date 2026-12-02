@@ -2268,7 +2268,7 @@ def series_steps(b):
     done, total = series_count()
     return t.section(
         t.div(t.p("Series", class_="eyebrow"), t.a(ALTOS_SERIES["title"], href=SERIES_URL, class_="series-name"),
-              t.span(f"{done} parts", class_="muted"), class_="series-head"),
+              t.span(f"Intro + {done - 1} principles", class_="muted"), class_="series-head"),
         t.div(step(i - 1, "Previous"), step(i + 1, "Next"), class_="series-pn"),
         t.a("See all parts of the series", Raw(" &rarr;"), href=SERIES_URL, class_="more"),
         class_="series-box",
@@ -2283,7 +2283,7 @@ def series_banner():
         t.p("Blog series", class_="eyebrow"),
         t.b(ALTOS_SERIES["title"], class_="series-name"),
         t.span(ALTOS_SERIES["tagline"] + ".", class_="series-tag"),
-        t.span(f"{done} parts · read them in order", Raw(" &rarr;"), class_="more"),
+        t.span(f"Intro + {done - 1} principles · read them in order", Raw(" &rarr;"), class_="more"),
         href=SERIES_URL,
         class_="series-banner",
     )
