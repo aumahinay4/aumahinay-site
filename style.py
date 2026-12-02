@@ -1890,3 +1890,21 @@ CSS += """
 /* S (same) / B (break) beside each fixed year box of the RPT calculator */
 .rpt-form .bk-row select.bk-mode { width: 100%; max-width: none; height: 42px; padding: 0 4px; text-align: center; font-weight: 700; }
 """
+
+CSS += """
+/* tables inside blog posts (Health & Benefits Series, Butch 2026-12-02) */
+.post-table { overflow-x: auto; margin: 14px 0; }
+.post-table th, .post-table td { text-align: left !important; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.post-table.cards td, .post-table.cards td:last-child { white-space: normal; color: var(--text); font-variant-numeric: normal; overflow-wrap: break-word; }
+.post-table th { font-family: var(--font-display); font-weight: 700; background: color-mix(in srgb, var(--navy) 8%, var(--surface)); }
+@media (max-width: 640px) {
+  .post-table.cards table { border: 0; box-shadow: none; background: transparent; }
+  .post-table.cards thead { display: none; }
+  .post-table.cards table, .post-table.cards tbody, .post-table.cards tr, .post-table.cards td { display: block; width: 100%; }
+  .post-table.cards tr { margin: 0 0 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .post-table.cards td { border: 0; padding: 6px 12px; }
+  .post-table.cards td + td { border-top: 1px dashed var(--line); }
+  .post-table.cards td::before { content: attr(data-label); display: block; font: 700 12.5px var(--font-display); letter-spacing: .03em; color: var(--muted); text-transform: uppercase; }
+  .post-table.cards td:first-child { font-weight: 600; }
+}
+"""
