@@ -1961,3 +1961,13 @@ CSS += """
 .guide-step .step-more { margin: 10px 0 0; text-align: left; }
 @media (max-width: 640px) { .guide-step { padding: 14px 12px; } .guide-step .step-num { width: 32px; height: 32px; font-size: 1rem; } }
 """
+CSS += """
+/* Tighter top menu (Butch 2026-12-02): eight entries closer together so the tagline under the name shows in full */
+@media (min-width: 1025px) {
+  .top-nav { gap: 0; }
+  header.site .top-nav a, header.site .drop-btn { padding-left: 9px; padding-right: 9px; }
+}
+@media (min-width: 1025px) and (max-width: 1199px) {
+  header.site .top-nav a, header.site .drop-btn { padding-left: 6px; padding-right: 6px; }
+}
+"""
