@@ -1890,3 +1890,22 @@ CSS += """
 /* S (same) / B (break) beside each fixed year box of the RPT calculator */
 .rpt-form .bk-row select.bk-mode { width: 100%; max-width: none; height: 42px; padding: 0 4px; text-align: center; font-weight: 700; }
 """
+CSS += """
+/* Start Here page (Butch 2026-12-02): numbered steps, each in one ALTOS colour */
+.guide { display: grid; gap: 14px; margin-top: 20px; }
+.guide-step { --c: var(--gold); --ci: var(--gold-ink); padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: var(--radius); }
+.guide-step.blue { --c: var(--blue); --ci: var(--blue-ink); }
+.guide-step.green { --c: var(--green); --ci: var(--green-ink); }
+.guide-step.violet { --c: var(--violet); --ci: var(--violet-ink); }
+.guide-step.coral { --c: var(--coral); --ci: var(--coral-ink); }
+.guide-step .step-head { display: flex; align-items: center; gap: 12px; }
+.guide-step .step-num { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--c); font: 700 1.15rem var(--font-display); }
+.guide-step .eyebrow { margin: 0 0 2px; color: var(--ci); }
+.guide-step h2 { margin: 0; }
+.guide-step h2::after { display: none; }
+.guide-step > p { margin: 10px 0 0; }
+.guide-step .related { margin-top: 12px; }
+.guide-step .related-card .badge { --ci: var(--ci); }
+.guide-step .step-more { margin: 10px 0 0; text-align: left; }
+@media (max-width: 640px) { .guide-step { padding: 14px 12px; } .guide-step .step-num { width: 32px; height: 32px; font-size: 1rem; } }
+"""

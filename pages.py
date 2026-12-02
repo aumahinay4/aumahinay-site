@@ -127,7 +127,7 @@ CLOSE_ICON = Raw('<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><p
 def page_label(active):
     """The small orange label beside the phone menu button."""
     labels = {"/": "Public finance & civic tech", "/blog/": "Blog", "/tutorials/": "Tutorials", "/study-notes/": "Study Notes",
-              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", RPT_URL: "Free Tools",
+              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools",
               "/privacy/": "Privacy Policy", "/terms/": "Terms of Use", "/disclaimer/": "Disclaimer"}
     return labels.get(active, "Menu")
 
@@ -157,7 +157,7 @@ def top_items():
     Each entry is (href, label) or (label, [(href, label), ...]) for a drop-down. Phones keep the three-bar menu."""
     books = [("/study-notes/", "Study Notes")] if live_notes() else []
     books.append((BOOK_URL, "The ALTOS Book"))
-    return [("/", "Home"),
+    return [("/", "Home"), (START_URL, "Start Here"),
             ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (DEMO_URL, "ALTOS Browser Demo")]),
             ("/tutorials/", "Tutorials"),
             ("Study Notes & Book", books) if len(books) > 1 else (BOOK_URL, "Book"),
@@ -600,7 +600,7 @@ def home():
         ),
         # "Start here" (Butch 2026-11-23, AdSense blueprint): three ways in, replacing "What you'll find here"
         # and the separate "Free tool" box, so nothing on Home is listed twice
-        kicked("Quick entry", t.h2("Start Here")),
+        kicked("Quick entry", section_head("Start Here", "Full guide", "/start-here/")),
         t.div(
             [
                 t.div(t.p(kicker, class_="eyebrow"), t.h3(title), t.p(text),
@@ -2365,6 +2365,109 @@ def series_page():
     )
 
 
+START_URL = "/start-here/"
+
+
+def start_here():
+    """Start Here (Butch 2026-12-02): one guided path for treasury workers through the tools, notes, series,
+    lessons and vocabulary. Built from what is live today, so a scheduled page shows up on its own day and
+    hidden tools never appear (no "coming soon" lists, for AdSense)."""
+    posts = sorted(live_posts(), key=post_day)
+    by_slug = {p["slug"]: p for p in posts}
+
+    def post_link(p, tag=None, title=None):
+        return t.a(t.span(t.span(tag or category_label(p), class_="badge"), t.span(f"{reading_minutes(p)} min read", class_="muted")),
+                   t.b(title or (p["title"].split(": ", 1)[1] if tag and ": " in p["title"] else p["title"])), href=post_url(p), class_="related-card")
+
+    def item(tag, title, href, note=None):
+        return t.a(t.span(t.span(tag, class_="badge"), t.span(note, class_="muted") if note else None),
+                   t.b(title), href=href, class_="related-card")
+
+    def step(n, color, kicker, title, text, links, more=None):
+        links = [x for x in links if x]
+        if not links:
+            return None
+        return t.section(
+            t.div(t.span(str(n), class_="step-num", aria_hidden="true"),
+                  t.div(t.p(kicker, class_="eyebrow"), t.h2(title), class_="step-title"), class_="step-head"),
+            t.p(text),
+            t.div(links, class_="related"),
+            t.p(t.a(more[0], Raw(" &rarr;"), href=more[1]), class_="step-more") if more else None,
+            class_=f"guide-step {color}",
+        )
+
+    notes = live_notes()
+    lessons = [x for x in LESSONS if lesson_is_live(x)]
+    mods = live_modules()
+    altos = [p for p in series_posts() if p[3]]
+    treasury = [p for p in posts if p["category"] == "treasury"]
+    treasury.sort(key=lambda p: (not p["title"].startswith("Inside the Local Treasury"), post_day(p)))
+    finance = [p for p in posts if p["category"] == "finance" and p["slug"] != "how-to-use-the-rpt-calculator"]
+    learn_firsts = [next(p for p in posts if p.get("series") == key) for key in LEARN_SERIES
+                    if any(p.get("series") == key for p in posts)]
+    rpt_post = by_slug.get("how-to-use-the-rpt-calculator")
+
+    steps = [
+        step(1, "gold", "Try it now", "Use the free tools",
+             "Start with something you can use at the counter today. The calculator works out the basic real property "
+             "tax and the Special Education Fund on any assessed value, with the discount or interest. The ALTOS demo "
+             "shows how a treasury system can issue receipts and prepare reports, using made-up data.",
+             [item("Free tool", "Real Property Tax Calculator", RPT_URL, "works on any phone"),
+              post_link(rpt_post, "Guide") if rpt_post else None,
+              item("Free tool", "ALTOS Browser Demo", DEMO_URL, "made-up data")]),
+        step(2, "blue", "Learn the basics", "Read the Study Notes in order",
+             "Each note explains one part of local treasury work in plain words, gives a worked example, and ends "
+             "with a 10-question quiz. Read them from Note 1, since each one builds on the notes before it.",
+             [item(f"Note {n['number']}", n["title"], note_url(n), "with quiz") for n in notes[:3]],
+             (f"All {len(notes)} study notes", NOTES_INFO["url"]) if len(notes) > 3 else None),
+        step(3, "green", "See the work up close", "Go inside the local treasury",
+             "Longer posts on what really happens in a treasury office: where a local government’s money comes from, "
+             "how the office protects your data at the counter, and the rush of year-end.",
+             [post_link(p) for p in treasury[:3]],
+             ("All Inside the Local Treasury posts", "/blog/#cat-treasury") if len(treasury) > 3 else None),
+        step(4, "violet", "Understand the system", "Follow the ALTOS Framework",
+             "Ten principles for keeping public money accountable, from Legality First to Build to Outlast the "
+             "Builder. Read the introduction first, then one principle at a time. The book collects them in one place.",
+             [*(post_link(p, label if n else "Introduction", short) for n, (label, short, p, _) in enumerate(altos[:2])),
+              item("The book", ALTOS["book"]["title"].split(":")[0], BOOK_URL, "read online")],
+             (f"See all {len(altos) - 1} principles", SERIES_URL) if len(altos) > 2 else None),
+        step(5, "coral", "Build your skills", "Learn Python and exam vocabulary",
+             "Beginner-friendly Python lessons that use treasury examples, from adding up a day’s collections to "
+             "checking a receipt series for gaps. For civil service and other exams, the vocabulary modules teach "
+             "words you will meet in public service, each with practice questions.",
+             [*(item(f"Lesson {x['number']}", x["title"], lesson_url(x)) for x in lessons[:2]),
+              item("Module 1", mods[0]["title"][:1].upper() + mods[0]["title"][1:], module_url(mods[0]), "with practice") if mods else None],
+             ("All tutorials and modules", "/tutorials/")),
+        step(6, "blue", "Go further", "Read the learning series",
+             "Short series on cybersecurity, data analytics, business intelligence and project management, written "
+             "for people who work in local government. Each Part 1 is a good place to begin.",
+             [post_link(p, "Part 1 · " + LEARN_SERIES[p["series"]]) for p in learn_firsts] + [post_link(p) for p in finance[:2]],
+             ("Browse the whole blog", "/blog/")),
+    ]
+    steps = [s for s in steps if s]
+    return part(
+        "Start Here", START_URL,
+        t.p("Start here", class_="eyebrow"),
+        t.h1("A guided path for treasury workers"),
+        t.p("New to this site? Whether you work at a treasury counter, prepare reports, or are reviewing for an "
+            "exam, follow these steps from the top. Each step points to a few pages to read first, and every "
+            "page is free.", class_="lead"),
+        t.div(steps, class_="guide"),
+        t.div(
+            t.h2("Have a question?"),
+            t.p("If something here is unclear, or you would like a topic covered, send a message. Everything on this "
+                "site is written in a personal capacity for learning. For official transactions, please ask your "
+                "local treasurer’s office."),
+            t.div(t.a("Send a message", href="/contact/", class_="btn primary"),
+                  t.a("About the author", href="/about/", class_="btn white"), class_="actions"),
+            class_="card series-more",
+        ),
+        description="Start here: a step-by-step guide for Philippine local treasury workers, from the free RPT "
+                    "calculator and study notes to the ALTOS Framework, Python lessons and exam vocabulary.",
+        seo_title=f"Start Here: A Guide for Treasury Workers · {SITE['short_name']}",
+    )
+
+
 def post_parts():
     """Route -> page builder for every live post."""
     return {post_url(b): (lambda b=b: post_page(b)) for b in live_posts()}
@@ -2551,7 +2654,7 @@ def disclaimer():
         "is not an official government issuance or legal advice, and is not endorsed by any office.")
 
 
-PARTS = {"/": home, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page}
+PARTS = {"/": home, START_URL: start_here, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page}
 
 
 def _full_page(build):
