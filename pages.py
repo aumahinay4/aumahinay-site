@@ -1924,6 +1924,9 @@ def blog():
                 "My own stories and thoughts, from treasury work and building software to life beyond the office.",
                 class_="lead",
             ),
+            t.p("I write about how local treasuries keep public money safe and accounted for, what I learn about "
+                "data, security and running projects, and the quiet moments at home and on the farm that keep me "
+                "grounded. Pick a topic below or start with the newest post.", class_="blog-intro"),
             "",  # ALTOS series card removed from the Blog page now the series is complete (Butch 2026-12-02)
             posts,
             t.script(Raw(f'(function(){{var m=/^#cat-(\\w+)$/.exec(location.hash);var o={json.dumps({k: "learn" for k in LEARN_SERIES})};'
