@@ -302,7 +302,8 @@ def person_json_ld():
                 "url": url,
                 # Google shows this site name beside the photo in search results
                 "name": SITE["short_name"],
-                "alternateName": [SITE["name"], SITE["domain"]],
+                # no domain here, or Google may pick "aumahinay.dev" as the site name
+                "alternateName": [SITE["name"], "Ambrosio Mahinay"],
                 "inLanguage": "en",
             },
             {
