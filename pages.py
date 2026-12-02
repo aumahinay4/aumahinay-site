@@ -2103,8 +2103,11 @@ def side_series(b):
     if len(parts) < 2:
         return ""
     here = next(n for n, p in enumerate(parts) if p is b) + 1
+    count = f"{here} / {len(parts)}"
+    if not b.get("series"):  # ALTOS: the intro is not a principle, so count principles only (Butch 2026-12-02)
+        count = "Intro" if here == 1 else f"{here - 1} / {len(parts) - 1}"
     return t.nav(
-        t.div(t.a(name, href=href, class_="eyebrow"), t.span(f"{here} / {len(parts)}", class_="muted"), class_="side-series-head"),
+        t.div(t.a(name, href=href, class_="eyebrow"), t.span(count, class_="muted"), class_="side-series-head"),
         t.ol([t.li(t.span(label, aria_current="page"), class_="here") if p is b else t.li(t.a(label, href=post_url(p)))
               for p, label in rows]),
         class_="side-box side-series", aria_label=name)
