@@ -137,7 +137,7 @@ def page_label(active):
 
 
 def phone_menu(active):
-    """The phone menu card: the same entries as the computer menu; Free Tools and Study Notes & Book open in place."""
+    """The phone menu card: the same entries as the computer menu; Free Tools and Notes & Book open in place."""
     out = []
     for a, b in top_items():
         if isinstance(b, list):
@@ -157,14 +157,14 @@ CHEVRON = Raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6
 
 def top_items():
     """Menu across the top on computers, as in Butch's chosen pattern file aumahinay_dev_homepage_preview
-    (Butch 2026-11-23): Home, Free Tools (drop-down), Tutorials, Study Notes & Book, Blog, About, Contact.
+    (Butch 2026-11-23): Home, Free Tools (drop-down), Tutorials, Notes & Book (was Study Notes & Book until Butch 2026-12-02), Blog, About, Contact.
     Each entry is (href, label) or (label, [(href, label), ...]) for a drop-down. Phones keep the three-bar menu."""
     books = [("/study-notes/", "Study Notes")] if live_notes() else []
     books.append((BOOK_URL, "The ALTOS Book"))
     return [("/", "Home"), (START_URL, "Start Here"),
             ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (DEMO_URL, "ALTOS Browser Demo")]),
             ("/tutorials/", "Tutorials"),
-            ("Study Notes & Book", books) if len(books) > 1 else (BOOK_URL, "Book"),
+            ("Notes & Book", books) if len(books) > 1 else (BOOK_URL, "Book"),
             ("/blog/", "Blog"), ("/about/", "About"), ("/contact/", "Contact")]
 
 
