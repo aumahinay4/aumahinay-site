@@ -620,6 +620,7 @@ LEARN_SERIES = {
     "data": "Data Analytics",
     "bi": "Business Intelligence",
     "pm": "Project Management",
+    "health": "Health Insurance for Filipinos",  # Butch 2026-12-02: include it in Learn
 }
 # The ALTOS Framework series page (Butch 2026-11-11): one page at /blog/altos-framework/ that lists the
 # series in reading order. Parts that are not live yet show as "Coming" with their date and turn into
@@ -3286,8 +3287,9 @@ from data_posts import DATA_POSTS  # noqa: E402
 from pm_posts import PM_POSTS  # noqa: E402
 from bi_posts import BI_POSTS  # noqa: E402
 from pa_posts import PA_POSTS  # noqa: E402
+from health_posts import HEALTH_POSTS  # noqa: E402
 
-for _p in TREASURY_POSTS + FINANCE_POSTS + DATA_POSTS + PM_POSTS + BI_POSTS + PA_POSTS:
+for _p in TREASURY_POSTS + FINANCE_POSTS + DATA_POSTS + PM_POSTS + BI_POSTS + PA_POSTS + HEALTH_POSTS:
     _i = next((i for i, b in enumerate(BLOG) if (b.get("publish_on") or "")[:10] < _p["publish_on"][:10]
                and b.get("publish_on")), len(BLOG))
     BLOG.insert(_i, _p)
