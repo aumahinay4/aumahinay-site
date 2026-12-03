@@ -534,8 +534,7 @@ details.answer[open] > summary { margin-bottom: 4px; }
 .treasury-glossary dd .gl-more { text-align: left; font-size: 15.127px; }
 .gl-note { margin-top: 26px; }
 .gl-page .checked { text-align: left; }
-a.gl-term { color: inherit; font-weight: inherit; text-decoration: underline dotted; text-decoration-color: var(--blue-ink); text-underline-offset: 3px; }
-a.gl-term:hover { color: var(--blue-ink); text-decoration-style: solid; }
+a.gl-term, a.gl-term:hover { color: inherit; font-weight: inherit; text-decoration: none; } /* no dotted line (Butch 2026-12-03); still links to /glossary/ */
 @media (max-width: 640px) { .glossary .term { padding: 14px 12px; } .glossary dd .codebox pre { font-size: 13.1101px; padding: 12px; } }
 .gl-faq { margin-top: 22px; text-align: left; font-weight: 600; }
 /* Popular treasury topics box on the Blog page (proposed 2026-12-03) */
