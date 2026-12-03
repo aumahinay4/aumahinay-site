@@ -2235,6 +2235,10 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
           ('point', 'Find the registered owner before any warrant',
            'Compare the tax declaration with the title at the Registry of Deeds, serve the registered owner in '
            'person or by registered mail, and keep the signed receipt or return card.'),
+          ('point', 'Watch the time limit',
+           'Section 270 gives five years from the date the tax became due to collect it, or ten years from discovery '
+           'when there was fraud or intent to evade. After that, no levy or court action may be started. A notice is '
+           'a first step, not the collection itself.'),
           ('point', 'Post only what the law requires',
            'A list shared on social media to shame owners is not a notice under the Code.'),
           ('cta', 'Read: Your Data at the Treasury Counter', '/blog/your-data-at-the-treasury-counter/'),
@@ -2250,7 +2254,7 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
           'and the address match. If you work in a treasury, pick five accounts on this year’s delinquency list and '
           'do the same check. Every mismatch you find now is a notice that would have gone to the wrong person.',
           ('h', 'Sources'),
-          ('source', '', 'Republic Act No. 7160, Local Government Code of 1991, Sections 249 to 258',
+          ('source', '', 'Republic Act No. 7160, Local Government Code of 1991, Sections 249 to 258 and 270',
            'https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html', ''),
           ('source', '', 'City Government of Antipolo v. Transmix Builders & Construction, Inc., G.R. No. 235484, '
            'August 9, 2023', 'https://chanrobles.com/cralaw/2023augustdecisions.php?id=545', ''),
