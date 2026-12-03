@@ -95,6 +95,59 @@ __COMMON__
 })();
 """,
     },
+    # Lesson 13: late quarters + 2% x month of payment (rounded); on-time quarters - 10% (cut down)
+    "this-year": {
+        "form": """
+<div class="field-pair">
+<div class="field"><label>Assessed value (₱)<input type="text" inputmode="decimal" id="lv-av" value="393813.50" autocomplete="off"></label></div>
+<div class="field"><label>Tax year<input type="number" id="lv-year" value="2027" min="1992" max="2100" step="1"></label></div>
+<div class="field"><label>Paid on<input type="date" id="lv-paid" value="2027-08-10"></label></div>
+</div>
+""",
+        "table": '<table class="rpt-table"><thead><tr><th scope="col"></th><th scope="col">Basic</th><th scope="col">SEF</th>'
+                 '<th scope="col">Total</th></tr></thead><tbody id="lv-out"></tbody></table>'
+                 '<p class="live-note" id="lv-note"></p>',
+        "script": r"""
+(function () {
+__COMMON__
+  var $ = function (id) { return document.getElementById(id); };
+  var DUE = [[3, 31], [6, 30], [9, 30], [12, 31]];
+  var amount = function (c) { return (c / 100).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var split = function (c) { var q = Math.floor(c / 4); return [q, q, q, c - 3 * q]; };
+  function calc() {
+    var av = cents($('lv-av').value), year = parseInt($('lv-year').value, 10), paid = $('lv-paid').value, out = $('lv-out');
+    out.innerHTML = ''; $('lv-note').textContent = '';
+    var add = function (cells, cls) {
+      var tr = document.createElement('tr'); if (cls) tr.className = cls;
+      cells.forEach(function (c, i) { var el = document.createElement(i ? 'td' : 'th'); if (!i) el.scope = 'row'; el.textContent = c; tr.appendChild(el); });
+      out.appendChild(tr);
+    };
+    if (av === null || !(year >= 1992 && year <= 2100) || !/^\d{4}-\d{2}-\d{2}$/.test(paid)) { add(['Type an assessed value, a year and a date', '', '', '']); return; }
+    if (+paid.slice(0, 4) !== year) { add(['Pick a payment date in ' + year + ', the tax year', '', '', '']); return; }
+    var rate = 2 * +paid.slice(5, 7), cols = [];
+    [onePercent(av), onePercent(av)].forEach(function (yearly) {  // basic, then SEF
+      var parts = split(yearly), late = 0, on = 0;
+      DUE.forEach(function (d, k) {
+        var due = year + '-' + ('0' + d[0]).slice(-2) + '-' + d[1];
+        if (paid > due) late += parts[k]; else on += parts[k];
+      });
+      var interest = late ? Math.floor((late * rate + 50) / 100) : 0;   // rounded half up
+      var discount = Math.floor(on * 10 / 100);                           // cut down
+      cols.push([late, interest, on, discount, late + interest + on - discount]);
+    });
+    var labels = ['Late quarters', 'Interest (' + (cols[0][0] ? rate : 0) + '%)', 'On-time quarters', 'Discount (10%)', 'To pay'];
+    labels.forEach(function (lab, r) {
+      var b_ = cols[0][r], s_ = cols[1][r], sign = r === 3 && b_ ? '−' : '';
+      add([lab, sign + amount(b_), sign + amount(s_), r === 4 ? peso(b_ + s_) : sign + amount(b_ + s_)], r === 4 ? 'total' : '');
+    });
+    $('lv-note').textContent = cols[0][0] ? 'Paid in month ' + rate / 2 + ', so each late quarter carries ' + rate / 2 + ' x 2% = ' + rate + '%.'
+                                          : 'Every quarter is paid on time, so the whole year gets the 10% discount.';
+  }
+  ['lv-av', 'lv-year', 'lv-paid'].forEach(function (id) { $(id).addEventListener('input', calc); });
+  calc();
+})();
+""",
+    },
 }
 
 
