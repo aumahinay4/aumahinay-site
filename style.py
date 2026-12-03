@@ -2005,3 +2005,36 @@ CSS += """
   header.site .top-nav a, header.site .drop-btn { padding-left: 6px; padding-right: 6px; }
 }
 """
+CSS += """
+/* RPT calculator: step 2 special cases (pay only some years, back taxes, no penalty) */
+.rpt-form .rpt-special { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.rpt-form .rpt-special summary { cursor: pointer; font-weight: 700; }
+.rpt-form .rpt-special[open] summary { margin-bottom: 8px; }
+"""
+CSS += """
+/* RPT calculator: computation laid out like the province's computation slide */
+.rpt-result .comp-head { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 18px; margin: 6px 0 10px; font-size: .92em; }
+.rpt-result .comp-head > div { display: flex; gap: 6px; flex-wrap: wrap; }
+.rpt-result .comp-head dt { color: var(--muted); margin: 0; }
+.rpt-result .comp-head dd { margin: 0; font-weight: 700; }
+.rpt-table.comp th:first-child { text-align: left; }
+.rpt-table.comp th small { display: block; font-weight: 400; font-style: italic; font-size: .8em; color: var(--muted); }
+.rpt-table.comp tfoot td.lbl { text-align: right; font-weight: 700; font-style: italic; }
+.rpt-table.comp tfoot td.lbl small { display: block; font-weight: 400; font-size: .8em; color: var(--coral, #c0392b); }
+.rpt-table.comp tfoot td { font-weight: 700; font-style: italic; }
+.rpt-table.comp tfoot tr.grand-row td.grand { color: var(--coral, #c0392b); font-size: 1.15em; font-style: normal; }
+@media (max-width: 640px) { .rpt-result .comp-head { grid-template-columns: 1fr; } }
+"""
+
+CSS += """
+/* RPT computation table fits a phone screen: no sideways scrolling (2026-12-03) */
+.rpt-table.comp th:first-child small { display: block; white-space: normal; }
+.rpt-table th .nw { white-space: nowrap; }
+@media (max-width: 640px) {
+  .rpt-table.stmt.comp { font-size: .74em; }
+  .rpt-table.stmt.comp th, .rpt-table.stmt.comp td { padding: 6px 3px; }
+  .rpt-table.stmt.comp th:first-child { min-width: 0; white-space: normal; }
+  .rpt-table.stmt.comp thead th { white-space: normal; }
+  .rpt-table.comp tfoot tr.grand-row td.grand { font-size: 1.05em; }
+}
+"""

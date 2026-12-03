@@ -718,7 +718,10 @@ BLOG = [
             "tax declaration. A blank box follows the amount above it, so you type a new amount "
             "only where the value changed. Boxes above the first amount count as paid. Beside "
             "each box, S (same) lets the blank boxes below copy the amount, and B (break) stops "
-            "the copying, so you can check one bracket of years on its own.",
+            "the copying, so you can check one bracket of years on its own. Under \"Special cases\" "
+            "you can pay only some of the years, enter the back taxes of a newly declared property "
+            "with the date its notice of assessment was received, or mark land that carries no "
+            "penalty, such as land under CARP titled to the Republic.",
             "The calculator then adds a statement of account that looks like the notice: basic "
             "tax, SEF and penalties for each line, and the totals. With other rates, you add one"
             " line for each year or range of years instead.",
@@ -764,8 +767,8 @@ BLOG = [
             ("point",
              "Paid in advance",
              "Tax year 2027, paid in full on September 30, 2026. Under the built-in rates, paying the whole of "
-             "next year on or before September 30 earns a 15% discount, so you pay ₱425. Pay two "
-             "or more years ahead and the discount reaches 20%: ₱400 for the year."),
+             "next year on or before September 30 earns a 15% discount, so you pay ₱425. Two or "
+             "more years ahead, the discount reaches 20%: ₱400 for the year."),
             ("point",
              "Paid late",
              "Tax year 2026, nothing paid until November 20, 2026. Interest is 2% for each month or "
