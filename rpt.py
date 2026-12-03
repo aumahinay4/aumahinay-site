@@ -28,7 +28,8 @@ Upgrade of 2026-12-01 from Butch's Doc "RPT Calculator Provincial, City Metro Ma
 Quezon Province, Provincial Ordinance No. 2022-010 (Revised Revenue Code of 2022), from Butch's Drive:
 - Sec. 25 assessment levels; Sec. 39 basic 1%; Sec. 40 SEF 1%; Sec. 43 four equal installments;
 - Sec. 44 discounts: 10% if paid on or before the deadlines; 15% if paid in full on or before
-  September 30 for one year in advance; 20% for two or more years in advance; only for properties
+  September 30 for one year in advance; 20% for two or more years in advance (the province's Dec 2026
+  seminar: the year after next 15%, three or more years 20%, which the built-in mode follows); only for properties
   without any delinquency;
 - Sec. 45 sharing 35/40/25 and SEF split equally; Sec. 47 interest 2% a month "on the unpaid amount
   or a fraction thereof", at most 36 months, counted for each quarter from its own deadline (Butch chose this
@@ -191,6 +192,11 @@ RPT_SCRIPT = r"""
       if (avFrom) { if (document.activeElement !== avBox) avBox.value = av; avBox.dataset.synced = '1'; }
       else if (avBox.dataset.synced) { avBox.value = ''; delete avBox.dataset.synced; if (!useMv) av = 0; }
     } else if ($('av').dataset.synced) { delete $('av').dataset.synced; }
+    // step 2 "Pay only these years": a To year before the tax year leaves this year out (seminar exercise 3:
+    // 1996-2008 only); Butch 2026-12-03
+    var yFrom = Math.floor(num('yr-from')) || 0, yTo = Math.floor(num('yr-to')) || 0;
+    var thisOut = yTo > 0 && yTo < (Math.floor(num('taxyear')) || ph.getUTCFullYear());
+    if (thisOut) av = 0;
     var bRate = Math.min(num('basic-rate'), upTo2 ? 2 : 1), sRate = Math.min(num('sef-rate'), 1);
     // renewable energy equipment (built-in provincial code Sec. 41, under RA 9513 Sec. 15(c)): basic 1%, SEF 0.5%
     if (reOn) { bRate = Math.min(bRate, 1); sRate = Math.min(sRate, 0.5); }
@@ -277,13 +283,22 @@ RPT_SCRIPT = r"""
     // settled in this same payment do not take away the discount on a quarter still on time; rates you type in keep
     // the strict reading of "without any delinquency"
     var delinquent = !priorClear || unpaidLate.length > 0 || (!qz && (owedEarlier || anyLate));
+    // discount for a year paid ahead, with the built-in provincial rates, as the province computed it in its
+    // December 2026 seminar exercise (paid Dec 3, 2026: 2027 at 10% for prompt payment, 2028 at 15% for one year
+    // advance): the coming year earns 10%, or 15% when the whole year is paid by September 30; the year after it
+    // earns 15%; three or more years ahead earn 20% (Sec. 44 caps it at 20%)
+    function provDisc(ty, full) {
+      var ahead = ty - pd[0];
+      if (ahead >= 3) return 20;
+      if (ahead === 2) return 15;
+      if (ahead === 1 && full && (pd[1] < 9 || (pd[1] === 9 && pd[2] <= 30))) return 15;
+      return 10;
+    }
     var disc = 0, discNote = '';
     if (!delinquent) {
       if (qz) {
-        var advYears = year - pd[0];
-        if (advYears >= 2) { disc = 20; discNote = 'paid two or more years in advance'; }
-        else if (advYears === 1 && fullYear && (pd[1] < 9 || (pd[1] === 9 && pd[2] <= 30))) { disc = 15; discNote = 'whole year paid on or before September 30, one year in advance'; }
-        else { disc = 10; discNote = 'paid on or before the quarterly deadlines'; }
+        disc = provDisc(year, fullYear);
+        discNote = disc === 20 ? 'paid three or more years ahead' : disc === 15 ? (year - pd[0] >= 2 ? 'paid one year in advance' : 'whole year paid on or before September 30, one year in advance') : 'paid on or before the quarterly deadlines';
       } else { disc = Math.min(num('disc'), 20); discNote = 'paid on time'; }
     }
     var tb = 0, ts = 0, ti = 0, bInt = 0, sInt = 0, iInt = 0, bDisc = 0, sDisc = 0;
@@ -361,6 +376,18 @@ RPT_SCRIPT = r"""
     lines.sort(function (a, b) { return a.y - b.y; });
     // the value before the revision is the last different assessed value above, so 2020 (35%) and 2021 (70%)
     // at ₱19,200 both phase in from ₱16,540
+    // newly declared property (Sec. 29 of the built-in code, RA 7160 Sec. 222): back taxes carry no interest if paid by
+    // the end of the quarter after the notice of assessment was received; otherwise 2% a month from the month it was
+    // received, the month of payment included, up to 72% (seminar exercise 5: received Sep 23, 2024, paid Dec 3,
+    // 2026 = 28 months, 56%)
+    var btTo = Math.floor(num('bt-to')) || 0, btMonths = null, btD = ($('bt-date').value || '').split('-').map(Number);
+    if (btTo && btD.length === 3 && btD[0] > 1900) {
+      var btQEnd = btD[0] * 12 + Math.floor((btD[1] - 1) / 3) * 3 + 5;  // last month of the quarter after receipt
+      btMonths = payIdx <= btQEnd ? 0 : Math.min(payIdx - (btD[0] * 12 + btD[1] - 1) + 1, 36);
+    }
+    // no penalty at all on the years in step 2, e.g. land placed under CARP with a title issued to the Republic of the
+    // Philippines (seminar exercise 6): only the tax is collected
+    var noPen = $('no-pen').checked;
     var prevAv = 0, baseAv = 0;
     lines.forEach(function (ln) {
       if (ln.fixed && !(ln.av > 0)) return;  // a blank fixed line: those years are paid
@@ -368,6 +395,9 @@ RPT_SCRIPT = r"""
       if (yav !== prevAv) baseAv = prevAv;
       var old = baseAv;
       prevAv = yav;
+      if (yFrom) y = Math.max(y, yFrom);
+      if (yTo) y2 = Math.min(y2, yTo);
+      if (y > y2) return;  // outside the years being paid
       if (!(y >= 1974) || !(yav > 0)) return;
       if (y2 >= year) { yNote.push(y2 > y ? y + '-' + y2 : y); return; }
       if (y < 1992) pre92 = true;
@@ -414,7 +444,7 @@ RPT_SCRIPT = r"""
           tB = r2(tB + pb); tS = r2(tS + ps); tI = r2(tI + pil);
           for (var k = 0; k < 4; k++) {
             if (amnestyQ(k, yy)) { if (!pi) amn++; continue; }
-            var m = monthsLate(yy, k);
+            var m = noPen ? 0 : btTo && yy <= btTo && btMonths !== null ? btMonths : monthsLate(yy, k);
             // years before 1992 fell under PD 464 (Real Property Tax Code), Sec. 66: 2% a month, at most 24%
             if (yy < 1992) m = Math.min(m, 12);
             bI += part(pb, k) * m * 2 / 100; sI += part(ps, k) * m * 2 / 100; iI += part(pil, k) * m * 2 / 100;
@@ -467,10 +497,10 @@ RPT_SCRIPT = r"""
     });
     // next year paid in advance in this same payment (Order of Payment: 2027 at -10% on Dec 2, 2026); built-in
     // rates: 15% for the whole year by September 30, otherwise 10% (Butch 2026-11-12); typed rates: the discount above
-    var advOn = $('adv-next').checked && av > 0, advDisc = 0;
+    var advOn = $('adv-next').checked && av > 0 && !thisOut, advDisc = 0;
     $('adv-next-year').textContent = String(year + 1);
     if (advOn) {
-      advDisc = qz ? ((pd[0] < year || (pd[0] === year && (pd[1] < 9 || (pd[1] === 9 && pd[2] <= 30)))) ? 15 : 10) : Math.min(num('disc'), 20);
+      advDisc = qz ? provDisc(year + 1, true) : Math.min(num('disc'), 20);
       var nb = r2(av * bRate / 100), ns = r2(av * sRate / 100), ni = r2(av * iRate / 100);
       var nbD = rd(nb * advDisc / 100), nsD = rd(ns * advDisc / 100);
       stLine(String(year + 1), peso(av).slice(1), nb, ns, ni, -r2(nbD + nsD));
@@ -511,6 +541,9 @@ RPT_SCRIPT = r"""
       var why = owedEarlier ? 'earlier years in step 2 are still unpaid, even if paid together now' : !priorClear ? 'an earlier year is unpaid' : anyLate ? isAre(lateNow) + ' paid late' : isAre(unpaidLate) + ' unpaid';
       notes.push('No discount, because ' + why + '. The discount is only for properties without any delinquency.');
     }
+    if (thisOut) notes.push('Only the years ' + (yFrom ? yFrom + ' to ' : 'up to ') + yTo + ' are paid, so tax year ' + year + ' is left out.');
+    if (btTo && btMonths !== null) notes.push('Back taxes up to ' + btTo + ': ' + (btMonths ? 'interest of 2% a month from the month the notice of assessment was received, ' + btMonths + ' months, ' + (btMonths * 2) + '%' : 'no interest, because they are paid by the end of the quarter after the notice of assessment was received') + ' (Sec. 222).');
+    if (noPen && yrs.length) notes.push('No penalty is charged on the years in step 2, as for land under CARP titled to the Republic; only the tax is collected.');
     if (advOn) notes.push('Next year, ' + (year + 1) + ', is paid in advance in this payment, with a ' + advDisc + '% discount (see "Statement of account").');
     if (!(av > 0) && !yrs.length) notes = ['Type the assessed value in step 3 (or in step 2 for the years due) to see the tax.'];
     $('out-note').textContent = notes.join(' ');
@@ -883,6 +916,19 @@ def rpt_page():
                     _year_template(),
                     id="free-part", hidden=True,
                     ),
+                    t.details(
+                        t.summary("Special cases (optional)"),
+                        t.p("Pay only some of the years:", class_="field-title"),
+                        t.div(_field("From year", _num("yr-from", step="1", minimum="1974", maximum="2100", placeholder="e.g. 1996")),
+                              _field("To year", _num("yr-to", step="1", minimum="1974", maximum="2100", placeholder="e.g. 2008")),
+                              class_="field-pair"),
+                        t.p("Newly declared property with back taxes:", class_="field-title"),
+                        t.div(_field("Back taxes up to year", _num("bt-to", step="1", minimum="1974", maximum="2100", placeholder="e.g. 2024")),
+                              _field("Notice of assessment received", t.input(type="date", id="bt-date", name="bt-date")),
+                              class_="field-pair"),
+                        _check("no-pen", "No penalty on the years above (e.g. land under CARP titled to the Republic)"),
+                        class_="rpt-special",
+                    ),
                 ),
                 t.fieldset(
                     t.legend("3. Assessed value"),
@@ -953,8 +999,8 @@ def rpt_page():
                     _field("Discount for paying on time (%)", _num("disc", "10", maximum="20"),
                            "Set by your local ordinance, up to 20%.", row_id="disc-row", hidden=True),
                     t.p("Built-in provincial rates. Discount, worked out from the date: 10% if paid on or before the "
-                        "installment deadlines, 15% if the whole year is paid on or before September 30 of the year before, and 20% "
-                        "if paid two or more years in advance. The discount is for quarters paid now on or before their due "
+                        "installment deadlines, 15% if the whole year is paid on or before September 30 of the year before or "
+                        "for the year after next, and 20% for three or more years ahead, as the province computes it. The discount is for quarters paid now on or before their due "
                         "date, even when late quarters or earlier years are settled in the same payment, as on the treasurer's "
                         "order of payment, but not while an earlier year or quarter is left unpaid. Next year paid in "
                         "advance gets 10% (15% if paid by September 30).",

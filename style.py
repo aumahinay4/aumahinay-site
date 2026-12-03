@@ -2005,3 +2005,9 @@ CSS += """
   header.site .top-nav a, header.site .drop-btn { padding-left: 6px; padding-right: 6px; }
 }
 """
+CSS += """
+/* RPT calculator: step 2 special cases (pay only some years, back taxes, no penalty) */
+.rpt-form .rpt-special { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.rpt-form .rpt-special summary { cursor: pointer; font-weight: 700; }
+.rpt-form .rpt-special[open] summary { margin-bottom: 8px; }
+"""
