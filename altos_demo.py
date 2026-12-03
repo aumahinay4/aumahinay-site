@@ -363,15 +363,14 @@ def story():
                 "once it became clear that one side could not carry the whole job.", class_="lead"),
             t.ol([t.li(t.b(title), text, style=f"--d:{colour}") for colour, title, text in steps]),
             t.h3("It started with collections"),
-            t.p("Work on ALTOS began in early October 2026, almost every night. The first work was on the collection side, the money coming in. That is where a lot of the "
-                "paper in a local treasury piles up: official receipts, the collectors who issue them, remittances, "
-                "deposits and the daily report of collections. A missing receipt or a wrong total there is hard to "
-                "trace once the month has closed."),
+            t.p("Work on ALTOS began in early October 2026 and went on almost every night. It started on the collection "
+                "side, the money coming in: official receipts, the collectors who issue them, remittances, deposits "
+                "and the daily report of collections."),
             t.h3("Why collections were not enough"),
             t.p("Money that comes in also goes out, and both have to be reported. A tool that follows only the "
                 "collections cannot tell the treasurer which checks were released, how much cash is left in each fund, "
-                "or which reports are due. Handling collections well was useful, but it did not answer the problem of "
-                "the total operations of a local treasury."),
+                "or whether the disbursement reports are ready. A collection system alone could not answer the problem "
+                "of the total operations of a local treasury."),
             t.h3("From one side to 360°"),
             t.p("So the system was widened into ALTOS, the Automated Local Treasury Operations System, built around "
                 "360° accountability. It follows public money all the way around a loop of three movements: Collect, "
@@ -384,9 +383,9 @@ def story():
             t.h3("Built from the forms people already know"),
             t.p("Every screen in ALTOS starts from an official form in the Local Treasury Operations Manual or from "
                 "the Commission on Audit, so an auditor sees the same documents on the screen as on paper. The rules "
-                "run quietly in the background: receipts are numbered strictly in sequence, money for special funds "
-                "stays in its own fund, and the monthly accountability reports show how many days are left before "
-                "they are due. Each entry in the activity log is linked to the one before it, so a deleted or altered "
+                "run quietly in the background: receipts are numbered strictly in sequence, money for the 20% "
+                "Development Fund and for trust funds stays in its own fund, and a countdown shows how many days are "
+                "left before the RAAF and CRAAF are due, on or before the 5th of the following month. Each entry in the activity log is linked to the one before it, so a deleted or altered "
                 "entry shows, and a mistake can only be fixed through a recorded correction."),
             t.h3("Where ALTOS stands now"),
             t.p("Both subsystems are complete and tested on the developer side. This demo copies their look with made-up "
