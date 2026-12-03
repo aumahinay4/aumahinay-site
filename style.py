@@ -1865,7 +1865,24 @@ CSS += """
 #search-panel .sp-close { background: none; border: 0; color: #fff; font: inherit; font-size: 0.765rem; cursor: pointer; padding: 5.1px; }
 #search-panel .sp-close:hover, #search-panel .sp-close:focus-visible { color: var(--gold); }
 #search-panel .sp-count { padding: 8.5px 13.6px 3.4px; font-size: 0.722rem; color: var(--muted); }
-#search-panel ul { list-style: none; margin: 0; padding: 3.4px 6.8px 10.2px; overflow: auto; }
+#search-panel .sp-body { overflow: auto; min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; }
+#search-panel ul { list-style: none; margin: 0; padding: 3.4px 6.8px 10.2px; }
+/* best-answer card (Butch 2026-12-03): the FAQ answer, Glossary meaning or page section that answers the question */
+#search-panel #sp-answer:empty { display: none; }
+#search-panel .sp-ans { display: block; margin: 6.8px 6.8px 3.4px; padding: 10.2px 11.9px 9.35px; border-radius: 10.2px; text-decoration: none;
+  color: var(--text); background: rgba(246, 196, 83, .13); border: 1px solid rgba(246, 196, 83, .7); border-left: 4px solid var(--gold); }
+#search-panel .sp-ans:hover, #search-panel .sp-ans:focus-visible { background: rgba(246, 196, 83, .22); }
+#search-panel .sp-ans-top { display: flex; align-items: center; gap: 6px; margin-bottom: 3.4px; }
+#search-panel .sp-ans-top .sp-k { margin: 0; }
+#search-panel .sp-ans-tag { font-size: 0.68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--navy); }
+:root[data-theme="dark"] #search-panel .sp-ans-tag { color: var(--gold); }
+#search-panel .sp-ans-q { display: block; font-weight: 700; font-size: .9em; line-height: 1.3; text-align: left; }
+#search-panel .sp-ans-a { display: block; font-size: 0.8rem; line-height: 1.5; margin-top: 4px; text-align: left; }
+#search-panel .sp-ans-from { display: block; font-size: 0.7rem; color: var(--muted); margin-top: 5px; text-align: left; }
+#search-panel .sp-ans-more { display: inline-block; font-size: 0.75rem; font-weight: 700; color: #12397f; margin-top: 5px; }
+:root[data-theme="dark"] #search-panel .sp-ans-more { color: var(--gold); }
+#search-panel .sp-ans-note { display: block; font-size: 0.64rem; color: var(--muted); margin-top: 4px; text-align: left; }
+#search-panel .sp-sec { font-weight: 700; color: var(--text); }
 #search-panel li a { display: block; padding: 8.5px; border-radius: 6.8px; text-decoration: none; color: var(--text); border-bottom: 1px solid var(--line); }
 #search-panel li a:hover, #search-panel li a:focus-visible { background: rgba(246, 196, 83, .15); }
 #search-panel .sp-k { display: inline-block; font-size: 0.612rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
