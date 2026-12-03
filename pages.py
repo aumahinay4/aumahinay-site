@@ -18,6 +18,7 @@ import re
 from faq import FAQ, FAQ_CHECKED, FAQ_INTRO, FAQ_NOTE, FAQ_URL
 from treasury_glossary import GLOSSARY_CHECKED, GLOSSARY_URL, TERMS as GL_TERMS, TREASURY_INTRO, TREASURY_NOTE, term_id
 from lessons import LAST_CHECKED, LESSONS, TUTORIAL
+from lesson_live import live_parts
 from vocab import MODULES, VOCAB, module_url, word_source
 from notes import NOTES, NOTES_INFO, OUTLINE, note_url
 from rpt import RPT_URL, rpt_page
@@ -1275,6 +1276,18 @@ def lesson_block(x, b):
             lesson_block(x, ("code", rest[0])),
             lesson_block(x, ("output", rest[0])),
             class_="answer",
+        )
+    if kind == "live":  # a small working calculator for this lesson (Butch 2026-12-03)
+        form, table, script = live_parts(rest[0])
+        return t.div(
+            t.p("Try it live", class_="eyebrow"),
+            t.p("Type your own numbers. This box uses the same rules and rounding as the code above, "
+                "so its answers match what the script prints."),
+            t.div(Raw(form), class_="rpt-form"),
+            t.div(Raw(table), class_="table-scroll"),
+            t.p(t.a("Open the full RPT Calculator →", href=RPT_URL), class_="live-more"),
+            t.script(Raw(script)),
+            class_="card live-calc",
         )
     raise ValueError(f"unknown lesson block {kind!r}")
 

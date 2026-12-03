@@ -822,9 +822,193 @@ LESSONS = [
                     "can read them. Hint: in Flask, a route that returns a Python dictionary is sent as JSON. "
                     "JSON has no Decimal type, so send each amount as text with two decimals."),
             ("answer", "answer_json.py"),
-            "That is the end of this series for now. With these ten lessons you can read files, keep amounts "
+            "With these ten lessons you can read files, keep amounts "
             "exact, check and test your work, save it to Excel or a database, and show it on a web page: the "
             "same building blocks that larger treasury systems are made of.",
+        ],
+    },
+    {
+        "number": 11,
+        "slug": "property-tax-calculator-one-year",
+        "folder": "11-property-tax-one-year",
+        "title": "Build a property tax calculator in Python, part 1: one year's tax",
+        "summary": "Start a real property tax calculator: turn a market value into an assessed value, then work out one year's basic tax and Special Education Fund tax, exact to the centavo.",
+        "level": "Beginner",
+        "minutes": 20,
+        "topics": ["Decimal", "functions", "dictionaries", "tuples", "quantize"],
+        "publish_on": "2026-12-10 21:00",  # Thursday 9 pm PH (schedule awaiting Butch, 2026-12-03)
+        "learn": [
+            "Work out a property tax on paper first, then in Python",
+            "See why Decimal results need rounding to the centavo",
+            "Look up a rate in a dictionary",
+            "Write small functions that return one value or a pair of values",
+        ],
+        "body": [
+            "This lesson starts a series that builds a property tax calculator one step at a time, the same "
+            "kind of calculator that runs on this site as the RPT Calculator. Each part adds one rule, and "
+            "this first part works out one year's tax. You only need Lessons 0 and 3 before you start.",
+            "In the Philippines this tax is called real property tax, or RPT, and many Filipinos call it "
+            "amilyar. Owners of land, buildings and machinery pay it every year to their local government: "
+            "the province, city or municipality, which in the law are called local government units, or "
+            "LGUs. The rules come from Republic Act No. 7160, the Local Government Code of 1991.",
+            ("h", "The rule, in plain words"),
+            ("steps", [
+                "The property has a fair market value: the price a seller and a buyer, neither of them forced "
+                "to deal, would agree on (Section 199). The assessor works it out from the schedule of market "
+                "values for the area.",
+                "Only part of that value is taxed. The assessed value is the market value times an assessment "
+                "level, a percentage that depends on how the property is actually used (Sections 199 and 217). "
+                "Each province, city or Metro Manila municipality sets its own levels by ordinance, up to the "
+                "maximums in Section 218; for residential land the maximum is 20%.",
+                "The basic tax is a percentage of the assessed value: in a province, up to 1% (Section 233).",
+                "On top of it comes 1% for the Special Education Fund, or SEF (Section 235). The local school "
+                "board spends it on public schools: their upkeep, buildings, books and the like (Section 272).",
+            ]),
+            "So for a residential lot worth ₱480,000 in a province that uses a 5% level and a 1% basic rate: "
+            "the assessed value is ₱480,000 × 5% = ₱24,000, the basic tax is ₱240, the SEF tax is ₱240, and "
+            "the owner pays ₱480 for the year.",
+            ("h", "Step 1: the same thing in Python"),
+            "Save this as first_try.py and run it. It is the paper calculation, line for line.",
+            ("code", "first_try.py"),
+            ("output", "first_try.py"),
+            "The answers are right, but look at the decimal places: 240.0000. Decimal keeps every digit the "
+            "multiplication made, because it never throws anything away on its own. A tax bill needs exactly "
+            "two places, so the next step rounds each amount to the centavo.",
+            ("h", "Step 2: a reusable calculator"),
+            "Typing the numbers into the script works for one lot. A treasury office deals with many, so the "
+            "rules go into functions, and the levels go into a dictionary. Save this as property_tax.py.",
+            ("code", "property_tax.py"),
+            ("h", "Output"),
+            ("output", "property_tax.py"),
+            ("h", "Line by line"),
+            ("line", "LAND_LEVELS = {\"Residential\": 5, ...}",
+             "a dictionary that works like a small lookup table: the class of land on the left, its "
+             "assessment level in percent on the right. To change a level, you change one number here."),
+            ("line", "def to_centavo(amount):",
+             "rounds any amount to two decimal places with ROUND_HALF_UP: half a centavo or more goes up, "
+             "less than half goes down. Lesson 3 explains it in detail. Every other function uses this one, so the whole "
+             "calculator rounds the same way."),
+            ("line", "level = Decimal(LAND_LEVELS[land_class]) / 100",
+             "looks up the level for the class, such as 5 for Residential, and turns it into 0.05. If the "
+             "class is not in the dictionary, Python stops with a KeyError, which is better than guessing."),
+            ("line", "return to_centavo(market_value * level)",
+             "multiplies and rounds in one line, and hands the answer back to whoever called the function."),
+            ("line", "return basic, sef",
+             "a function can hand back two values at once. Python packs them into a pair, called a tuple, "
+             "and the line basic, sef = yearly_tax(av) unpacks them into two names again."),
+            ("line", "properties = [(\"Ana Reyes\", \"Residential\", Decimal(\"480000\")), ...]",
+             "a list of made-up properties. Each item is a tuple of three values: owner, class and market "
+             "value. The for line takes them apart into three names on every pass."),
+            ("line", "{av:>12,.2f}",
+             "the same formatting codes as Lesson 1: right-aligned in 12 spaces, with thousands separators "
+             "and two decimals."),
+            "Look at Carla Lim's lot. Her assessed value is ₱393,813.50, and 1% of it is ₱3,938.135, half a "
+            "centavo. ROUND_HALF_UP turns it into ₱3,938.14 for the basic tax and again for the SEF tax.",
+            ("tip", "Round each tax separately, as the script does, and add the rounded amounts. Each one is "
+                    "recorded in its own fund, so each must be a real amount in pesos and centavos on its "
+                    "own."),
+            ("h", "See it working"),
+            "Here is the same calculator running in your browser. Try Carla Lim's lot: Commercial, "
+            "2316550. Then try your own numbers.",
+            ("live", "one-year"),
+            ("h", "Using this outside the Philippines"),
+            "The pattern in this script is a value, a taxable fraction of it, and one or more rates on top. "
+            "If your property tax is built the same way, only the names and numbers change. To adapt the "
+            "script, replace LAND_LEVELS with your own classes (or set every level to 100 if your tax is on "
+            "the full value), and set BASIC_RATE and SEF_RATE to your local rates. Keeping money in Decimal "
+            "and rounding each amount once, at the end, works for any currency with cents.",
+            ("h", "Try it yourself"),
+            ("try", "A city may charge a basic tax of up to 2%, while a province may charge up to 1%. Change "
+                    "yearly_tax so the basic rate is chosen when you call it, and make it refuse a rate above "
+                    "the legal maximum for the place. Try it with an assessed value of ₱24,000."),
+            ("answer", "answer_city.py"),
+        ],
+    },
+    {
+        "number": 12,
+        "slug": "property-tax-calculator-quarters",
+        "folder": "12-quarters-and-due-dates",
+        "title": "Build a property tax calculator in Python, part 2: quarters and due dates",
+        "summary": "Split a year's property tax into four installments that add back to the centavo, and use Python dates to see which ones are already late.",
+        "level": "Beginner",
+        "minutes": 20,
+        "topics": ["datetime", "ROUND_DOWN", "lists", "zip", "enumerate"],
+        "publish_on": "2026-12-17 21:00",  # Thursday 9 pm PH (Butch chose Thursdays, 2026-12-03)
+        "learn": [
+            "See why dividing money by four and rounding can create centavos",
+            "Split an amount into parts that always add back to the total",
+            "Make dates with datetime.date and compare them",
+            "Walk through several lists at once with zip and enumerate",
+        ],
+        "body": [
+            "In Lesson 11 the calculator worked out a whole year's tax. The "
+            "Local Government Code lets owners pay in four installments, one each quarter, and that brings "
+            "two new questions: how much is each installment, and which ones are already past their "
+            "deadline on the day the owner walks in to pay?",
+            ("h", "The rule, in plain words"),
+            "Section 250 of RA 7160 says the basic tax and the SEF tax may be paid without interest in four "
+            "equal installments, due on or before:",
+            ("list", ["March 31 for the first quarter (Q1)", "June 30 for the second quarter (Q2)",
+                      "September 30 for the third quarter (Q3)", "December 31 for the fourth quarter (Q4)"]),
+            "A payment made on the due date itself is still on time. A quarter paid after its due date is "
+            "late, and Section 255 charges interest of 2% a month on it, up to 36 months.",
+            ("h", "Step 1: the trouble with dividing by four"),
+            "Carla Lim's basic tax from Lesson 11 is ₱3,938.14 a year. A quarter of that is ₱984.535, half a "
+            "centavo again. Save this as split_check.py and see what happens when each quarter is rounded "
+            "the usual way.",
+            ("code", "split_check.py"),
+            ("output", "split_check.py"),
+            "Four rounded quarters come to ₱3,938.16, two centavos more than the tax. Across many "
+            "properties, those extra centavos would make the collections and the tax roll disagree. Whatever "
+            "rounding you choose, the installments must add back to the exact yearly amount.",
+            ("h", "Step 2: split, then check the dates"),
+            "The fix used here is the one on a provincial treasurer's order of payment: the first three "
+            "quarters are a quarter of the tax cut down to the centavo, and the fourth quarter takes what "
+            "is left. Save this as quarters.py.",
+            ("code", "quarters.py"),
+            ("h", "Output"),
+            ("output", "quarters.py"),
+            "Q4 is two centavos bigger than the other quarters, and the year adds back to exactly "
+            "₱3,938.14 for each fund. Paid on August 10, Q1 and Q2 are late; Q3 and Q4 are not.",
+            ("h", "Line by line"),
+            ("line", "from datetime import date",
+             "date is Python's type for a calendar day. date(2027, 3, 31) is March 31, 2027, written year, "
+             "month, day."),
+            ("line", "first = (yearly / 4).quantize(CENTAVO, rounding=ROUND_DOWN)",
+             "ROUND_DOWN cuts off whatever is below a centavo instead of rounding it: 984.535 becomes "
+             "984.53."),
+            ("line", "return [first, first, first, yearly - 3 * first]",
+             "a list of four amounts. The last one is not a quarter of anything; it is the year's tax minus "
+             "the first three, so the four always add back to the year."),
+            ("line", "def due_dates(year):",
+             "builds the four deadlines for any year. Change the year and every date follows."),
+            ("line", "zip(due_dates(year), basic_parts, sef_parts)",
+             "zip walks through several lists side by side, like reading across one row of a table: first "
+             "the Q1 due date, Q1 basic and Q1 SEF, then the Q2 values, and so on."),
+            ("line", "enumerate(..., start=1)",
+             "counts the rows for us, starting at 1, so number is 1 for Q1 and 4 for Q4."),
+            ("line", "status = \"late\" if paid_on > due else \"on time\"",
+             "dates can be compared like numbers: a later day is bigger. This one-line if picks one of two "
+             "words. Because the test is \">\" and not \">=\", paying on the due date itself counts as on time."),
+            ("line", "due_text = f\"{due:%B %d, %Y}\"",
+             "%B is the month's name, %d the day and %Y the year, so the date is written as March 31, 2027."),
+            ("tip", "Keep the split in one function and use it everywhere. If your office rounds the quarters "
+                    "a different way, you change split_in_four and nothing else."),
+            ("h", "See it working"),
+            "The same split and the same date check, running in your browser. Change the payment date "
+            "and watch the quarters turn from on time to late; try September 30 and then October 1.",
+            ("live", "quarters"),
+            ("h", "Using this outside the Philippines"),
+            "Splitting a total into installments that add back exactly is the same problem in loan "
+            "schedules, rent and any tax paid in parts, in any currency with cents. The pattern of equal "
+            "parts cut down, with the last part taking the remainder, works for any number of installments. "
+            "For 12 monthly payments, divide by 12, repeat the cut-down part 11 times, and let the 12th take "
+            "the rest. For other deadlines, change the dates in due_dates.",
+            ("h", "Try it yourself"),
+            ("try", "Show how many days late each quarter is on August 10, 2027, or how many days are left "
+                    "before its deadline. Hint: subtracting one date from another gives a timedelta, and its "
+                    ".days is a whole number."),
+            ("answer", "answer_days_late.py"),
         ],
     },
 ]
@@ -843,4 +1027,6 @@ LAST_CHECKED = {
     8: "November 2026",
     9: "November 2026",
     10: "November 2026",
+    11: "December 2026",
+    12: "December 2026",
 }

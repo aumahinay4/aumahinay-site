@@ -2054,3 +2054,15 @@ CSS += """
   .rpt-table.comp tfoot tr.grand-row td.grand { font-size: 1.05em; }
 }
 """
+
+CSS += """
+/* Live calculators inside the property tax lessons (Butch 2026-12-03) */
+.lesson-page .live-calc { margin-top: 18px; border-left: 5px solid var(--panel-ink); }
+.lesson-page .live-calc .rpt-form { margin-top: 0; }
+.lesson-page .live-calc .rpt-form .field:first-child { margin-top: 4px; }
+.lesson-page .live-calc .rpt-table td { color: var(--text); font-weight: 600; }
+.lesson-page .live-calc input[type=text] { font: 500 17px var(--font-body); color: var(--text); background: var(--bg); border: 1.5px solid var(--line);
+  border-radius: 8px; padding: 10px 12px; width: 100%; max-width: 320px; box-sizing: border-box; }
+.lesson-page .live-calc input[type=text]:focus { outline: none; border-color: var(--panel-ink); }
+.lesson-page .live-calc .live-more { margin: 12px 0 0; font-weight: 600; text-align: left; }
+"""
