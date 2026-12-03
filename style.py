@@ -1462,7 +1462,7 @@ html.menu-js .menu-btn { order: 3; margin: 0 -6px 0 auto; width: 40px; height: 4
 .kick + * { margin-top: 22px !important; }
 
 /* Cards: thin border, softer shadow, rounded */
-.card, .post-card, .related-card, .post .toc, .series-box, .topic-box, .side-box { border-radius: var(--radius); }
+.card, .post-card, .related-card, .post .toc, .series-box, .side-box { border-radius: var(--radius); }
 .card, .post-card { box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
 .related-card { padding: 18px 20px; }
 .start-here .card { padding: 28px; }
@@ -1475,19 +1475,6 @@ html.menu-js .menu-btn { order: 3; margin: 0 -6px 0 auto; width: 40px; height: 4
 .home-posts .post-card .teaser { font-size: 15.5px; text-align: left; }
 .home-posts .post-card .more { margin-top: auto; padding-top: 14px; font-size: 15px; }
 @media (max-width: 1024px) { .home-posts { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
-
-/* Browse by topic: one box, topics as buttons with their counts */
-.topic-box { margin-top: 44px; padding: 28px 32px 32px; background: var(--surface); border: 1px solid var(--line); }
-.topic-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.topic-box h2 { margin: 0; font-size: 1.35rem; } .topic-box h2::after { display: none; }
-.topic-box .muted { margin: 4px 0 0 !important; font-size: 15px; }
-.topic-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 22px; }
-.topic-pill { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--surface); }
-.topic-pill b { font-weight: 600; font-size: 15.5px; line-height: 1.3; }
-.topic-pill span { color: var(--muted); font-size: 13px; font-weight: 500; white-space: nowrap; }
-.topic-pill:hover { text-decoration: none; border-color: var(--blue-ink); } .topic-pill:hover span { color: var(--blue-ink); }
-@media (max-width: 1024px) { .topic-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .topic-box { padding: 20px 16px; } .topic-pills { grid-template-columns: minmax(0, 1fr); gap: 8px; } .topic-top .badge { display: none; } }
 
 /* Posts and book chapters on computers: the text plus a side column that stays in view */
 .read-side, .read-side + * .x { display: none; }
