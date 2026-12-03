@@ -2136,12 +2136,34 @@ def newsletter_on():
     return bool(NEWSLETTER.get("form_action"))
 
 
+def newsletter_full():
+    """True once the list reaches NEWSLETTER['limit'], so it stays on Buttondown's free plan (Butch 2026-12-03)."""
+    import os
+    try:
+        readers = int(os.environ.get("NEWSLETTER_SUBSCRIBERS") or 0)
+    except ValueError:
+        readers = 0
+    return readers >= NEWSLETTER.get("limit", 95)
+
+
 def newsletter_box():
     """'Get new posts by email' signup (Butch 2026-12-03). Hidden until NEWSLETTER['form_action'] is set.
     The form posts straight to the newsletter service in a new tab, so this site never sees the email."""
     if not newsletter_on():
         return ""
     n = NEWSLETTER
+    if newsletter_full():
+        return t.section(
+            t.div(MAIL_ICON, class_="nl-icon"),
+            t.div(
+                t.p("Email updates", class_="eyebrow"),
+                t.h2("Get new posts by email", class_="nl-title"),
+                t.p("The email list is full for now. New posts still go up here on the Blog, so please check back.",
+                    class_="nl-text"),
+                class_="nl-body",
+            ),
+            class_="nl-box nl-full", aria_label="Get new posts by email",
+        )
     return t.section(
         t.div(MAIL_ICON, class_="nl-icon"),
         t.div(

@@ -29,6 +29,9 @@ SITE = {
 #   email_field  the name the service gives the email box ("email" for Buttondown, "email_address" for Kit)
 #   how_often    one line on how often readers get an email
 #   since        the day it went live; becomes the Privacy Policy's effective date
+#   limit        FREE PLAN ONLY (Butch 2026-12-03): at this many readers the box says the list is full, so the
+#                list stays under Buttondown's free 100. The deploy workflow passes the live count in
+#                NEWSLETTER_SUBSCRIBERS (newsletter.py count).
 # The site never stores the reader's email: the form sends it straight to the service, which asks the
 # reader to confirm and adds a one-tap unsubscribe link to every email.
 NEWSLETTER = {
@@ -38,6 +41,7 @@ NEWSLETTER = {
     "email_field": "email",
     "how_often": "A short email with a link each time a new post goes live.",
     "since": "",
+    "limit": 95,
 }
 
 # About page, from Butch's Google Doc "About Ambrosio U. Mahinay - aumahinay.dev" (2026-11-07).

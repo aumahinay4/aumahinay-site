@@ -3,6 +3,8 @@
 # appear on their date (Philippine time).
 # Needs one repo secret: CLOUDFLARE_API_TOKEN
 # (a Cloudflare API token with Account > Cloudflare Pages > Edit).
+# Optional secret BUTTONDOWN_API_KEY: emails readers each new blog post (free plan,
+# capped under 100 readers; see newsletter.py). Without it those steps are skipped.
 name: Deploy to Cloudflare Pages
 
 on:
@@ -34,6 +36,7 @@ jobs:
       contents: read
     env:
       HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      HAS_NEWSLETTER: ${{ secrets.BUTTONDOWN_API_KEY != '' }}
       # a timer run counts as a scheduled run: deploy only when something is due
       RUN_KIND: ${{ (github.event_name == 'schedule' || inputs.timer) && 'schedule' || github.event_name }}
     steps:
@@ -43,6 +46,13 @@ jobs:
           python-version: "3.12"
       - name: Install Pillow (makes each post's link-preview picture)
         run: pip install pillow || echo "Pillow not installed; posts will share the site picture"
+      - name: Count email readers (keeps the free plan under 100)
+        if: env.HAS_NEWSLETTER == 'true'
+        continue-on-error: true
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: |
+          n=$(python newsletter.py count) && echo "NEWSLETTER_SUBSCRIBERS=$n" >> "$GITHUB_ENV" && echo "Email readers: $n"
       - name: Build the site
         run: python build.py
       - name: Anything new to publish?
@@ -51,6 +61,13 @@ jobs:
           # the live sitemap is kept to find new pages for IndexNow after publishing
           curl -fsS --max-time 30 https://aumahinay.dev/sitemap.xml -o live-sitemap.xml || rm -f live-sitemap.xml
           if [ "$RUN_KIND" != "schedule" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # the email box turned "list is full" (or open again) since the last publish
+          live_full=$(curl -fsS --max-time 30 https://aumahinay.dev/blog/ | grep -c 'nl-full' || true)
+          built_full=$(grep -c 'nl-full' dist/blog/index.html || true)
+          if [ "$live_full" != "$built_full" ]; then
+            echo "The email box changed (full/open); publishing."
             echo "deploy=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           # dated posts and lessons add a page to the sitemap on their date
@@ -75,3 +92,10 @@ jobs:
         env:
           EVENT: ${{ env.RUN_KIND }}
         run: python indexnow.py
+      # Email readers about each blog post that just went live (Buttondown free plan).
+      - name: Email new posts to readers
+        if: env.HAS_TOKEN == 'true' && env.HAS_NEWSLETTER == 'true' && steps.check.outputs.deploy == 'true'
+        continue-on-error: true
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python newsletter.py send live-sitemap.xml
