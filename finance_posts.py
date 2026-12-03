@@ -152,6 +152,14 @@ FINANCE_POSTS = [
             " documents early, because a voucher with missing papers cannot be paid, no matter "
             "the season. And if you plan to renew a business permit or pay real property tax, ask"
             " whether paying before the January rush is possible in your local government.",
+            ("counter", [
+                "In my office, the hardest part of December is the number of disbursement vouchers. More vouchers "
+                "come in this month than in any other, and every one of them still has to be checked before a check "
+                "is signed.",
+                "At the same time, the calendar fills up. There are many occasions at year-end, and the treasurer is "
+                "always invited. Local and national agencies also hold seminars and trainings and send their own "
+                "invitations. The vouchers do not wait for any of these, so in December I plan my time as carefully "
+                "as the cash."]),
             ("h", "What I Have Learned"),
             "Year-end in the treasury is not glamorous. Much of it is counting, matching and "
             "checking. But it is where a whole year of work is proven. When the cash matches, the"
@@ -2228,7 +2236,14 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
           'delinquent owner, and the Court read “delinquent owner” as the person registered as owner on the '
           'certificate of title. The name on the tax declaration can lag behind the title, especially after a sale '
           'or an inheritance. An office that checks only the tax declaration can see the whole sale undone.',
-          ('h', 'A Checklist for the Treasury Office'),
+          ("counter", [
+      "At the counter, I see what happens when a notice does not reach the owner. The owner is simply not "
+      "informed of the status of his or her amilyar, and the unpaid tax and interest keep growing without "
+      "anyone at home knowing about it.",
+      "So one step matters more than any other: the notice must be sent to the owner's official address, and "
+      "someone in the house must receive it. Posting at the hall is required, but a notice that a person in "
+      "the household actually received is what tells the owner, in time, that something needs to be done."]),
+  ('h', 'A Checklist for the Treasury Office'),
           ('point', 'Post and publish the January notice on time',
            'By January 31, at the city or municipal hall, and in the newspaper once a week for two weeks. Keep the '
            'certificate of posting and the publisher’s affidavit on file.'),
