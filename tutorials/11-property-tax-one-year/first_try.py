@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 
-market_value = Decimal("480000")       # what the land would sell for, set by the assessor
+market_value = Decimal("480000")       # the fair market value, from the assessor
 assessment_level = Decimal("0.05")     # 5% for residential land in our example province
 
 assessed_value = market_value * assessment_level
