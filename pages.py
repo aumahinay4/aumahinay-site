@@ -583,22 +583,12 @@ ESSENTIAL_GUIDES = ["how-to-use-the-rpt-calculator", "why-i-built-altos", "altos
 
 def home():
     """Home: what the site offers (blog, free Python lessons, ALTOS), the newest writing first,
-    then topics, lessons, the project and a short note about the author (Butch 2026-11-09:
+    then lessons, the project and a short note about the author (Butch 2026-11-09:
     make Home relevant to the whole site and ready for an AdSense review)."""
     posts = sorted(live_posts(), key=post_day, reverse=True)
     lessons = [x for x in LESSONS if lesson_is_live(x)]
-    topics = [(key, label, sum(b["category"] == key for b in posts)) for key, label, _ in BLOG_CATEGORIES]
     # cornerstone posts picked by hand; a scheduled one shows only once it is live
     guides = [b for slug in ESSENTIAL_GUIDES for b in posts if b["slug"] == slug]
-    topic_text = {
-        "software": "Building ALTOS, Python, and software that keeps public money accountable.",
-        "finance": "Stand-alone posts on public money: local taxes, tools like the RPT calculator, and the rules behind them.",
-        "treasury": "Everyday work inside a local treasury: taxes, receipts, budgets, checks, year-end and audits.",
-        "personal": "The farm, the province, and life beyond the office.",
-        "learn": "Short series on cybersecurity, data analytics, business intelligence and project management, "
-                 "in plain words for people who work in local government.",
-        "pa": "Graduate-level public administration ideas, explained plainly and tested against local government work.",
-    }
     return part(
         "Home", "/",
         # hero as in the downloaded desktop/phone pattern (Butch 2026-11-23): words at the left, two buttons,
@@ -655,14 +645,6 @@ def home():
                  class_="related guides")] if guides else []),
         kicked("Writing", section_head("Latest posts", f"All {len(posts)} posts", "/blog/")),
         t.div([post_card(b) for b in [p for p in posts if p not in guides][:3]], class_="post-list home-posts"),
-        # every topic in one box, as buttons with their post counts (downloaded pattern)
-        t.div(
-            t.div(t.div(t.h2("Browse by topic"), t.p("Each topic opens the blog with only its posts.", class_="muted")),
-                  t.span(f"{len(posts)} posts", class_="badge checked"), class_="topic-top"),
-            t.div([t.a(t.b(label), t.span(f"{n} post{'s' if n != 1 else ''} →"), href=f"/blog/#cat-{key}", class_="topic-pill",
-                       title=topic_text.get(key)) for key, label, n in topics if n], class_="topic-pills"),
-            class_="topic-box",
-        ),
         kicked("Learn", section_head(TUTORIAL["title"], "All lessons", "/tutorials/")),
         t.div([lesson_card(x, mini=True) for x in lessons[::-1][:3]], class_="grid three"),
         *altos_section(),
