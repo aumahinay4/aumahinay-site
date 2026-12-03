@@ -767,9 +767,8 @@ BLOG = [
             ("point",
              "Paid in advance",
              "Tax year 2027, paid in full on September 30, 2026. Under the built-in rates, paying the whole of "
-             "next year on or before September 30 earns a 15% discount, so you pay ₱425. The "
-             "year after that also earns 15%, and three or more years ahead the discount reaches "
-             "20%: ₱400 for the year."),
+             "next year on or before September 30 earns a 15% discount, so you pay ₱425. Two or "
+             "more years ahead, the discount reaches 20%: ₱400 for the year."),
             ("point",
              "Paid late",
              "Tax year 2026, nothing paid until November 20, 2026. Interest is 2% for each month or "
@@ -779,7 +778,7 @@ BLOG = [
              "is not yet due, so it still earns the 10% discount: ₱112.50. You pay ₱570."),
             "On this small lot, the gap between the best habit and the worst is ₱170 a year. It "
             "grows with the property. A ₱1.5 million house has an assessed value of "
-            "₱375,000 and a yearly tax of ₱7,500. Paid three years ahead, it costs ₱6,000. Paid as "
+            "₱375,000 and a yearly tax of ₱7,500. Paid two years ahead, it costs ₱6,000. Paid as "
             "late as in the third example, it costs ₱8,550. That is a difference of ₱2,550, "
             "every year, for the same house.",
             ("quote", "The law sets the tax. When you pay decides what it finally costs."),
@@ -801,8 +800,8 @@ BLOG = [
              "Early payment pays you back",
              "The law allows a discount of up to 20% for paying early or on time, and each "
              "province or city sets its own rates. Under the built-in rates, it is 10% for paying on time, 15% "
-             "for paying next year's tax by September 30 or the year after next, and 20% for paying "
-             "three or more years ahead."),
+             "for paying next year's tax by September 30, and 20% for paying two or more years "
+             "ahead."),
             ("point",
              "Late payment grows every month",
              "Unpaid tax earns interest of 2% a month, for up to 36 months. Left long enough, a "

@@ -28,8 +28,8 @@ Upgrade of 2026-12-01 from Butch's Doc "RPT Calculator Provincial, City Metro Ma
 Quezon Province, Provincial Ordinance No. 2022-010 (Revised Revenue Code of 2022), from Butch's Drive:
 - Sec. 25 assessment levels; Sec. 39 basic 1%; Sec. 40 SEF 1%; Sec. 43 four equal installments;
 - Sec. 44 discounts: 10% if paid on or before the deadlines; 15% if paid in full on or before
-  September 30 for one year in advance; 20% for two or more years in advance (the province's Dec 2026
-  seminar: the year after next 15%, three or more years 20%, which the built-in mode follows); only for properties
+  September 30 for one year in advance; 20% for two or more years in advance (followed as written; Butch
+  2026-12-03. The Dec 2026 seminar gave the year after next only 15%); only for properties
   without any delinquency;
 - Sec. 45 sharing 35/40/25 and SEF split equally; Sec. 47 interest 2% a month "on the unpaid amount
   or a fraction thereof", at most 36 months, counted for each quarter from its own deadline (Butch chose this
@@ -284,14 +284,11 @@ RPT_SCRIPT = r"""
     // settled in this same payment do not take away the discount on a quarter still on time; rates you type in keep
     // the strict reading of "without any delinquency"
     var delinquent = !priorClear || unpaidLate.length > 0 || (!qz && (owedEarlier || anyLate));
-    // discount for a year paid ahead, with the built-in provincial rates, as the province computed it in its
-    // December 2026 seminar exercise (paid Dec 3, 2026: 2027 at 10% for prompt payment, 2028 at 15% for one year
-    // advance): the coming year earns 10%, or 15% when the whole year is paid by September 30; the year after it
-    // earns 15%; three or more years ahead earn 20% (Sec. 44 caps it at 20%)
+    // discount for a year paid ahead, with the built-in provincial rates (Sec. 44, Butch 2026-12-03): the coming
+    // year earns 10%, or 15% when the whole year is paid by September 30; two or more years ahead earn 20%
     function provDisc(ty, full) {
       var ahead = ty - pd[0];
-      if (ahead >= 3) return 20;
-      if (ahead === 2) return 15;
+      if (ahead >= 2) return 20;
       if (ahead === 1 && full && (pd[1] < 9 || (pd[1] === 9 && pd[2] <= 30))) return 15;
       return 10;
     }
@@ -299,7 +296,7 @@ RPT_SCRIPT = r"""
     if (!delinquent) {
       if (qz) {
         disc = provDisc(year, fullYear);
-        discNote = disc === 20 ? 'paid three or more years ahead' : disc === 15 ? (year - pd[0] >= 2 ? 'paid one year in advance' : 'whole year paid on or before September 30, one year in advance') : 'paid on or before the quarterly deadlines';
+        discNote = disc === 20 ? 'paid two or more years ahead' : disc === 15 ? 'whole year paid on or before September 30, one year in advance' : 'paid on or before the quarterly deadlines';
       } else { disc = Math.min(num('disc'), 20); discNote = 'paid on time'; }
     }
     var tb = 0, ts = 0, ti = 0, bInt = 0, sInt = 0, iInt = 0, bDisc = 0, sDisc = 0;
@@ -1059,8 +1056,8 @@ def rpt_page():
                     _field("Discount for paying on time (%)", _num("disc", "10", maximum="20"),
                            "Set by your local ordinance, up to 20%.", row_id="disc-row", hidden=True),
                     t.p("Built-in provincial rates. Discount, worked out from the date: 10% if paid on or before the "
-                        "installment deadlines, 15% if the whole year is paid on or before September 30 of the year before or "
-                        "for the year after next, and 20% for three or more years ahead, as the province computes it. The discount is for quarters paid now on or before their due "
+                        "installment deadlines, 15% if the whole year is paid on or before September 30 of the year before, "
+                        "and 20% for two or more years ahead. The discount is for quarters paid now on or before their due "
                         "date, even when late quarters or earlier years are settled in the same payment, as on the treasurer's "
                         "order of payment, but not while an earlier year or quarter is left unpaid. Next year paid in "
                         "advance gets 10% (15% if paid by September 30).",
