@@ -28,6 +28,7 @@ from altos_guide import GUIDE_URL, guide_page
 import book as BOOK
 from style import CSS
 from tags import Raw
+from counter import counter_box
 
 STATIC = Path(__file__).parent / "static"
 TUTORIALS = Path(__file__).parent / "tutorials"
@@ -1615,6 +1616,8 @@ def blog_block(x):
         if not post_is_live(rest[1]):  # a button to a scheduled post appears only once that post is live
             return ""
         return t.p(t.a(rest[0], href=rest[1], class_="btn primary"), class_="cta")
+    if kind == "counter":  # ("counter", [paragraphs]): a note from Butch's own treasury work
+        return counter_box(rest[0])
     if kind == "ask":
         return t.p(rest[0], " ", t.a("Email me", href=f"mailto:{SITE['email']}"), ".", class_="ask")
     raise ValueError(f"unknown blog block {kind!r}")

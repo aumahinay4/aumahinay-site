@@ -2093,3 +2093,9 @@ CSS += """
 .demo-guide h3 { margin: 20px 0 6px; }
 .demo-guide h3 + p { margin-top: 0; }
 """
+# ---- "From the counter" box (Butch 2026-12-04): the author's own treasury experience on posts and tools ----
+CSS += """
+.counter-box { margin: 26px 0; padding: 16px 20px 6px; border-radius: var(--radius); border: 1px solid var(--line); border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--gold) 9%, var(--surface)); }
+.counter-box .eyebrow { margin: 0 0 6px; }
+.counter-box p { margin: 0 0 10px; }
+"""

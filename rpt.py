@@ -42,6 +42,7 @@ Quezon Province, Provincial Ordinance No. 2022-010 (Revised Revenue Code of 2022
 import json
 
 import tags as t
+from counter import counter_box
 from tags import Raw
 
 RPT_URL = "/tools/rpt-calculator/"
@@ -1165,6 +1166,14 @@ def rpt_page():
                 "and in a Metro Manila municipality the municipal school board does (Sec. 272)."),
             t.p("The idle land tax goes to the general fund of the province, for land in a municipality, or of the city. "
                 "In a Metro Manila municipality, it is shared equally by the Metro Manila Development Authority and the municipality (Sec. 273)."),
+            counter_box([
+                "Many taxpayers who come to our counter do not know that they can get a discount for paying early. "
+                "If you can pay the whole year, or each quarter, on or before the deadline, ask your treasurer's "
+                "office how much the discount is in your local government.",
+                "Some taxpayers also forget to bring their previous official receipt or the documents of the property, "
+                "and that can slow down the transaction. And if you are paying for a property that is not your own, "
+                "our office asks for a special power of attorney (SPA) from the owner, because of data privacy. Bring "
+                "your last official receipt, the tax declaration details and, if needed, the SPA."]),
             t.h2("Good to know"),
             t.ul(
                 t.li(t.b("Older unpaid taxes first. "), "Payments are applied first to unpaid taxes, interest and penalties of "
