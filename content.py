@@ -21,6 +21,25 @@ SITE = {
     "coursera": "",
 }
 
+# "Get new posts by email" box on the Blog page and under each post (Butch 2026-12-03). The box and its
+# Privacy Policy line stay HIDDEN while "form_action" is empty. Once Butch's newsletter account exists, fill in:
+#   service      the service's name, shown in the box and on the Privacy page
+#   privacy_url  the service's own privacy policy
+#   form_action  the address the service's signup form sends to
+#   email_field  the name the service gives the email box ("email" for Buttondown, "email_address" for Kit)
+#   how_often    one line on how often readers get an email
+#   since        the day it went live; becomes the Privacy Policy's effective date
+# The site never stores the reader's email: the form sends it straight to the service, which asks the
+# reader to confirm and adds a one-tap unsubscribe link to every email.
+NEWSLETTER = {
+    "service": "",
+    "privacy_url": "",
+    "form_action": "",
+    "email_field": "email",
+    "how_often": "A short email with a link each time a new post goes live.",
+    "since": "",
+}
+
 # About page, from Butch's Google Doc "About Ambrosio U. Mahinay - aumahinay.dev" (2026-11-07).
 # Home town left out on purpose (no address or location on the site).
 ABOUT = {
