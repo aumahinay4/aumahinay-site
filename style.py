@@ -627,6 +627,30 @@ a.gl-term:hover { color: var(--blue-ink); text-decoration-style: solid; }
 .post-card .more { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 16.8078px; }
 @media (max-width: 640px) { .post-card { padding: 20px 20px 18px; } }
 
+/* "Get new posts by email" box on the Blog page and under each post (Butch 2026-12-03); hidden until switched on in content.py */
+.nl-box { display: flex; gap: 16px; align-items: flex-start; margin-top: 22px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: var(--radius); box-shadow: var(--shadow); }
+.nl-icon { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--green) 16%, var(--surface)); }
+.nl-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--green-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nl-body { min-width: 0; flex: 1; }
+.nl-box .eyebrow { margin: 0 0 4px; }
+.nl-box h2.nl-title { margin: 0; padding: 0; font-size: 1.25rem; }
+.nl-box h2.nl-title::after { display: none; }
+.nl-text { margin: 6px 0 0; }
+.nl-form { display: flex; gap: 8px; margin-top: 12px; }
+.nl-form input { flex: 1; min-width: 0; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); font: 400 16px var(--font-body); }
+.nl-form input:focus { outline: none; border-color: var(--green-ink); }
+.nl-btn { background: var(--green-ink); color: #fff; border: 0; cursor: pointer; font-family: var(--font-body); }
+.nl-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.nl-fine { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; text-align: left; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.blog-intro + .nl-box { margin-bottom: 8px; }
+@media (max-width: 640px) {
+  .nl-box { padding: 16px 12px; gap: 10px; }
+  .nl-icon { display: none; }  /* phones: the text gets the full width */
+  .nl-form { flex-direction: column; }
+  .nl-btn { width: 100%; }
+}
+
 /* Follow, Heart, Like and Share buttons under each blog post and lesson */
 .react { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12.24px; }  /* 25%, 15%, then 40% closer to the post above (Butch, 2026-11-06) */
 .react-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px 9px 13px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font: 600 15.6873px var(--font-body); cursor: pointer; transition: border-color .15s, background .15s; --c: var(--blue-ink); --f: var(--blue); }

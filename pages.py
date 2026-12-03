@@ -10,7 +10,7 @@ from html import escape
 from pathlib import Path
 
 import tags as t
-from content import ABOUT, ALTOS, ALTOS_SERIES, BLOG, BLOG_CATEGORIES, CERTIFICATES, DISCLAIMER, LEARN_SERIES, PRIVACY, SITE, SUBSYSTEMS, TERMS, TRAININGS
+from content import ABOUT, ALTOS, ALTOS_SERIES, BLOG, BLOG_CATEGORIES, CERTIFICATES, DISCLAIMER, LEARN_SERIES, NEWSLETTER, PRIVACY, SITE, SUBSYSTEMS, TERMS, TRAININGS
 from highlight import highlight
 from share_cards import card_for
 from glossary import GLOSSARY, GLOSSARY_INTRO
@@ -2017,6 +2017,7 @@ def blog():
             t.p("I write about how local treasuries keep public money safe and accounted for, what I learn about "
                 "data, security and running projects, and the quiet moments at home and on the farm that keep me "
                 "grounded. Pick a topic below or start with the newest post.", class_="blog-intro"),
+            newsletter_box(),
             "",  # ALTOS series card removed from the Blog page now the series is complete (Butch 2026-12-02)
             posts,
             t.script(Raw(f'(function(){{var m=/^#cat-(\\w+)$/.exec(location.hash);var o={json.dumps({k: "learn" for k in LEARN_SERIES})};'
@@ -2127,6 +2128,42 @@ def react_box(url):
         t.script(Raw(REACT_SCRIPT)),
     ]
 
+
+MAIL_ICON = Raw('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>')
+
+
+def newsletter_on():
+    return bool(NEWSLETTER.get("form_action"))
+
+
+def newsletter_box():
+    """'Get new posts by email' signup (Butch 2026-12-03). Hidden until NEWSLETTER['form_action'] is set.
+    The form posts straight to the newsletter service in a new tab, so this site never sees the email."""
+    if not newsletter_on():
+        return ""
+    n = NEWSLETTER
+    return t.section(
+        t.div(MAIL_ICON, class_="nl-icon"),
+        t.div(
+            t.p("Email updates", class_="eyebrow"),
+            t.h2("Get new posts by email", class_="nl-title"),
+            t.p(n["how_often"], " Free, and you can unsubscribe in one tap.", class_="nl-text"),
+            t.form(
+                t.label("Your email address", for_="nl-email", class_="sr-only"),
+                t.input(type="email", name=n.get("email_field") or "email", id="nl-email", required=True,
+                        autocomplete="email", inputmode="email", placeholder="you@example.com"),
+                t.button("Subscribe", type="submit", class_="btn nl-btn"),
+                action=n["form_action"], method="post", target="_blank", class_="nl-form",
+            ),
+            t.p(f"Your email is kept by {n['service']}, the service that sends the updates, not by this site. "
+                "You'll get one email to confirm. See the ", t.a("Privacy Policy", href=PRIVACY_URL), ".",
+                class_="nl-fine"),
+            class_="nl-body",
+        ),
+        class_="nl-box", aria_label="Get new posts by email",
+    )
+
+
 def post_page(b):
     """One blog post on its own page, with links to the newer and older posts."""
     posts = live_posts()
@@ -2149,6 +2186,7 @@ def post_page(b):
                 series_steps(b),
                 t.div(learn_series_box(b), class_="narrow-only"),
                 react_box(post_url(b)),
+                newsletter_box(),
                 t.div(t.h2("About the author", class_="post-section"), author_card(), class_="narrow-only"),
                 related_posts(b, posts, skip=(newer, older)),  # the Newer/Older links below already show those two
                 t.nav(step(newer, "Newer post", "newer"), step(older, "Older post", "older"), class_="post-steps",
@@ -2821,9 +2859,25 @@ def _policy_page(title, url, eyebrow, policy, description):
     )
 
 
+def privacy_policy():
+    """PRIVACY, plus the email-updates line once the newsletter box is switched on."""
+    if not newsletter_on():
+        return PRIVACY
+    n = NEWSLETTER
+    item = ("Email Updates:", ["If you sign up for new posts by email, your email address goes straight to "
+            f"{n['service']}, the newsletter service that sends the updates, and is kept there under ",
+            (f"its own privacy policy", n["privacy_url"]) if n.get("privacy_url") else "its own privacy policy",
+            ". This Website does not store it. It is used only to send you new posts, is never sold or shared, "
+            "and every email has a link to unsubscribe in one tap. You can also ask me to remove it."])
+    first_head, first_body = PRIVACY["sections"][0]
+    body = [("list", x[1] + [item]) if isinstance(x, tuple) and x[0] == "list" else x for x in first_body]
+    return {**PRIVACY, "effective": n.get("since") or PRIVACY["effective"],
+            "sections": [(first_head, body), *PRIVACY["sections"][1:]]}
+
+
 def privacy():
     return _policy_page(
-        "Privacy Policy", PRIVACY_URL, "Privacy", PRIVACY,
+        "Privacy Policy", PRIVACY_URL, "Privacy", privacy_policy(),
         f"Privacy Policy of {SITE['domain']}: what information is collected, how it is used, "
         "and your rights under the Philippine Data Privacy Act of 2012 (RA 10173).")
 
