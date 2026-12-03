@@ -248,7 +248,7 @@ TERMS = {
             "ordinances, and your municipal, city or provincial treasurer's office has the final figures.",
         ]),
         ("3. Exam Reviewers and Study Notes", [
-            "The vocabulary modules and study notes are independent material written by the author. They are "
+            "The study notes and tutorials are independent material written by the author. They are "
             "not official materials of the Bureau of Local Government Finance or any other "
             "office, they do not contain actual exam questions, and they do not guarantee any exam "
             "result.",

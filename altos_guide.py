@@ -274,6 +274,6 @@ def guide_page():
             t.p("Yes. On a phone, the side menu becomes a row of tabs that you can swipe sideways, and wide tables "
                 "turn into small cards."),
             t.p(t.a("Open the ALTOS demo →", href=DEMO_URL, class_="btn primary")),
-            class_="guide",
+            class_="demo-guide",
         )],
     }
