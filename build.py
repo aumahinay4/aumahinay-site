@@ -16,7 +16,7 @@ import re
 
 from treasury_glossary import GLOSSARY_URL, TERMS, term_id
 from faq import FAQ, FAQ_URL
-from pages import NOINDEX_URLS, ROUTES, live_notes, TUTORIALS, lesson_is_live, lesson_url, live_posts, not_found, post_teaser, post_url, PH, TUTORIAL
+from pages import NOINDEX_URLS, VOCAB_HELD, held_post_urls, ROUTES, live_notes, TUTORIALS, lesson_is_live, lesson_url, live_posts, not_found, post_teaser, post_url, PH, TUTORIAL
 
 DIST = Path(__file__).parent / "dist"
 
@@ -32,9 +32,11 @@ MOVED_PAGE = """<!doctype html>
 # Addresses people type or trim that have no page of their own: each one goes to the right page.
 SHORT_LINKS = [
     ("/altos/", "/#altos"),                      # the very first site had an ALTOS page here
-    ("/tools/", "/tools/rpt-calculator/"),       # the only free tool so far
+    ("/tools/", "/tools/rpt-calculator/"),       # the first free tool
     ("/rpt-calculator/", "/tools/rpt-calculator/"),
     ("/calculator/", "/tools/rpt-calculator/"),
+    ("/cedula-calculator/", "/tools/cedula-calculator/"),
+    ("/cedula/", "/tools/cedula-calculator/"),
     ("/demo/", "/tools/altos-demo/"),
     ("/projects/altos-demo/", "/tools/altos-demo/"),  # its address until 2026-11-24 (demo screens like #col-issue carry over)
     ("/tutorials/civil-service-vocabulary/", "/tutorials/#english-exam-vocabulary"),  # the series' first address (renamed 2026-11-24)
@@ -213,7 +215,11 @@ def build():
                                       # the book's own address until 2026-11-24: every chapter keeps working
                                       + "/projects/altos-book/* /book/:splat 301\n/projects/altos-book /book/ 301\n"
                                       # vocabulary modules' first address until 2026-11-24: every module keeps working
-                                      "/tutorials/civil-service-vocabulary/* /tutorials/english-exam-vocabulary/:splat 301\n")
+                                      "/tutorials/civil-service-vocabulary/* /tutorials/english-exam-vocabulary/:splat 301\n"
+                                      # held back for the AdSense review (Butch 2026-12-04): Learn posts go to the blog,
+                                      # vocabulary modules to the tutorials; both come back when the holds are lifted
+                                      + "".join(f"{u} /blog/ 301\n{u.rstrip('/')} /blog/ 301\n" for u in held_post_urls())
+                                      + ("/tutorials/english-exam-vocabulary/* /tutorials/ 301\n" if VOCAB_HELD else ""))
     # help search engines find every page
     site = f"https://{SITE['domain']}"
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {site}/sitemap.xml\n")

@@ -22,6 +22,7 @@ from lesson_live import live_parts
 from vocab import MODULES, VOCAB, module_url, word_source
 from notes import NOTES, NOTES_INFO, OUTLINE, note_url
 from rpt import RPT_URL, rpt_page
+from cedula import CEDULA_URL, cedula_page
 from altos_demo import DEMO_URL, demo_page
 import book as BOOK
 from style import CSS
@@ -133,7 +134,7 @@ CLOSE_ICON = Raw('<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><p
 def page_label(active):
     """The small orange label beside the phone menu button."""
     labels = {"/": "Public finance & civic tech", "/blog/": "Blog", "/tutorials/": "Tutorials", "/study-notes/": "Study Notes",
-              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools",
+              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools", CEDULA_URL: "Free Tools",
               "/privacy/": "Privacy Policy", "/terms/": "Terms of Use", "/disclaimer/": "Disclaimer"}
     return labels.get(active, "Menu")
 
@@ -164,7 +165,7 @@ def top_items():
     books = [("/study-notes/", "Study Notes")] if live_notes() else []
     books.append((BOOK_URL, "The ALTOS Book"))
     return [("/", "Home"), (START_URL, "Start Here"),
-            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (DEMO_URL, "ALTOS Browser Demo")]),
+            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (CEDULA_URL, "Community Tax (Cedula) Calculator"), (DEMO_URL, "ALTOS Browser Demo")]),
             ("/tutorials/", "Tutorials"),
             ("Notes & Book", books) if len(books) > 1 else (BOOK_URL, "Book"),
             ("/blog/", "Blog"), ("/about/", "About"), ("/contact/", "Contact")]
@@ -605,7 +606,7 @@ def home():
                 t.p("Public finance & civic tech", class_="eyebrow"),
                 t.h1("Where public finance meets Python"),
                 t.p("Plain-language writing on local treasury work and public finance, free tutorials (Python "
-                    "for treasury staff and English exam vocabulary), a free real property tax calculator, "
+                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), a free real property tax calculator, "
                     "and notes from building ALTOS. Everything here, this website included, is the work of a "
                     "treasury worker who builds software and websites.",
                     class_="lead"),
@@ -633,7 +634,7 @@ def home():
                      [("Open the calculator →", RPT_URL)]),
                     ("Learn and practice", "Study Notes and Tutorials",
                      "Local treasury work in plain words, each note with a short quiz, plus beginner-friendly "
-                     "Python lessons and English vocabulary for exams.",
+                     "Python lessons" + ("." if VOCAB_HELD else " and English vocabulary for exams."),
                      [*([("Read the study notes →", NOTES_INFO["url"])] if live_notes() else []),
                       ("Start the tutorials →", "/tutorials/"),
                       # English vocabulary link (Butch 2026-11-23: "add in the learn & practice the english vocabulary")
@@ -666,7 +667,7 @@ def home():
         t.h2("About the author"),
         author_card(contact=True),
         description="Plain-language writing on Philippine local treasury work and public finance, free Python "
-                    "lessons, English exam vocabulary and a real property tax calculator.",
+                    "lessons, " + ("" if VOCAB_HELD else "English exam vocabulary ") + "and a real property tax calculator.",
     )
 
 
@@ -831,7 +832,7 @@ def altos_section():
 BOOK_URL = "/book/"
 # Kept on the site but hidden from Google and the sitemap: the book preview is pictures and the
 # ALTOS demo is drawn by JavaScript, so Google sees almost no text (AdSense check, Butch 2026-11-20)
-NOINDEX_URLS = {DEMO_URL}  # the book is text now (Butch 2026-11-23), so Google may read it
+NOINDEX_URLS = {DEMO_URL, "/book/glossary/"}  # book glossary repeats /glossary/ (Butch 2026-12-04, AdSense review)  # the book is text now (Butch 2026-11-23), so Google may read it
 
 # The book reader: one page at a time, Previous/Next, arrow keys, and swipe on the page.
 # Saving is made harder (no download link, no right-click or long-press save, no dragging),
@@ -1360,7 +1361,7 @@ def tutorials():
             class_="muted note",
         ),
         description="Free, beginner-friendly Python lessons for Philippine local treasury staff, with real treasury "
-                    "examples, plus English exam vocabulary modules with practice questions.",
+                    "examples" + ("." if VOCAB_HELD else ", plus English exam vocabulary modules with practice questions."),
         seo_title=f"Free Python Lessons for Treasury Work · {SITE['short_name']}",
     )
 
@@ -1374,9 +1375,14 @@ def ph_now():
     return datetime.now(PH).strftime("%Y-%m-%d %H:%M")
 
 
+# Held back for the AdSense review (Butch 2026-12-04): the English exam vocabulary modules are off the site
+# and their Tuesday/Saturday schedule is paused. Set to False to bring them back on their dates.
+VOCAB_HELD = True
+
+
 def module_is_live(m):
     """Modules go live at their publish_on time, "YYYY-MM-DD HH:MM" Philippine time (Tuesdays and Saturdays 9 pm)."""
-    return m.get("publish_on") is None or m["publish_on"] <= ph_now()
+    return not VOCAB_HELD and (m.get("publish_on") is None or m["publish_on"] <= ph_now())
 
 
 def module_when(m):
@@ -1886,13 +1892,29 @@ def blog_post(b):
     )
 
 
-def live_posts():
-    """Posts without publish_on, or whose publish_on has arrived (Philippine time). publish_on is a date
-    ("2026-11-03", live from midnight) or a date and time ("2026-11-14 22:00", live from that minute)."""
+# Held back for the AdSense review (Butch 2026-12-04, "Do what is necessary"): the general Learn series
+# (cybersecurity, data analytics, BI, project management) are off the site, live and scheduled alike, so the
+# site stays on local treasury work. The posts stay in the repo; empty this set to bring them back.
+HELD_CATEGORIES = {"learn"}
+
+
+def held_post_urls():
+    """Addresses of held-back posts whose date has passed (they were, or would be, live): build.py
+    sends each one to /blog/ with a 301."""
+    return [post_url(b) for b in BLOG if b["category"] in HELD_CATEGORIES and _date_arrived(b)]
+
+
+def _date_arrived(b):
     now = datetime.now(timezone(timedelta(hours=8)))
     today, minute = now.date().isoformat(), now.strftime("%Y-%m-%d %H:%M")
-    return [b for b in BLOG if "publish_on" not in b
-            or (b["publish_on"] and b["publish_on"] <= (minute if len(b["publish_on"]) > 10 else today))]
+    return "publish_on" not in b or (b["publish_on"] and b["publish_on"] <= (minute if len(b["publish_on"]) > 10 else today))
+
+
+def live_posts():
+    """Posts without publish_on, or whose publish_on has arrived (Philippine time). publish_on is a date
+    ("2026-11-03", live from midnight) or a date and time ("2026-11-14 22:00", live from that minute).
+    Posts in HELD_CATEGORIES never count as live."""
+    return [b for b in BLOG if b["category"] not in HELD_CATEGORIES and _date_arrived(b)]
 
 
 def post_is_live(url):
@@ -1983,8 +2005,8 @@ def blog():
                 "My own stories and thoughts, from treasury work and building software to life beyond the office.",
                 class_="lead",
             ),
-            t.p("I write about how local treasuries keep public money safe and accounted for, what I learn about "
-                "data, security and running projects, and the quiet moments at home and on the farm that keep me "
+            t.p("I write about how local treasuries keep public money safe and accounted for, how I build software "
+                "for that work, and the quiet moments at home and on the farm that keep me "
                 "grounded. Pick a topic below or start with the newest post.", class_="blog-intro"),
             "",  # ALTOS series card removed from the Blog page now the series is complete (Butch 2026-12-02)
             posts,
@@ -2594,17 +2616,22 @@ def start_here():
              [*(post_link(p, label if n else "Introduction", short) for n, (label, short, p, _) in enumerate(altos[:2])),
               item("The book", ALTOS["book"]["title"].split(":")[0], BOOK_URL, "read online")],
              (f"See all {len(altos) - 1} principles", SERIES_URL) if len(altos) > 2 else None),
-        step(5, "coral", "Build your skills", "Learn Python and exam vocabulary",
+        step(5, "coral", "Build your skills", "Learn Python" + ("" if VOCAB_HELD else " and exam vocabulary"),
              "Beginner-friendly Python lessons that use treasury examples, from adding up a day’s collections to "
-             "checking a receipt series for gaps. For civil service and other exams, the vocabulary modules teach "
-             "words you will meet in public service, each with practice questions.",
+             "checking a receipt series for gaps." + ("" if VOCAB_HELD else " For civil service and other exams, the vocabulary modules teach "
+             "words you will meet in public service, each with practice questions."),
              [*(item(f"Lesson {x['number']}", x["title"], lesson_url(x)) for x in lessons[:2]),
               item("Module 1", mods[0]["title"][:1].upper() + mods[0]["title"][1:], module_url(mods[0]), "with practice") if mods else None],
-             ("All tutorials and modules", "/tutorials/")),
+             ("All tutorials" + ("" if VOCAB_HELD else " and modules"), "/tutorials/")),
         step(6, "blue", "Go further", "Read the learning series",
              "Short series on cybersecurity, data analytics, business intelligence and project management, written "
              "for people who work in local government. Each Part 1 is a good place to begin.",
              [post_link(p, "Part 1 · " + LEARN_SERIES[p["series"]]) for p in learn_firsts] + [post_link(p) for p in finance[:2]],
+             ("Browse the whole blog", "/blog/")) if learn_firsts else
+        step(6, "blue", "Go further", "Read more on public finance",
+             "Stand-alone posts on local taxes, income classes and the rules behind them, written for people who "
+             "work in local government and the taxpayers they serve.",
+             [post_link(p) for p in finance[:3]],
              ("Browse the whole blog", "/blog/")),
     ]
     steps = [s for s in steps if s]
@@ -2626,7 +2653,7 @@ def start_here():
             class_="card series-more",
         ),
         description="Start here: a step-by-step guide for Philippine local treasury workers, from the free RPT "
-                    "calculator and study notes to the ALTOS Framework, Python lessons and exam vocabulary.",
+                    "calculator and study notes to the ALTOS Framework" + (" and Python lessons." if VOCAB_HELD else ", Python lessons and exam vocabulary."),
         seo_title=f"Start Here: A Guide for Treasury Workers · {SITE['short_name']}",
     )
 
@@ -2983,7 +3010,7 @@ def faq_page():
     )
 
 
-PARTS = {"/": home, START_URL: start_here, GLOSSARY_URL: treasury_glossary, FAQ_URL: faq_page, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page}
+PARTS = {"/": home, START_URL: start_here, GLOSSARY_URL: treasury_glossary, FAQ_URL: faq_page, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page, CEDULA_URL: cedula_page}
 
 
 def _full_page(build):
