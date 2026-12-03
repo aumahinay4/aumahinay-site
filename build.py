@@ -88,6 +88,34 @@ def _plain(fragment):
     return unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
+# Smart search (Butch 2026-12-03): each heading of a post, note, lesson or book chapter is also its own entry, so
+# a question like "how is amilyar computed?" can show the exact part of the page that answers it, as a best-answer
+# card at the top of the search panel. All of it is the site's own published text; nothing is made up or sent away.
+SECTION_SKIP = {"related reading", "about the author", "practice", "laws and rules cited", "output", "the code",
+                "contact", "try it yourself", "latest posts", "browse by topic", "sources", "share this"}
+
+
+def _fragment_link(route, heading):
+    """A link that scrolls to the heading: its id when it has one, else a text fragment (Chrome, Samsung, Safari)."""
+    from urllib.parse import quote
+    return route + "#:~:text=" + quote(heading, safe="").replace("-", "%2D")
+
+
+def search_sections(route, title, kind, css, main):
+    out = []
+    main = re.sub(r"<(script|style|svg|button)\b.*?</\1>", " ", main, flags=re.S)
+    parts = re.split(r"(<h[23][^>]*>.*?</h[23]>)", main, flags=re.S)
+    for i in range(1, len(parts) - 1, 2):
+        heading = _plain(parts[i])
+        text = _plain(parts[i + 1])
+        if not heading or heading.lower() in SECTION_SKIP or heading == title or len(text) < 60:
+            continue
+        hid = re.search(r'\bid="([^"]+)"', parts[i])
+        url = f"{route}#{hid.group(1)}" if hid else _fragment_link(route, heading)
+        out.append({"u": url, "t": heading, "p": title, "k": kind, "c": css, "s": 1, "b": text[:1500]})
+    return out
+
+
 def search_index(site):
     items = []
     for loc in re.findall(r"<loc>([^<]+)</loc>", sitemap(site)):
@@ -104,6 +132,8 @@ def search_index(site):
         kind, css = search_kind(route)
         items.append({"u": route, "t": title, "d": unescape(desc.group(1)) if desc else "", "k": kind, "c": css,
                       "b": body[:4000]})
+        if css in ("post", "note", "lesson", "book", "calc") and route.count("/") >= 3 and main:
+            items.extend(search_sections(route, title, kind, css, main.group(0)))
     # each glossary term is its own result, so typing "RCD" shows its meaning and jumps right to it
     for g in TERMS:
         items.append({"u": f"{GLOSSARY_URL}#{term_id(g)}", "t": g["term"] + (f" ({g['abbr']})" if g.get("abbr") else ""),
