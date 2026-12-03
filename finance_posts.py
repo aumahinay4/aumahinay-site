@@ -292,7 +292,7 @@ FINANCE_POSTS = [
             "be reported to the Commission, and the affected people informed, within 72 hours of "
             "the office knowing about it. Each office should have a data protection officer who "
             "knows what to do.",
-            "This connects with what I wrote in my cybersecurity series. A clicked link or a weak"
+            "Security matters here too. A clicked link or a weak"
             " password can open the door to an attack. Treasury data is valuable, so treasury "
             "offices must expect to be targeted.",
             ("cta",
