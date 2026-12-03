@@ -72,6 +72,7 @@ RPT_SCRIPT = r"""
   var peso = function (n) { return (n < 0 ? '−' : '') + '₱' + Math.abs(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var r2 = function (n) { return Math.round((n + Number.EPSILON) * 100) / 100; };
   var num = function (id) { var v = parseFloat(String($(id).value).replace(/,/g, '')); return isFinite(v) && v > 0 ? v : 0; };
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var DUE = [[2, 31], [5, 30], [8, 30], [11, 31]];  // March 31, June 30, September 30, December 31
 
@@ -427,10 +428,11 @@ RPT_SCRIPT = r"""
             else { bA -= qb * onDisc / 100; sA -= qs * onDisc / 100; }
           });
           bA = gi ? rd(bA) : r2(bA); sA = gi ? rd(sA) : r2(sA); iA = r2(iA);
-          var lab = ks.length === 4 ? String(y) : qLab(ks);
+          var lab = ks.length === 4 ? String(y) : y + ' (' + ordQ[ks[0]] + (ks.length > 1 ? '-' + ordQ[ks[ks.length - 1]] : '') + ')';
           yrs.push({ y: y + gi / 10, label: lab, n: 1, av: yav, shown: yav, ph: 100,
                      pieces: [{ av: yav, b: gb, s: gs, i: gi_, bI: bA, sI: sA, iI: iA }],
-                     b: gb, s: gs, i: gi_, bI: bA, sI: sA, iI: iA, rate: gi ? (onDisc ? 'on time -' + onDisc + '%' : 'on time') : 'interest ' + (m * 2) + '%' });
+                     b: gb, s: gs, i: gi_, bI: bA, sI: sA, iI: iA, rate: gi ? (onDisc ? 'on time -' + onDisc + '%' : 'on time') : 'interest ' + (m * 2) + '%',
+                     note: gi ? '' : noPen ? 'no penalty' : m >= 36 ? 'maximum penalty' : m ? m + ' mos. delayed' : '' });
         });
         return;
       }
@@ -461,21 +463,37 @@ RPT_SCRIPT = r"""
       else if (n === 1) rate = (amn ? 'Q1-Q' + amn + ' amnesty; ' : '') + qLabels.join(', ');
       else rate = 'interest from ' + lo + '% to ' + hi + '%';
       if (yav !== shown) rate = 'phase-in ' + ph_ + '% of the increase; ' + rate;
-      yrs.push({ y: y, label: n > 1 ? y + '-' + y2 : String(y), n: n, av: yav, shown: shown, ph: ph_, pieces: plist, b: yb, s: ys, i: yi, bI: ybI, sI: ysI, iI: yiI, rate: rate });
+      yrs.push({ y: y, label: n > 1 ? y + '-' + y2 : String(y), n: n, av: yav, shown: shown, ph: ph_, pieces: plist, b: yb, s: ys, i: yi, bI: ybI, sI: ysI, iI: yiI, rate: rate, pcts: pcts, bt: !!(btTo && y2 <= btTo && btMonths !== null && !noPen) });
     });
     yrs.sort(function (a, b) { return a.y - b.y; });
     // Statement of account, laid out like a treasurer's notice of delinquency: one line per year or range of years,
     // a separate line for the phased-in part of an increase, then this year's unpaid quarters grouped by their rate
-    var st = [], tot = { b: 0, s: 0, i: 0, p: 0 };
-    var stLine = function (years, avTxt, b, s_, i_, pen) {
-      st.push([years, avTxt, b, s_, i_, pen, r2(b + s_ + i_ + pen)]);
-      tot.b = r2(tot.b + b); tot.s = r2(tot.s + s_); tot.i = r2(tot.i + i_); tot.p = r2(tot.p + pen);
+    // laid out like the province's computation slide (Butch 2026-12-03): the basic tax per line, its (discount) or
+    // penalty and total, then BASIC, SEF and the total tax due; each line keeps its funds apart
+    var st = [], tot = { b: 0, s: 0, i: 0, pb: 0, ps: 0, pi: 0 }, avSeen = [], yMin = 0, yMax = 0;
+    var stLine = function (years, y1, y2, avNum, b, s_, i_, pb, ps, pi_, note) {
+      st.push({ years: years, y1: y1, y2: y2, b: b, pb: pb, note: note || '' });
+      tot.b = r2(tot.b + b); tot.s = r2(tot.s + s_); tot.i = r2(tot.i + i_);
+      tot.pb = r2(tot.pb + pb); tot.ps = r2(tot.ps + ps); tot.pi = r2(tot.pi + pi_);
+      if (avNum && !avSeen.some(function (a) { return a[1] === avNum; })) avSeen.push([y1, avNum]);
+      if (!yMin || y1 < yMin) yMin = y1;
+      if (y2 > yMax) yMax = y2;
+    };
+    var penNote = function (pcts, old) {
+      if (noPen) return 'no penalty';
+      if (!pcts.length) return 'amnesty, no penalty';
+      var lo = Math.min.apply(null, pcts), hi = Math.max.apply(null, pcts);
+      if (hi === 0) return '';
+      if (lo === 72 || (old && lo === 24)) return 'maximum penalty' + (old ? ' (PD 464)' : '');
+      return lo === hi ? (hi / 2) + ' mos. delayed' : (lo / 2) + '-' + (hi / 2) + ' mos. delayed';
     };
     yrs.forEach(function (r) {
       bDue = r2(bDue + r.b + r.bI); sDue = r2(sDue + r.s + r.sI); iDue = r2(iDue + r.i + r.iI);
       r.pieces.forEach(function (pc, pi) {
-        var yl = pi ? r.ph + '% of the increase' : r.label;
-        stLine(yl, pi || r.y % 1 ? '' : peso(r.shown).slice(1), pc.b, pc.s, pc.i, r2(pc.bI + pc.sI + pc.iI));
+        var yl = r.pieces.length > 1 ? r.label + (pi ? ' (' + r.ph + '% of increase)' : ' (old AV)') : r.label + (r.bt ? ' BT' : '');
+        var y1 = Math.floor(r.y);
+        stLine(yl, y1, y1 + r.n - 1, pi || r.y % 1 ? 0 : r.shown, pc.b, pc.s, pc.i, pc.bI, pc.sI, pc.iI,
+               r.note !== undefined ? r.note : penNote(r.pcts || [], r.y < 1992));
       });
     });
     // this year: quarters paid now, grouped when they carry the same rate (e.g. "Q1-Q3" at 24% and "Q4" at -10%)
@@ -493,7 +511,10 @@ RPT_SCRIPT = r"""
     var ord = ['1st', '2nd', '3rd', '4th'];
     groups.forEach(function (g, gi) {
       var ql = g.q1 === 1 && g.q2 === 4 ? '' : g.q1 === g.q2 ? ', ' + ord[g.q1 - 1] + ' qtr' : ', ' + ord[g.q1 - 1] + '-' + ord[g.q2 - 1] + ' qtr';
-      stLine(year + ql, gi ? '' : peso(av).slice(1), g.b, g.s, g.i, r2((g.bA > 0 ? r2(g.bA) : rd(g.bA)) + (g.sA > 0 ? r2(g.sA) : rd(g.sA)) + r2(g.iA)));
+      var m_ = +String(g.key).slice(1);
+      stLine(year + (ql ? ' (' + ql.slice(2).replace(' qtr', '') + ')' : ''), year, year, gi ? 0 : av, g.b, g.s, g.i,
+             g.bA > 0 ? r2(g.bA) : rd(g.bA), g.sA > 0 ? r2(g.sA) : rd(g.sA), r2(g.iA),
+             g.key === 'a' ? 'amnesty, no penalty' : g.key[0] === 'm' ? (m_ >= 36 ? 'maximum penalty' : m_ + ' mos. delayed') : '');
     });
     // next year paid in advance in this same payment (Order of Payment: 2027 at -10% on Dec 2, 2026); built-in
     // rates: 15% for the whole year by September 30, otherwise 10% (Butch 2026-11-12); typed rates: the discount above
@@ -503,23 +524,62 @@ RPT_SCRIPT = r"""
       advDisc = qz ? provDisc(year + 1, true) : Math.min(num('disc'), 20);
       var nb = r2(av * bRate / 100), ns = r2(av * sRate / 100), ni = r2(av * iRate / 100);
       var nbD = rd(nb * advDisc / 100), nsD = rd(ns * advDisc / 100);
-      stLine(String(year + 1), peso(av).slice(1), nb, ns, ni, -r2(nbD + nsD));
+      stLine(String(year + 1), year + 1, year + 1, av, nb, ns, ni, -nbD, -nsD, 0, '');
       bDue = r2(bDue + nb - nbD); sDue = r2(sDue + ns - nsD); iDue = r2(iDue + ni);
     }
     var sbody = $('stmt-body'); sbody.innerHTML = '';
     var money = function (n) { var t = Math.abs(n).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); return n < 0 ? '(' + t + ')' : t; };
-    st.forEach(function (l) {
-      var tr = document.createElement('tr');
-      [l[0], l[1], money(l[2]), money(l[3]), money(l[4]), money(l[5]), money(l[6])].forEach(function (c, i) {
-        var td = document.createElement(i === 0 ? 'th' : 'td'); td.textContent = c; if (i === 0) td.scope = 'row';
-        if (i === 4) td.className = 'idle-col';
+    var mkRow = function (body, cells, cls) {
+      var tr = document.createElement('tr'); if (cls) tr.className = cls;
+      cells.forEach(function (c) {
+        var td = document.createElement(c.th ? 'th' : 'td'); if (c.th) td.scope = 'row';
+        if (c.span) td.colSpan = c.span; if (c.cls) td.className = c.cls;
+        if (c.th) String(c.t).split(' ').forEach(function (w, k) {  // words never break at a hyphen ("2022-2024")
+          if (k) td.appendChild(document.createTextNode(' '));
+          var sp = document.createElement('span'); sp.className = 'nw'; sp.textContent = w; td.appendChild(sp);
+        }); else td.textContent = c.t;
+        if (c.small) { var sm = document.createElement('small'); sm.textContent = c.small; td.appendChild(sm); }
         tr.appendChild(td);
       });
-      if (/increase$/.test(l[0])) tr.className = 'phase';
-      sbody.appendChild(tr);
+      body.appendChild(tr);
+    };
+    // consecutive years with the same tax and the same penalty share one line, as on the slide ("2022 - 2024")
+    var merged = [];
+    st.forEach(function (l) {
+      var pv = merged[merged.length - 1], plain = /^\d{4}(-\d{4})?( BT)?$/;
+      var per = function (x) { return r2(x.b / (x.y2 - x.y1 + 1)); }, perP = function (x) { return r2(x.pb / (x.y2 - x.y1 + 1)); };
+      if (pv && l.note && pv.note === l.note && plain.test(pv.years) && plain.test(l.years) && pv.y2 + 1 === l.y1 &&
+          /BT$/.test(pv.years) === /BT$/.test(l.years) && per(pv) === per(l) && perP(pv) === perP(l)) {
+        pv.y2 = l.y2; pv.b = r2(pv.b + l.b); pv.pb = r2(pv.pb + l.pb);
+        pv.years = pv.y1 + '-' + pv.y2 + (/BT$/.test(l.years) ? ' BT' : '');
+      } else merged.push({ years: l.years, y1: l.y1, y2: l.y2, b: l.b, pb: l.pb, note: l.note });
     });
-    $('st-b').textContent = money(tot.b); $('st-s').textContent = money(tot.s); $('st-i').textContent = money(tot.i);
-    $('st-p').textContent = money(tot.p); $('st-t').textContent = money(r2(tot.b + tot.s + tot.i + tot.p));
+    merged.forEach(function (l) {
+      mkRow(sbody, [{ t: l.years, th: true, small: l.note }, { t: money(l.b) }, { t: l.pb ? money(l.pb) : '' }, { t: money(r2(l.b + l.pb)) }],
+            /increase\)$/.test(l.years) ? 'phase' : '');
+    });
+    var sfoot = $('stmt-foot'); sfoot.innerHTML = '';
+    var basicT = r2(tot.b + tot.pb), sefT = r2(tot.s + tot.ps), idleT = r2(tot.i + tot.pi), allT = r2(basicT + sefT + idleT);
+    mkRow(sfoot, [{ t: 'BASIC', span: 3, cls: 'lbl' }, { t: money(basicT) }]);
+    mkRow(sfoot, [{ t: 'SEF', span: 3, cls: 'lbl' }, { t: money(sefT) }]);
+    if (idleOn) mkRow(sfoot, [{ t: 'IDLE LAND TAX', span: 3, cls: 'lbl' }, { t: money(idleT) }]);
+    var period = yMin === yMax ? String(yMin) : yMin + ' - ' + yMax;
+    var anyPen = st.some(function (l) { return l.pb > 0; });
+    var lastDay = new Date(Date.UTC(pd[0], pd[1], 0)).getUTCDate();
+    mkRow(sfoot, [{ t: 'TOTAL TAX DUE FOR ' + period, span: 3, cls: 'lbl', small: anyPen ? 'Valid on or before ' + MONTHS[pd[1] - 1] + ' ' + lastDay + ', ' + pd[0] : '' },
+                  { t: money(allT), cls: 'grand' }], 'grand-row');
+    // the heading lines of the slide
+    var discs = [];
+    if (st.some(function (l) { return l.pb < 0 && l.years.indexOf(String(year + 1)) !== 0; }) && disc) discs.push(disc + '%' + (qz ? (disc === 10 ? ' prompt payment' : disc === 15 ? ' 1 year advance' : ' advance') : ''));
+    if (advOn && advDisc) discs.push(advDisc + '%' + (qz ? (advDisc === 10 ? ' prompt payment' : advDisc === 15 ? ' 1 year advance' : ' advance') : ''));
+    var uniq = discs.filter(function (d, k) { return discs.indexOf(d) === k; });
+    $('c-date').textContent = MONTHS_LONG[pd[1] - 1] + ' ' + pd[2] + ', ' + pd[0];
+    $('c-period').textContent = period;
+    $('c-disc').textContent = uniq.length ? uniq.join(' | ') : 'none';
+    $('c-av').textContent = avSeen.length > 1 ? avSeen.map(function (a) { return a[0] + ': ' + money(a[1]); }).join(', ') : avSeen.length ? money(avSeen[0][1]) : '';
+    $('c-rate').textContent = 'Basic ' + bRate + '% | SEF ' + sRate + '%' + (idleOn ? ' | Idle land ' + iRate + '%' : '');
+    $('c-pen').textContent = noPen && yrs.length ? 'none on the earlier years' : '2% per month (72% maximum)';
+    $('c-taxhead').textContent = 'Tax due (at ' + bRate + '%)';
     $('stmt-out').hidden = !st.length;
     var onTimeNow = quarters.some(function (x) { return x.st === 'now' && !x.past; });
     var adjLabel = anyLate ? (disc && onTimeNow ? 'Interest less discount' : 'Interest') : disc ? 'Discount (' + disc + '%, ' + discNote + ')' : 'Discount';
@@ -1045,19 +1105,28 @@ def rpt_page():
                     class_="table-scroll",
                 ),
                 t.div(
-                    t.h3("Statement of account"),
+                    t.h3("Computation"),
+                    t.dl(
+                        t.div(t.dt("Date of payment:"), t.dd(id="c-date")),
+                        t.div(t.dt("Assessed value:"), t.dd(id="c-av")),
+                        t.div(t.dt("Period covered:"), t.dd(id="c-period")),
+                        t.div(t.dt("Tax rate:"), t.dd(id="c-rate")),
+                        t.div(t.dt("Discount rate:"), t.dd(id="c-disc")),
+                        t.div(t.dt("Penalty:"), t.dd(id="c-pen")),
+                        class_="comp-head",
+                    ),
                     t.div(
                         t.table(
-                            t.thead(t.tr(t.th("Years for which tax is due"), t.th("Assessed value"), t.th("Basic"), t.th("SEF"),
-                                         t.th("Idle land", class_="idle-col", hidden=True), t.th("Penalties"), t.th("Total taxes"))),
+                            t.thead(t.tr(t.th("Period covered"), t.th("Tax due", id="c-taxhead"), t.th("(Discount) / Penalty"),
+                                         t.th("Total"))),
                             t.tbody(id="stmt-body"),
-                            t.tfoot(t.tr(t.th("Total", scope="row"), t.td(""), t.td(id="st-b"), t.td(id="st-s"),
-                                         t.td(id="st-i", class_="idle-col", hidden=True), t.td(id="st-p"), t.td(id="st-t"), class_="total")),
-                            class_="rpt-table stmt",
+                            t.tfoot(id="stmt-foot"),
+                            class_="rpt-table stmt comp",
                         ),
                         class_="table-scroll",
                     ),
-                    t.p("Penalties are 2% a month, at most 72%; a discount is shown in parentheses.", class_="hint"),
+                    t.p("Presentation of tax: the basic tax line by line; the SEF is worked the same way and shown as one "
+                        "total. A discount is shown in parentheses.", class_="hint"),
                     id="stmt-out", hidden=True,
                 ),
                 t.h3("Who gets what"),
