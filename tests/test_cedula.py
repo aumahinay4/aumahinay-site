@@ -7,6 +7,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from cedula_math import DEFAULTS, compute, interest_pct, peso, view  # noqa: E402
 
+EX = dict(DEFAULTS, salary=300000, business=150000)  # the plan's first example
+
 fails = 0
 
 
@@ -62,9 +64,12 @@ check("blank and words count as zero", ind(salary="", business="abc", rp=None)["
 check("negative counts as zero", ind(salary=-5000)["total"], 500)
 check("peso format", (peso(45500), peso(620620), peso(5), peso(100000000)), ("₱455.00", "₱6,206.20", "₱0.05", "₱1,000,000.00"))
 v = view(DEFAULTS)
-check("page opens at ₱455.00", v["text"]["r-due"], "₱455.00")
+check("page opens empty at ₱5.00 basic", (v["text"]["r-due"], "Type last year" in v["text"]["r-note"]), ("₱5.00", True))
+check("all amount defaults empty", [DEFAULTS[k] for k in ("salary", "business", "rp", "av", "gross", "dividends")], [0] * 6)
+v = view(EX)
+check("example 1 = ₱455.00", v["text"]["r-due"], "₱455.00")
 check("individual view hides corp fields", (v["hidden"]["corp-fields"], v["hidden"]["ind-income"]), (True, False))
-v = view(dict(DEFAULTS, tab="corporate"))
+v = view(dict(DEFAULTS, tab="corporate", av=2000000, gross=3000000))
 check("corp view total 2,500", v["text"]["r-due"], "₱2,500.00")
 check("corp view shows corp fields", (v["hidden"]["corp-fields"], v["hidden"]["ind-income"], v["hidden"]["ind-who"]), (False, True, True))
 v = view(dict(DEFAULTS, status="exempt"))
@@ -72,13 +77,13 @@ check("exempt view hides income and interest", (v["hidden"]["income-set"], v["hi
 v = view(dict(DEFAULTS, salary=6000000, business=0, month=3))
 check("cap note shown", "Cap reached" in v["text"]["r-note"], True)
 check("March note says 6%", "adds 6%" in v["text"]["r-note"], True)
-v = view(dict(DEFAULTS, month=4))
+v = view(dict(EX, month=4))
 check("city office note shows barangay half", "₱245.70 stays with the barangay" in v["text"]["r-note"], True)
-v = view(dict(DEFAULTS, office="brgy"))
+v = view(dict(EX, office="brgy"))
 check("barangay office: no extra note", "instead" in v["text"]["r-note"], False)
 r = corp(av=2000000, gross=3000000, office="brgy")
 check("corporation never split with barangay (IRR Art. 250)", [x[2] for x in r["shares"]], [250000])
-v = view(dict(DEFAULTS, tab="corporate", office="brgy"))
+v = view(dict(DEFAULTS, tab="corporate", office="brgy", av=2000000))
 check("corp view hides office choice", (v["hidden"]["office-field"], v["hidden"]["corp-office"], "barangay" in v["text"]["r-note"]), (True, False, False))
 print("%d failed" % fails)
 sys.exit(1 if fails else 0)

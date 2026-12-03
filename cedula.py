@@ -167,7 +167,7 @@ def _read_more():
 
 
 def cedula_page():
-    v = view(DEFAULTS)  # the page opens with this example already worked out, even before Python starts
+    v = view(DEFAULTS)  # the page opens with empty fields already worked out (basic tax only), even before Python starts
     txt, hid = v["text"], v["hidden"]
     out = lambda i, tag="span", **kw: getattr(t, tag)(txt[i], id=i, **kw)
     return {
@@ -210,8 +210,8 @@ def cedula_page():
                     t.div(
                         _field("Salary or professional earnings (₱)", _num("salary", DEFAULTS["salary"], "e.g. 300000"),
                                "Gross, for the whole of last year."),
-                        _field("Business gross receipts (₱)", _num("business", DEFAULTS["business"], "e.g. 0")),
-                        _field("Income from real property (₱)", _num("rp", DEFAULTS["rp"], "e.g. rent received")),
+                        _field("Business gross receipts (₱)", _num("business", DEFAULTS["business"], "optional")),
+                        _field("Income from real property (₱)", _num("rp", DEFAULTS["rp"], "optional, e.g. rent received")),
                         t.p("For a married couple, use the combined earnings and property income of both. Each spouse pays the ₱5.00 basic tax.",
                             class_="hint block-hint"),
                         id="ind-income", hidden=hid["ind-income"],
@@ -219,8 +219,8 @@ def cedula_page():
                     t.div(
                         _field("Assessed value of real property owned (₱)", _num("av", DEFAULTS["av"], "e.g. 2000000"),
                                "The value used for real property tax (as on the tax declarations), for all its property in the Philippines."),
-                        _field("Gross receipts from business in the Philippines (₱)", _num("gross", DEFAULTS["gross"])),
-                        _field("Dividends received from other corporations (₱)", _num("dividends", DEFAULTS["dividends"], "e.g. 0"),
+                        _field("Gross receipts from business in the Philippines (₱)", _num("gross", DEFAULTS["gross"], "e.g. 3000000")),
+                        _field("Dividends received from other corporations (₱)", _num("dividends", DEFAULTS["dividends"], "optional"),
                                "The law counts these as gross receipts."),
                         id="corp-fields", hidden=hid["corp-fields"],
                     ),
@@ -239,7 +239,7 @@ def cedula_page():
                         "only from individuals.", id="corp-office", class_="hint block-hint", hidden=hid["corp-office"]),
                 ),
                 t.div(t.p("", id="ced-status", class_="hint"),
-                      t.button("Reset sample values", type="button", id="ced-reset", hidden=True),
+                      t.button("Clear", type="button", id="ced-reset", hidden=True),
                       class_="ced-actions"),
                 id="cedula", class_="card rpt-form", novalidate=True, autocomplete="off",
             ),
