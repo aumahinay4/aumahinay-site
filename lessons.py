@@ -906,6 +906,10 @@ LESSONS = [
             ("tip", "Round each tax separately, as the script does, and add the rounded amounts. Each one is "
                     "recorded in its own fund, so each must be a real amount in pesos and centavos on its "
                     "own."),
+            ("h", "See it working"),
+            "Here is the same calculator running in your browser. Try Carla Lim's lot: Commercial, "
+            "2316550. Then try your own numbers.",
+            ("live", "one-year"),
             ("h", "Using this outside the Philippines"),
             "Most property taxes in the world follow the same pattern: a value, sometimes a taxable "
             "fraction of it, and one or more rates on top. Only the names and numbers change. To adapt the "
