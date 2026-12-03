@@ -1900,12 +1900,37 @@ def blog_post(b):
 # (cybersecurity, data analytics, BI, project management) are off the site, live and scheduled alike, so the
 # site stays on local treasury work. The posts stay in the repo; empty this set to bring them back.
 HELD_CATEGORIES = {"learn"}
+# Treasury only from now on (Butch 2026-12-04): the Public Administration in Practice series and the
+# non-treasury parts of Local Finance Without Borders (5-10: PEFA, results budgeting, participatory
+# budgeting, climate tagging, maintenance, fraud tips) are held. Remove a slug to bring that post back.
+HELD_SLUGS = {
+    "public-administration-part-10-prismatic-society",
+    "public-administration-part-9-collaborative-governance",
+    "public-administration-part-8-nudges-in-government",
+    "public-administration-part-7-administrative-burden",
+    "local-finance-part-10-fraud-reporting-line",
+    "public-administration-part-6-public-service-motivation",
+    "local-finance-part-9-maintaining-assets",
+    "local-finance-part-8-climate-budget-tagging",
+    "public-administration-part-5-friedrich-finer-debate",
+    "local-finance-part-7-participatory-budgeting",
+    "public-administration-part-4-four-kinds-of-decentralization",
+    "local-finance-part-6-budgeting-for-results",
+    "public-administration-part-3-wicked-problems",
+    "local-finance-part-5-pefa-check",
+    "public-administration-part-2-implementation-gap",
+    "public-administration-part-1-street-level-bureaucracy",
+}
 
 
 def held_post_urls():
     """Addresses of held-back posts whose date has passed (they were, or would be, live): build.py
     sends each one to /blog/ with a 301."""
-    return [post_url(b) for b in BLOG if b["category"] in HELD_CATEGORIES and _date_arrived(b)]
+    return [post_url(b) for b in BLOG if is_held(b) and _date_arrived(b)]
+
+
+def is_held(b):
+    return b["category"] in HELD_CATEGORIES or b["slug"] in HELD_SLUGS
 
 
 def _date_arrived(b):
@@ -1918,7 +1943,7 @@ def live_posts():
     """Posts without publish_on, or whose publish_on has arrived (Philippine time). publish_on is a date
     ("2026-11-03", live from midnight) or a date and time ("2026-11-14 22:00", live from that minute).
     Posts in HELD_CATEGORIES never count as live."""
-    return [b for b in BLOG if b["category"] not in HELD_CATEGORIES and _date_arrived(b)]
+    return [b for b in BLOG if not is_held(b) and _date_arrived(b)]
 
 
 def post_is_live(url):
