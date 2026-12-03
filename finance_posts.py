@@ -2164,22 +2164,22 @@ FINANCE_POSTS += [{'title': 'How a Local Government Salary Is Computed: Grade, S
 FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the Delinquency Notice Matters',
  'slug': 'why-rpt-notices-matter',
  'category': 'finance',
- 'date': 'December 20, 2026',
- 'publish_on': '2026-12-20 21:00',
+ 'date': 'December 3, 2026',
+ 'publish_on': '2026-12-03 21:00',
  'summary': 'The real property tax is due whether or not anyone reminds the owner, so why does the treasury post '
             'and publish notices every year? Because in the Local Government Code a notice is part of the process, '
             'not a courtesy, and a 2023 Supreme Court ruling shows what happens to a tax sale when the right owner '
             'is never told.',
  'body': ['Every January, a notice goes up on the wall of the city or municipal hall. It lists the dates when the '
           'real property tax, the amilyar, can be paid without interest. Later in the year, a second kind of notice '
-          'may follow, this time with names on it: the owners whose tax was not paid on time.',
+          'may follow: the notice of delinquency, for tax that was not paid on time.',
           'Why does the treasury bother? The tax falls due whether or not anyone is reminded, and every notice '
           'costs paper, staff time and newspaper space. The short answer is that in real property '
           'tax, the notice is not a courtesy. It is a step the law requires, and skipping it can undo everything '
           'that comes after.',
           'By the end of this post, you will know the two notices the Local Government Code requires, what each '
-          'one is for, why posting and publishing were not enough in a 2023 Supreme Court case, and a short '
-          'checklist that a treasury office and a property owner can each use.',
+          'one is for, and why posting and publishing were not enough in a 2023 Supreme Court case. You will also '
+          'have a short checklist for the treasury office and one for the property owner.',
           ('photo', 'blog/finance-rpt-notices.jpg',
            'Two notices with two jobs: one says when to pay, the other says the tax is late and what comes next. '
            '(Illustration: Butch Mahinay, aumahinay.dev)', 'medium'),
@@ -2202,9 +2202,8 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
           'And it is the same for everyone, so no owner is told a different date from a neighbor.',
           ('h', 'Why the Delinquency Notice Matters More'),
           'The delinquency notice is where the tone changes. It tells the owner that the tax is now late, and it '
-          'opens the door to the remedies in Section 256: an administrative levy on the property, a court case, or '
-          'both. Part 5 of the Inside the Local Treasury series follows that road from the warrant of levy to the '
-          'auction and the year to redeem.',
+          'opens the door to the remedies in Section 256: an administrative levy on the property, or a court case. '
+          'Section 258 even allows the levy to be made before or at the same time as the court case.',
           ('cta', 'Read: Inside the Local Treasury, Part 5: Unpaid Amilyar, From Notice to Auction',
            '/blog/unpaid-amilyar-notice-to-auction/'),
           'Behind those steps is one principle. Section 1, Article III of the 1987 Constitution says that no '
@@ -2214,17 +2213,19 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
           ('h', 'A 2023 Case: When Posting Was Not Enough'),
           'In City Government of Antipolo v. Transmix Builders & Construction, Inc. (G.R. No. 235484, August 9, '
           '2023), the Supreme Court looked at a tax sale where the notices did go out, but to the wrong person. The '
-          'warrant of levy and the notices were sent to the previous owner, at the address on the tax declarations. '
-          'The land, however, was already registered in the company’s name on the certificate of title.',
+          'warrants of levy were sent to the previous owner, whose name and address were still on the tax '
+          'declarations. The company had bought the land years earlier, and new titles had been issued in its name, '
+          'but it had not transferred the tax declarations. When no one bid at the auction, the property was '
+          'forfeited to the city.',
           'The Court ruled for the registered owner. It explained that an auction sale for unpaid real property tax '
           'is in personam, meaning it is directed at a person, so that person must be told. The decision states '
           'that “mere publication and posting are insufficient notices in tax sales.” Because the registered owner '
-          'never received the required notices, the levy, the sale and the forfeiture of the property were all '
-          'declared void.',
+          'never received the required notices, the Court held the levy, the sale and the forfeiture void for lack of '
+          'due process, and the company’s titles were restored.',
           'The lesson is practical. Section 258 says the warrant of levy shall be mailed to or served upon the '
           'delinquent owner, and the Court read “delinquent owner” as the person registered as owner on the '
           'certificate of title. The name on the tax declaration can lag behind the title, especially after a sale '
-          'or an inheritance. An office that checks only the tax declaration can lose the sale.',
+          'or an inheritance. An office that checks only the tax declaration can see the whole sale undone.',
           ('h', 'A Checklist for the Treasury Office'),
           ('point', 'Post and publish the January notice on time',
            'By January 31, at the city or municipal hall, and in the newspaper once a week for two weeks. Keep the '
@@ -2234,9 +2235,6 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
           ('point', 'Find the registered owner before any warrant',
            'Compare the tax declaration with the title at the Registry of Deeds, serve the registered owner in '
            'person or by registered mail, and keep the signed receipt or return card.'),
-          ('point', 'Watch the time limit',
-           'Section 270 gives five years from the date the tax became due to collect it, or ten years from discovery '
-           'when there was fraud or intent to evade. A notice is a first step, not the collection itself.'),
           ('point', 'Post only what the law requires',
            'A list shared on social media to shame owners is not a notice under the Code.'),
           ('cta', 'Read: Your Data at the Treasury Counter', '/blog/your-data-at-the-treasury-counter/'),
@@ -2252,7 +2250,7 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
           'and the address match. If you work in a treasury, pick five accounts on this year’s delinquency list and '
           'do the same check. Every mismatch you find now is a notice that would have gone to the wrong person.',
           ('h', 'Sources'),
-          ('source', '', 'Republic Act No. 7160, Local Government Code of 1991, Sections 249 to 258 and 270',
+          ('source', '', 'Republic Act No. 7160, Local Government Code of 1991, Sections 249 to 258',
            'https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html', ''),
           ('source', '', 'City Government of Antipolo v. Transmix Builders & Construction, Inc., G.R. No. 235484, '
            'August 9, 2023', 'https://chanrobles.com/cralaw/2023augustdecisions.php?id=545', ''),
