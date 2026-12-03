@@ -365,6 +365,8 @@ FINANCE_POSTS = [
 # Local Finance Without Borders (global series, Saturdays 9 pm PH, Dec 12 2026 - Feb 13 2027; Butch 2026-11-18)
 FINANCE_POSTS += [{'title': 'Local Finance Without Borders, Part 1: One Account, No Idle Cash, How a Treasury Manages Cash',
   'slug': 'local-finance-part-1-cash-management',
+  # Related reading picked by hand (Butch 2026-12-04): cash handling, deposits and closing the books
+  'related': ['/study-notes/collection-and-deposit/', '/blog/year-end-in-the-treasury/', '/blog/where-your-towns-money-comes-from/'],
   'category': 'finance',
   'date': "December 4, 2026",
   'publish_on': "2026-12-04 21:00",  # swapped with ALTOS Principle 10 (Butch 2026-12-02)
