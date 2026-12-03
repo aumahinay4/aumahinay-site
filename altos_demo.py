@@ -341,12 +341,13 @@ noscript p{max-width:560px;margin:40px auto;padding:0 16px}
 # The story of ALTOS, shown under the sign-in screen (Butch 2026-12-04: "It start as in collection side however, it is not
 # enough to answer the problem of a total operations of a local treasury. So it become ALTOS 360."). Facts only from
 # Butch and from what the site already says (Why I Built ALTOS, the book); no dates he has not given.
+# Butch 2026-12-04: "That was developed early October 2026 almost every night."
 def story():
     from pages import BOOK_URL, SERIES_URL  # imported here: pages.py imports this module
     from altos_guide import GUIDE_URL
     steps = [
         ("#d9a21b", "It began at the collection counter",
-         "The first version covered only the collection side: the money coming into the treasury."),
+         "Early October 2026. The first version covered only the collection side: the money coming into the treasury."),
         ("#2563eb", "Collections alone were not enough",
          "Following the money in did not answer the problem of running a whole local treasury."),
         ("#16a34a", "It grew into ALTOS with 360° accountability",
@@ -362,7 +363,7 @@ def story():
                 "once it became clear that one side could not carry the whole job.", class_="lead"),
             t.ol([t.li(t.b(title), text, style=f"--d:{colour}") for colour, title, text in steps]),
             t.h3("It started with collections"),
-            t.p("The first work on ALTOS was on the collection side, the money coming in. That is where a lot of the "
+            t.p("Work on ALTOS began in early October 2026, almost every night. The first work was on the collection side, the money coming in. That is where a lot of the "
                 "paper in a local treasury piles up: official receipts, the collectors who issue them, remittances, "
                 "deposits and the daily report of collections. A missing receipt or a wrong total there is hard to "
                 "trace once the month has closed."),
