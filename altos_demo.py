@@ -286,6 +286,23 @@ body.signin .lg{min-height:100vh}
 .paper .void{margin-top:10px;font-size:12px;color:#8a1328;font-weight:700;text-align:center}
 .paper .amt{font:700 20px "Avenir Next","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .fadein{animation:fadein .22s ease-out}@keyframes fadein{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* The story of ALTOS, below the sign-in screen only (Butch 2026-12-04: "Below the demo can we put the history of altos") */
+.story{display:none;background:#fff;border-top:6px solid;border-image:linear-gradient(90deg,#d9a21b,#2563eb,#16a34a,#e2574c,#8b6fd6) 1}
+body.signin .story{display:block}
+.story .in{max-width:760px;margin:0 auto;padding:44px 22px 56px}
+.story .eyebrow{margin:0;color:#5a33a8;font:700 13px "Avenir Next","Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.story h2{margin:6px 0 14px;font-size:clamp(26px,3.4vw,34px);line-height:1.2;color:#0b1630}
+.story h3{margin:30px 0 8px;font-size:20px;color:#17418f}
+.story p{margin:0 0 14px;line-height:1.6;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.story .lead{font-size:18px;color:#3b4660}
+.story ol{margin:0 0 14px;padding:0;list-style:none;border-left:3px solid #d7deee}
+.story ol li{position:relative;padding:0 0 14px 20px;line-height:1.55}
+.story ol li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--d)}
+.story ol b{display:block;color:#0b1630}
+.story .more{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.story .more a{padding:10px 16px;border:1px solid #cfd8ea;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
+.story .more a:hover{border-color:#1a56c4;background:#f3f6fc}
+@media(max-width:640px){.story .in{padding:32px 16px 44px}.story .lead{font-size:17px}}
 noscript p{max-width:560px;margin:40px auto;padding:0 16px}
 @media(max-width:820px){
  .lg{display:block}.lg .panel{padding:52px 18px 22px}.lg .panel .dev{position:static;margin-top:18px;width:max-content}.demotag{left:12px;right:12px;text-align:center}.lg .c1,.lg .c2,.lg .c3{display:none}
@@ -318,6 +335,76 @@ noscript p{max-width:560px;margin:40px auto;padding:0 16px}
 }
 @media print{.demo-bar,.top,.strip,.side,.noprint{display:none}.content{padding:0}}
 """
+
+
+
+# The story of ALTOS, shown under the sign-in screen (Butch 2026-12-04: "It start as in collection side however, it is not
+# enough to answer the problem of a total operations of a local treasury. So it become ALTOS 360."). Facts only from
+# Butch and from what the site already says (Why I Built ALTOS, the book); no dates he has not given.
+# Butch 2026-12-04: "That was developed early October 2026 almost every night."
+def story():
+    from pages import BOOK_URL, SERIES_URL  # imported here: pages.py imports this module
+    from altos_guide import GUIDE_URL
+    steps = [
+        ("#d9a21b", "It began at the collection counter",
+         "Early October 2026. The first version covered only the collection side: the money coming into the treasury."),
+        ("#2563eb", "Collections alone were not enough",
+         "Following the money in did not answer the problem of running a whole local treasury."),
+        ("#16a34a", "It grew into ALTOS with 360° accountability",
+         "Collect, Disburse and Report in one loop, with a named officer answerable at every step."),
+        ("#8b6fd6", "Both subsystems ready, tested on the developer side",
+         "The Treasury Collection System and the Treasury Disbursement System, sharing one database."),
+    ]
+    return t.section(
+        t.div(
+            t.p("Behind the demo", class_="eyebrow"),
+            t.h2("The story of ALTOS"),
+            t.p("ALTOS did not start as a full treasury system. It started on one side of the counter, and it grew "
+                "once it became clear that one side could not carry the whole job.", class_="lead"),
+            t.ol([t.li(t.b(title), text, style=f"--d:{colour}") for colour, title, text in steps]),
+            t.h3("It started with collections"),
+            t.p("Work on ALTOS began in early October 2026 and went on almost every night. It started on the collection "
+                "side, the money coming in: official receipts, the collectors who issue them, remittances, deposits "
+                "and the daily report of collections."),
+            t.h3("Why collections were not enough"),
+            t.p("Money that comes in also goes out, and both have to be reported. A tool that follows only the "
+                "collections cannot tell the treasurer which checks were released, how much cash is left in each fund, "
+                "or whether the disbursement reports are ready. A collection system alone could not answer the problem "
+                "of the total operations of a local treasury."),
+            t.h3("From one side to 360°"),
+            t.p("So the system was widened into ALTOS, the Automated Local Treasury Operations System, built around "
+                "360° accountability. It follows public money all the way around a loop of three movements: Collect, "
+                "Disburse and Report. The reports then guide the next targets and budgets, and the loop begins again. "
+                "At every step there is a named officer who answers for the money."),
+            t.p("The collection side became the Treasury Collection System. The paying side was built as the Treasury "
+                "Disbursement System: vouchers, checks, cash advances and their liquidation, and the check register. "
+                "The two share one database, which can be used from a desktop application or from a web browser on "
+                "the office network."),
+            t.h3("Built from the forms people already know"),
+            t.p("Every screen in ALTOS starts from an official form in the Local Treasury Operations Manual or from "
+                "the Commission on Audit, so an auditor sees the same documents on the screen as on paper. The rules "
+                "run quietly in the background: receipts are numbered strictly in sequence, money for the 20% "
+                "Development Fund and for trust funds stays in its own fund, and a countdown shows how many days are "
+                "left before the RAAF and CRAAF are due, on or before the 5th of the following month. Each entry in the activity log is linked to the one before it, so a deleted or altered "
+                "entry shows, and a mistake can only be fixed through a recorded correction."),
+            t.h3("Where ALTOS stands now"),
+            t.p("Both subsystems are complete and tested on the developer side. This demo copies their look with made-up "
+                "data, so anyone can walk through a day in a local treasury without touching real records. Before any "
+                "office could use ALTOS for real work, a written agreement would have to come first, since building "
+                "software is not part of its developer's official duties."),
+            t.p("The thinking behind the system is written up in the book 360° Accountability and in the ALTOS "
+                "Framework, ten principles that ALTOS checks its own records against."),
+            t.div(
+                t.a("Read the demo guide →", href=GUIDE_URL),
+                t.a("Why I Built ALTOS →", href="/blog/why-i-built-altos/"),
+                t.a("The ALTOS Framework →", href=SERIES_URL),
+                t.a("Read the book →", href=BOOK_URL),
+                class_="more",
+            ),
+            class_="in",
+        ),
+        class_="story", aria_label="The story of ALTOS",
+    )
 
 
 def demo_page():
@@ -371,6 +458,7 @@ def demo_page():
                     + login_panel + '<div class="side2" id="pick"></div></div>'),
                 id="altos-demo",
             ),
+            story(),
             t.noscript(t.p("This demo runs in your browser. Please turn on JavaScript to try it, or read about ALTOS on the ",
                            t.a("home page", href="/#altos"), ".")),
             t.script(Raw("window.ALTOS_BRAND = " + json.dumps(login_panel).replace("</", "<\\/") + ";")),
