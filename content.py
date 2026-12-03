@@ -35,7 +35,7 @@ ABOUT = {
     "paragraphs": [
         (
             "Through aumahinay.dev, I write about public finance workflows, publish educational "
-            "tutorials on English vocabulary and treasury competencies, build practical software utilities "
+            "tutorials on treasury competencies, build practical software utilities "
             "using Python and modern web technologies, and share reflections from my three-hectare "
             "fruit farm in Quezon."
         ),
