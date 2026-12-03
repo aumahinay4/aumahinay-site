@@ -6320,6 +6320,7 @@ TREASURY_POSTS = [
             ("h", "The Question to Ask"),
             "When did you last see an official receipt for the amilyar on your family’s land? If you work in a "
             "treasury, ask your office: how long does it take us to move from a posted notice to a warrant?",
+            ("cta", "Read: Why the Treasury Sends Amilyar Notices, and Why the Delinquency Notice Matters", "/blog/why-rpt-notices-matter/"),
             ("cta", "Read the study note: Real property tax basics", "/study-notes/real-property-tax-basics/"),
             ("cta", "Read: Inside the Local Treasury, Part 4: Selling Land? Meet the Transfer Tax", "/blog/selling-land-transfer-tax/"),
             ("cta", "Read: Inside the Local Treasury, Part 1: Where Your Local Government's Money Comes From", "/blog/where-your-towns-money-comes-from/"),

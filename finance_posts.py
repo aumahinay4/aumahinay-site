@@ -2155,3 +2155,121 @@ FINANCE_POSTS += [{'title': 'How a Local Government Salary Is Computed: Grade, S
            'https://ldr.senate.gov.ph/sites/default/files/2024-03/ra%2011964.pdf', ''),
           ('ask', 'Does your local government pay at its class rate or the full national rate? I would be glad to hear '
                   'how your sanggunian decided.')]}]
+
+
+# Stand-alone Public Finance post (Butch 2026-12-03: why the treasury sends RPT notices and why delinquency
+# notices matter). Companion to Inside the Local Treasury, Part 5 (Dec 23), which covers the steps from notice
+# to auction; this one covers the PURPOSE of the notices and the 2023 Antipolo v. Transmix ruling, so the two
+# do not overlap.
+FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the Delinquency Notice Matters',
+ 'slug': 'why-rpt-notices-matter',
+ 'category': 'finance',
+ 'date': 'December 20, 2026',
+ 'publish_on': '2026-12-20 21:00',
+ 'summary': 'The real property tax is due whether or not anyone reminds the owner, so why does the treasury post '
+            'and publish notices every year? Because in the Local Government Code a notice is part of the process, '
+            'not a courtesy, and a 2023 Supreme Court ruling shows what happens to a tax sale when the right owner '
+            'is never told.',
+ 'body': ['Every January, a notice goes up on the wall of the city or municipal hall. It lists the dates when the '
+          'real property tax, the amilyar, can be paid without interest. Later in the year, a second kind of notice '
+          'may follow, this time with names on it: the owners whose tax was not paid on time.',
+          'Why does the treasury bother? The tax falls due whether or not anyone is reminded, and every notice '
+          'costs paper, staff time and newspaper space. The short answer is that in real property '
+          'tax, the notice is not a courtesy. It is a step the law requires, and skipping it can undo everything '
+          'that comes after.',
+          'By the end of this post, you will know the two notices the Local Government Code requires, what each '
+          'one is for, why posting and publishing were not enough in a 2023 Supreme Court case, and a short '
+          'checklist that a treasury office and a property owner can each use.',
+          ('photo', 'blog/finance-rpt-notices.jpg',
+           'Two notices with two jobs: one says when to pay, the other says the tax is late and what comes next. '
+           '(Illustration: Butch Mahinay, aumahinay.dev)', 'medium'),
+          ('h', 'Two Notices, Two Different Jobs'),
+          'The Local Government Code (Republic Act No. 7160) asks the treasurer for two notices on this tax.',
+          ('point', 'The notice of time for collection (Section 249)',
+           'On or before January 31 each year, the city or municipal treasurer posts the dates when the basic tax and '
+           'the Special Education Fund tax may be paid without interest, and publishes them once a week for two '
+           'weeks in a newspaper of general circulation in the locality.'),
+          ('point', 'The notice of delinquency (Section 254)',
+           'When the tax becomes delinquent, the treasurer immediately posts a notice at the main hall and in a '
+           'public place in each barangay, and publishes it once a week for two weeks.'),
+          ('quote', 'The first notice says when to pay. The second says the payment is late, and what comes next.'),
+          ('h', 'Why the January Notice Matters'),
+          'The January notice is the calendar for the whole year. Under Section 250, the basic tax and the Special '
+          'Education Fund may be paid in four installments, due by March 31, June 30, September 30 and December 31. '
+          'Interest under Section 255 attaches only when a due date has passed. The notice is how the public is '
+          'told, in one place and in print, which dates count.',
+          'It also reaches owners whom a mailed bill might miss: heirs, new buyers, and owners who live elsewhere. '
+          'And it is the same for everyone, so no owner is told a different date from a neighbor.',
+          ('h', 'Why the Delinquency Notice Matters More'),
+          'The delinquency notice is where the tone changes. It tells the owner that the tax is now late, and it '
+          'opens the door to the remedies in Section 256: an administrative levy on the property, a court case, or '
+          'both. Part 5 of the Inside the Local Treasury series follows that road from the warrant of levy to the '
+          'auction and the year to redeem.',
+          ('cta', 'Read: Inside the Local Treasury, Part 5: Unpaid Amilyar, From Notice to Auction',
+           '/blog/unpaid-amilyar-notice-to-auction/'),
+          'Behind those steps is one principle. Section 1, Article III of the 1987 Constitution says that no '
+          'person shall be deprived of property without due process of law. Selling land for unpaid tax takes '
+          'property away from its owner. The notices make that fair: they give the owner a chance to know, '
+          'to pay or to object before anything is lost.',
+          ('h', 'A 2023 Case: When Posting Was Not Enough'),
+          'In City Government of Antipolo v. Transmix Builders & Construction, Inc. (G.R. No. 235484, August 9, '
+          '2023), the Supreme Court looked at a tax sale where the notices did go out, but to the wrong person. The '
+          'warrant of levy and the notices were sent to the previous owner, at the address on the tax declarations. '
+          'The land, however, was already registered in the company’s name on the certificate of title.',
+          'The Court ruled for the registered owner. It explained that an auction sale for unpaid real property tax '
+          'is in personam, meaning it is directed at a person, so that person must be told. The decision states '
+          'that “mere publication and posting are insufficient notices in tax sales.” Because the registered owner '
+          'never received the required notices, the levy, the sale and the forfeiture of the property were all '
+          'declared void.',
+          'The lesson is practical. Section 258 says the warrant of levy shall be mailed to or served upon the '
+          'delinquent owner, and the Court read “delinquent owner” as the person registered as owner on the '
+          'certificate of title. The name on the tax declaration can lag behind the title, especially after a sale '
+          'or an inheritance. An office that checks only the tax declaration can lose the sale.',
+          ('h', 'A Checklist for the Treasury Office'),
+          ('point', 'Post and publish the January notice on time',
+           'By January 31, at the city or municipal hall, and in the newspaper once a week for two weeks. Keep the '
+           'certificate of posting and the publisher’s affidavit on file.'),
+          ('point', 'Post the delinquency notice promptly',
+           'At the main hall and in each barangay, with the same two-week publication. Keep the proof here too.'),
+          ('point', 'Find the registered owner before any warrant',
+           'Compare the tax declaration with the title at the Registry of Deeds, serve the registered owner in '
+           'person or by registered mail, and keep the signed receipt or return card.'),
+          ('point', 'Watch the time limit',
+           'Section 270 gives five years from the date the tax became due to collect it, or ten years from discovery '
+           'when there was fraud or intent to evade. A notice is a first step, not the collection itself.'),
+          ('point', 'Post only what the law requires',
+           'A list shared on social media to shame owners is not a notice under the Code.'),
+          ('cta', 'Read: Your Data at the Treasury Counter', '/blog/your-data-at-the-treasury-counter/'),
+          ('h', 'A Checklist for the Property Owner'),
+          ('point', 'Read the January notice', 'Write the four due dates on your calendar, and ask whether your '
+           'local government grants a discount for early payment.'),
+          ('point', 'Transfer the tax declaration', 'After you buy or inherit property, have the tax declaration '
+           'put in your name, and keep your address current, so that notices reach you.'),
+          ('point', 'Act on a delinquency notice at once', 'Ask the treasury for a statement of account and settle '
+           'before a warrant of levy is issued.'),
+          ('h', 'Key Takeaways'),
+          ('point', 'Two notices, two jobs', 'Section 249 announces the dates to pay; Section 254 announces that '
+           'the tax is late.'),
+          ('point', 'Notices are due process', 'They give the owner a chance to know and to act before property is '
+           'taken.'),
+          ('point', 'Posting alone may not be enough', 'In G.R. No. 235484, the sale was void because the '
+           'registered owner was never notified.'),
+          ('point', 'Check the title, not only the tax declaration', 'The registered owner is the one who must be '
+           'told.'),
+          ('h', 'Try It Yourself'),
+          'If you own property, take out your latest tax declaration and your title, and check whether the names '
+          'and the address match. If you work in a treasury, pick five accounts on this year’s delinquency list and '
+          'do the same check. Every mismatch you find now is a notice that would have gone to the wrong person.',
+          ('h', 'Sources'),
+          ('source', '', 'Republic Act No. 7160, Local Government Code of 1991, Sections 249 to 258 and 270',
+           'https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html', ''),
+          ('source', '', 'City Government of Antipolo v. Transmix Builders & Construction, Inc., G.R. No. 235484, '
+           'August 9, 2023', 'https://chanrobles.com/cralaw/2023augustdecisions.php?id=545', ''),
+          ('source', '', 'Manila Bulletin, report on the Antipolo ruling (September 15, 2023)',
+           'https://mb.com.ph/2023/9/15/notice-to-owners-registered-on-certificates-of-land-title-required-in-levy-sale-forfeiture-of-real-property-for-non-payment-of-taxes-sc', ''),
+          ('source', '', 'The 1987 Constitution of the Republic of the Philippines, Article III, Section 1',
+           'https://lawphil.net/consti/cons1987.html', ''),
+          ('cta', 'Read the study note: Paying real property tax', '/study-notes/paying-real-property-tax/'),
+          ('cta', 'Read: How to Use the RPT Calculator', '/blog/how-to-use-the-rpt-calculator/'),
+          ('ask', 'Has a notice ever reached the wrong owner in your local government? I would like to hear how '
+                  'the office fixed it.')]}]
