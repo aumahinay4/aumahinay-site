@@ -2386,7 +2386,12 @@ def related_posts(b, posts, skip=()):
     post's own series are left out (the series box already lists them), and so are the Newer/Older posts."""
     in_altos = any(x[2] is b for x in series_posts())
     series = b.get("series") or ("altos" if in_altos else None)
-    return related_section(related_picks(post_url(b), [post_url(p) for p in skip if p], series))
+    picks = related_picks(post_url(b), [post_url(p) for p in skip if p], series)
+    if b.get("related"):  # hand-picked addresses first (Butch 2026-12-04); only live ones show, the matcher fills the rest
+        pool = {x["url"]: x for x in related_pool()}
+        chosen = [pool[u] for u in b["related"] if u in pool and u != post_url(b)][:3]
+        picks = (chosen + [x for x in picks if x not in chosen])[:3]
+    return related_section(picks)
 
 
 def related_for_note(n):
