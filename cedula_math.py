@@ -42,9 +42,9 @@ CORP_STEP = 5000          # P2.00 for every full P5,000
 CORP_CAP = 1000000        # additional tax at most P10,000.00
 VOLUNTARY = 100           # P1.00 certificate for a person not required to pay (Sec. 162)
 
-# the worked example the page opens with (from Butch's plan: salary P300,000 + business P150,000 in February)
-DEFAULTS = {"tab": "individual", "status": "liable", "salary": 300000, "business": 150000, "rp": 0,
-            "av": 2000000, "gross": 3000000, "dividends": 0, "month": 2, "office": "mun"}
+# what the page opens with: every amount field empty (Butch 2026-12-04: no default amounts), paid in February
+DEFAULTS = {"tab": "individual", "status": "liable", "salary": 0, "business": 0, "rp": 0,
+            "av": 0, "gross": 0, "dividends": 0, "month": 2, "office": "mun"}
 
 
 def pesos(v):
@@ -179,7 +179,10 @@ def view(d):
         notes.append("Additional tax: " + peso(r["lines"][0][2]) + " on real property and " + peso(r["lines"][1][2])
                      + " on gross receipts.")
     elif r["status"] == "liable":
-        notes.append("Income counted: " + peso(r["base"]) + ", so " + peso(r["base"] // 1000)[1:-3] + " full ₱1,000s.")
+        if r["base"]:
+            notes.append("Income counted: " + peso(r["base"]) + ", so " + peso(r["base"] // 1000)[1:-3] + " full ₱1,000s.")
+        else:
+            notes.append("Type last year's income above to add the additional tax.")
     if r["capped"]:
         notes.append("Cap reached: the additional tax would be " + peso(r["uncapped"]) + ", but the law caps it at "
                      + peso(CORP_CAP if corp else IND_CAP) + ".")
@@ -191,7 +194,7 @@ def view(d):
                      "three months, do not pay the community tax.")
     if (not corp) and r["status"] == "voluntary":
         notes.append("A person not required to pay may still get a community tax certificate for ₱1.00.")
-    if r["total"] and d.get("office") != "brgy" and not corp:
+    if r["total"] and d.get("office") != "brgy" and not corp and (r["status"] != "liable" or r["base"]):
         half = r["total"] // 2
         notes.append("If a barangay treasurer collects it instead, " + peso(r["total"] - half)
                      + " goes to the city or municipality and " + peso(half) + " stays with the barangay.")
