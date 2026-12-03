@@ -2247,15 +2247,6 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
            'put in your name, and keep your address current, so that notices reach you.'),
           ('point', 'Act on a delinquency notice at once', 'Ask the treasury for a statement of account and settle '
            'before a warrant of levy is issued.'),
-          ('h', 'Key Takeaways'),
-          ('point', 'Two notices, two jobs', 'Section 249 announces the dates to pay; Section 254 announces that '
-           'the tax is late.'),
-          ('point', 'Notices are due process', 'They give the owner a chance to know and to act before property is '
-           'taken.'),
-          ('point', 'Posting alone may not be enough', 'In G.R. No. 235484, the sale was void because the '
-           'registered owner was never notified.'),
-          ('point', 'Check the title, not only the tax declaration', 'The registered owner is the one who must be '
-           'told.'),
           ('h', 'Try It Yourself'),
           'If you own property, take out your latest tax declaration and your title, and check whether the names '
           'and the address match. If you work in a treasury, pick five accounts on this year’s delinquency list and '
