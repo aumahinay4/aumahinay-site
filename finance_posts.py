@@ -2283,3 +2283,125 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
           ('cta', 'Read: How to Use the RPT Calculator', '/blog/how-to-use-the-rpt-calculator/'),
           ('ask', 'Has a notice ever reached the wrong owner in your local government? I would like to hear how '
                   'the office fixed it.')]}]
+
+
+# Stand-alone Public Finance post (Butch 2026-12-04: one of 8 new treasury posts; regular post Saturday
+# Dec 5, 9 pm PH). Covers a taxpayer's LOST receipt. Inside the Local Treasury, Part 11 covers blank
+# receipts and the RAAF (the office's side), so the two do not overlap. Fees and requirements are quoted
+# from each local government's own citizen's charter; no general claim is made beyond them.
+FINANCE_POSTS += [{'title': 'Lost Your Official Receipt? How the Treasury Can Still Prove You Paid',
+ 'slug': 'lost-official-receipt-proof-of-payment',
+ 'category': 'finance',
+ 'date': 'December 5, 2026',
+ 'publish_on': '2026-12-05 21:00',
+ 'summary': 'You come to pay this year’s amilyar and the counter asks for last year’s receipt, which you can no '
+            'longer find. Losing your copy does not erase your payment. Here is why the office asks for it, what '
+            'it can issue in its place, and how to keep it from happening again.',
+ 'body': ['You come to the treasury to pay this year’s amilyar, the real property tax. The staff at the counter '
+          'asks for your last official receipt. You remember paying, but the receipt is somewhere at home, or it '
+          'was lost in a move, or the termites found the folder first.',
+          'Do you have to pay again? No. The receipt in your hands is your proof, but it is not the only record '
+          'of what you paid. A payment that was properly receipted stays in the office’s own records.',
+          'By the end of this post, you will know why the counter asks for your old receipt, where the '
+          'office’s own record of your payment is kept, the documents a treasury can issue in place of a lost '
+          'receipt, and a simple habit that keeps the problem from coming back.',
+          ('h', 'Why the Counter Asks for Your Last Receipt'),
+          'Some local governments list the previous receipt as a requirement for paying real property tax. The '
+          'citizen’s charter of Tangub City asks for the latest tax declaration and the official tax receipts of '
+          'the previous year. Manolo Fortich in Bukidnon asks for the latest real property tax official receipt '
+          'and the tax declaration. Each local government sets its own list, so check the charter posted at your '
+          'own treasury.',
+          'The reason is practical. Your last receipt shows the tax declaration number of the property and the '
+          'years already paid. With it, the staff can find your account at once and start the computation from '
+          'the right year. Without it, they must first search for the property and confirm what was paid before.',
+          ('h', 'Your Receipt Is Not the Only Record'),
+          'An official receipt is an accountable form. Each one carries a serial number, and the treasurer must '
+          'account for every number, used, cancelled or still blank. When a receipt is issued, the collection is '
+          'also listed by serial number in the collector’s Report of Collections and Deposits.',
+          ('quote', 'Losing your copy of the receipt does not erase the payment. It only makes the payment slower '
+                    'to find.'),
+          'That is why a treasury can still confirm a payment for someone who lost the receipt. What it needs '
+          'from you is enough information to find the right property and the right year.',
+          ('cta', 'Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, Accountable Forms and the RAAF',
+           '/blog/accountable-forms-blank-receipts/'),
+          ('h', 'What the Treasury Can Issue Instead'),
+          'Treasuries have different names for these documents, and the fees are set by each local government. '
+          'Here is what four local governments list in their own citizen’s charters.',
+          ('point', 'A statement of account',
+           'Legazpi City lists the issuance of a realty tax billing or statement of account, with no fee and about '
+           'ten minutes of processing. It shows what is due on a property, which also tells you which years are '
+           'already settled.'),
+          ('point', 'A certified true copy of the receipt',
+           'Quezon City issues certified true copies of receipts for business and transfer taxes at ₱50 per copy, '
+           'with an added ₱20 verification fee when you have no copy of the receipt to present. Ask whether your '
+           'treasury offers the same for real property tax.'),
+          ('point', 'A certificate of real property tax payments',
+           'Naga City issues a certificate that proves the tax on a property has been paid and updated, which some '
+           'transactions require, such as a building permit. Its charter lists a ₱50 certification fee and a ₱75 '
+           'research fee per tax declaration, with the latest tax declaration and a community tax certificate '
+           'among the requirements.'),
+          ('point', 'A real property tax clearance',
+           'Quezon City issues a clearance as proof of complete payment, for a bank, a lending company or personal '
+           'use, at ₱50 per tax declaration. Midsayap in Cotabato charges ₱50 plus ₱30 for the documentary stamp. '
+           'A clearance says the account is fully paid, so it may not help if an older year is still open.'),
+          ('h', 'Help the Counter Find Your Payment'),
+          'Bring whatever you have. Each item below narrows the search.',
+          ('point', 'The tax declaration', 'The latest copy, or at least its number. If you have none, the '
+           'assessor’s office can issue a certified copy.'),
+          ('point', 'The name on the tax declaration', 'It may still be a parent’s or a previous owner’s name, '
+           'and that is the name the office will search.'),
+          ('point', 'The year and the month you paid', 'Even a rough date helps the staff find the right report '
+           'of collections.'),
+          ('point', 'Any trace of the receipt', 'A photo on your phone, a photocopy, or the receipt number written '
+           'somewhere.'),
+          ('point', 'Your authority, if the property is not yours', 'For its tax clearance, Quezon City asks for a '
+           'special power of attorney or an authorization letter when the applicant is not the declared owner. '
+           'Ask your treasury first what it requires.'),
+          ("counter", [
+      "At the counter, some taxpayers forget to bring their previous official receipt, or the documents about "
+      "their property. This sometimes holds up their transaction, because before a new payment can be "
+      "computed, the staff must first find the right property and the years already paid.",
+      "So my advice is simple: bring your last receipt and your tax declaration every time you pay, even when "
+      "you think the office already knows you."]),
+          ('h', 'Why Old Receipts Are Worth Keeping'),
+          'Section 270 of the Local Government Code (Republic Act No. 7160) gives the local government five years '
+          'from the date the tax became due to collect it, and ten years from discovery when there was fraud or '
+          'intent to evade. Within that period, the treasury can still ask for a tax it has no record of '
+          'receiving. Your receipt is the quickest way to show it was paid.',
+          'So keep every receipt for as long as you own the property, and never throw away the last five years.',
+          ('h', 'A Simple Habit That Prevents the Problem'),
+          ('point', 'Photograph the receipt the day you pay', 'Front side, clear and readable, saved in an album '
+           'or folder named after the property.'),
+          ('point', 'One envelope per property', 'The tax declaration first, then the receipts in order of year.'),
+          ('point', 'Write down the receipt number', 'With the date and the amount, in a notebook or a note on '
+           'your phone.'),
+          ('point', 'Save every online confirmation', 'If you paid through a bank or an online channel, keep the '
+           'confirmation and the reference number with your receipts.'),
+          ('h', 'Try It Yourself'),
+          'Take out the receipts for one property you own or help pay for. Check that the tax declaration number '
+          'on each receipt matches your latest tax declaration, and that the years run without a gap. If a year '
+          'is missing, ask the treasury for a statement of account now, while it is a simple question and not an '
+          'urgent one.',
+          ('h', 'Sources'),
+          ('source', '', 'Republic Act No. 7160, Local Government Code of 1991, Section 270',
+           'https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html', ''),
+          ('source', '', 'Tangub City Treasurer’s Office, citizen’s charter: Receipt of payment of real property taxes',
+           'https://www.tangubcity.gov.ph/services-citizens-charter/city-treasurers-office/receipt-payment-real-property-taxes', ''),
+          ('source', '', 'Manolo Fortich Municipal Treasurer’s Office, citizen’s charter',
+           'https://citizenscharter.manolofortich.gov.ph/client-office/1/service-details/337', ''),
+          ('source', '', 'Legazpi City Treasurer, citizen’s charter',
+           'https://legazpi.gov.ph/wp-content/uploads/2025/02/CITY-TREASURER.pdf', ''),
+          ('source', '', 'Quezon City, Issuance of Certified True Copy and Certificate of Records',
+           'https://quezoncity.gov.ph/wp-content/uploads/2024/03/ISSUANCE-OF-CERTIFIED-TRUE-COPY-CERTIFICATE-OF-RECORDS-AND.pdf', ''),
+          ('source', '', 'Quezon City, Issuance of Real Property Tax Clearance',
+           'https://quezoncity.gov.ph/wp-content/uploads/2022/02/Issuance-of-Real-Property-Tax-Clearance.pdf', ''),
+          ('source', '', 'Naga City Treasurer’s Office, Securing Certificate of Real Property Tax Payments',
+           'https://www2.naga.gov.ph/wp-content/uploads/2022/02/CC-5E-CTO-Securing-Certificate-of-Real-Property-Tax-Payments.pdf', ''),
+          ('source', '', 'Midsayap Municipal Treasurer, Issuance of Real Property Tax Clearance',
+           'https://midsayap.gov.ph/wp-content/uploads/2024/07/MTO5-Issuance-of-Real-Property-Tax-Cl.pdf', ''),
+          ('cta', 'Read: Why the Treasury Sends Amilyar Notices, and Why the Delinquency Notice Matters',
+           '/blog/why-rpt-notices-matter/'),
+          ('cta', 'Read the study note: Paying real property tax', '/study-notes/paying-real-property-tax/'),
+          ('cta', 'Read: Your Data at the Treasury Counter', '/blog/your-data-at-the-treasury-counter/'),
+          ('ask', 'Have you ever lost a tax receipt? I would like to hear how you, or your treasury, sorted it '
+                  'out.')]}]
