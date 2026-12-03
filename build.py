@@ -32,9 +32,11 @@ MOVED_PAGE = """<!doctype html>
 # Addresses people type or trim that have no page of their own: each one goes to the right page.
 SHORT_LINKS = [
     ("/altos/", "/#altos"),                      # the very first site had an ALTOS page here
-    ("/tools/", "/tools/rpt-calculator/"),       # the only free tool so far
+    ("/tools/", "/tools/rpt-calculator/"),       # the first free tool
     ("/rpt-calculator/", "/tools/rpt-calculator/"),
     ("/calculator/", "/tools/rpt-calculator/"),
+    ("/cedula-calculator/", "/tools/cedula-calculator/"),
+    ("/cedula/", "/tools/cedula-calculator/"),
     ("/demo/", "/tools/altos-demo/"),
     ("/projects/altos-demo/", "/tools/altos-demo/"),  # its address until 2026-11-24 (demo screens like #col-issue carry over)
     ("/tutorials/civil-service-vocabulary/", "/tutorials/#english-exam-vocabulary"),  # the series' first address (renamed 2026-11-24)
