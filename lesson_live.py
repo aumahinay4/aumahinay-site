@@ -64,14 +64,15 @@ __COMMON__
 <div class="field"><label>Paid on<input type="date" id="lv-paid" value="2027-08-10"></label></div>
 </div>
 """,
-        "table": '<table class="rpt-table"><thead><tr><th scope="col">Quarter</th><th scope="col">Due on</th>'
-                 '<th scope="col">Basic</th><th scope="col">SEF</th><th scope="col">Status</th></tr></thead><tbody id="lv-out"></tbody></table>',
+        "table": '<table class="rpt-table"><thead><tr><th scope="col">Qtr</th><th scope="col">Due</th>'
+                 '<th scope="col">Basic (₱)</th><th scope="col">SEF (₱)</th><th scope="col">Status</th></tr></thead><tbody id="lv-out"></tbody></table>',
         "script": r"""
 (function () {
 __COMMON__
   var $ = function (id) { return document.getElementById(id); };
   var DUE = [[3, 31], [6, 30], [9, 30], [12, 31]];
-  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var MONTHS = ['Mar', 'Jun', 'Sep', 'Dec'];
+  var amount = function (c) { return (c / 100).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var split = function (c) { var q = Math.floor(c / 4); return [q, q, q, c - 3 * q]; };
   function calc() {
     var av = cents($('lv-av').value), year = parseInt($('lv-year').value, 10), paid = $('lv-paid').value, out = $('lv-out');
@@ -85,9 +86,9 @@ __COMMON__
     var basic = onePercent(av), sef = onePercent(av), b = split(basic), s = split(sef);
     DUE.forEach(function (d, k) {
       var due = year + '-' + ('0' + d[0]).slice(-2) + '-' + d[1];  // ISO dates compare correctly as text
-      add(['Q' + (k + 1), MONTHS[d[0] - 1] + ' ' + d[1] + ', ' + year, peso(b[k]), peso(s[k]), paid > due ? 'late' : 'on time']);
+      add(['Q' + (k + 1), MONTHS[k] + ' ' + d[1], amount(b[k]), amount(s[k]), paid > due ? 'late' : 'on time']);
     });
-    add(['Year', '', peso(basic), peso(sef), ''], 'total');
+    add(['Year', '', amount(basic), amount(sef), ''], 'total');
   }
   ['lv-av', 'lv-year', 'lv-paid'].forEach(function (id) { $(id).addEventListener('input', calc); });
   calc();
