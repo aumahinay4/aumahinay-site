@@ -1011,6 +1011,93 @@ LESSONS = [
             ("answer", "answer_days_late.py"),
         ],
     },
+    {
+        "number": 13,
+        "slug": "property-tax-calculator-discount-and-penalty",
+        "folder": "13-discount-and-penalty",
+        "title": "Build a property tax calculator in Python, part 3: discount or penalty",
+        "summary": "Work out what an owner pays for this year's property tax on a given day: a discount on the quarters paid on time, interest on the ones paid late, each rounded the right way.",
+        "level": "Beginner",
+        "minutes": 25,
+        "topics": ["datetime", "ROUND_DOWN", "ROUND_HALF_UP", "functions", "tuples"],
+        "publish_on": "2026-12-24 21:00",  # Thursday 9 pm PH (Butch chose Thursdays, 2026-12-03)
+        "learn": [
+            "Sort the quarters into late and on time for one payment date",
+            "Count months of interest from a date",
+            "Round a discount down and interest half up, and see why the choice matters",
+            "Return several results from one function and print them as a table",
+        ],
+        "body": [
+            "Lesson 12 split the year's tax into four quarters and marked each one late or on time. This lesson "
+            "puts a price on that. A quarter paid on time earns a discount, a quarter paid late carries interest, "
+            "and an owner who pays on August 10 has some of each.",
+            ("h", "The rule, in plain words"),
+            ("steps", [
+                "Discount: Section 251 of RA 7160 lets each local government give a discount of up to 20% "
+                "for paying on time, by ordinance. The example province's revenue code gives 10% to a quarter "
+                "paid on or before its due date.",
+                "Interest: Section 255 charges 2% a month, or part of a month, on tax paid late, for at most "
+                "36 months. The RPT Calculator on this site shows it as the penalty.",
+                "Counting the months: the example province's order of payment counts them from January of the "
+                "tax year, with the month of payment included. Paid in August, every late quarter of this year "
+                "carries 8 months, 8 × 2% = 16%.",
+                "Rounding, as on that same order of payment: each fund's discount is cut down to the centavo, "
+                "and each fund's interest is rounded half up.",
+            ]),
+            ("tip", "How the months are counted, and whether a quarter paid on time keeps its discount when "
+                    "earlier quarters are late, are set by each local revenue code and office. This lesson follows "
+                    "the example province's order of payment. The Try it section shows another way of counting, "
+                    "so you can follow whichever your office uses."),
+            ("h", "The code"),
+            "Save this as this_year.py. split_in_four and due_dates are the same as in Lesson 12.",
+            ("code", "this_year.py"),
+            ("h", "Output"),
+            ("output", "this_year.py"),
+            "Three visits to the treasury by the same owner. In February every quarter is on time, so the whole "
+            "year gets 10% off. In August, Q1 and Q2 are late and carry 16%, while Q3 and Q4 still earn the "
+            "discount. In December only Q4 is on time, and the late quarters carry 24%.",
+            ("h", "Line by line"),
+            ("line", "def months_late(paid_on):",
+             "returns paid_on.month, the month's number: 8 for August. Counting from January with the month of "
+             "payment included is the same as reading the month's number. Within one year that is at most 12, "
+             "so the 36-month limit of Section 255 only matters for unpaid earlier years."),
+            ("line", "late = on_time = Decimal(\"0\")",
+             "starts two running totals at zero in one line."),
+            ("line", "for amount, due in zip(split_in_four(yearly), due_dates(year)):",
+             "walks through the four quarters, each amount beside its due date, and adds the amount to late or "
+             "to on_time."),
+            ("line", "rate = INTEREST_PER_MONTH * months_late(paid_on) if late else Decimal(\"0\")",
+             "2% times the months, but only when something is late. Paid in February with nothing late, the "
+             "rate stays at zero."),
+            ("line", "interest = (late * rate).quantize(CENTAVO, rounding=ROUND_HALF_UP)",
+             "interest on all the late quarters together, rounded once: 1,969.06 × 16% = 315.0496, which "
+             "becomes 315.05."),
+            ("line", "discount = (on_time * DISCOUNT).quantize(CENTAVO, rounding=ROUND_DOWN)",
+             "the discount on all the on-time quarters together, cut down once: 1,969.08 × 10% = 196.908, "
+             "which becomes 196.90, not 196.91."),
+            ("line", "return late, interest, on_time, discount, late + interest + on_time - discount",
+             "hands back five values at once, as a tuple. The loop below unpacks them into five names."),
+            "Why round the two differently? Cutting the discount down means it never goes above its exact "
+            "amount, while the interest is rounded the usual way. It is how the example province's order of "
+            "payment does it, and following it exactly is what makes the script's totals match the official "
+            "form to the centavo.",
+            ("h", "See it working"),
+            "Try a few dates in the same year: March 31 and then April 1, or any day in December.",
+            ("live", "this-year"),
+            ("h", "Using this outside the Philippines"),
+            "Many bills work this way: a discount for paying early, interest for paying late, and a fixed rule "
+            "for counting and rounding. Keep each rule in its own small function, as months_late and settle do "
+            "here, and changing a rule means changing one function. If your law sets other rounding, change "
+            "the two quantize lines.",
+            ("h", "Try it yourself"),
+            ("try", "Another reading of Section 255, the one the RPT Calculator uses when you type in your own "
+                    "rates, counts each late quarter from its own due date: "
+                    "every month or part of a month after the deadline adds 2%. Paid on August 10, 2027, Q1 (due "
+                    "March 31) would carry 5 months and Q2 (due June 30) 2 months. Work out the basic tax interest "
+                    "this way and round it once at the end."),
+            ("answer", "answer_own_deadline.py"),
+        ],
+    },
 ]
 
 # Month each lesson was last fully checked (code run, facts sourced, phone and computer view).
@@ -1029,4 +1116,5 @@ LAST_CHECKED = {
     10: "November 2026",
     11: "December 2026",
     12: "December 2026",
+    13: "December 2026",
 }

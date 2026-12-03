@@ -2064,5 +2064,6 @@ CSS += """
 .lesson-page .live-calc input[type=text] { font: 500 17px var(--font-body); color: var(--text); background: var(--bg); border: 1.5px solid var(--line);
   border-radius: 8px; padding: 10px 12px; width: 100%; max-width: 320px; box-sizing: border-box; }
 .lesson-page .live-calc input[type=text]:focus { outline: none; border-color: var(--panel-ink); }
+.lesson-page .live-calc .live-note { margin: 10px 0 0; font-size: .9em; color: var(--muted); text-align: left; }
 .lesson-page .live-calc .live-more { margin: 12px 0 0; font-weight: 600; text-align: left; }
 """
