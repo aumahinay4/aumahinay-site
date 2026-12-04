@@ -265,8 +265,10 @@ def guide_page():
             t.p("No. The demo runs only in your browser, with no server and no database behind it. Reload the page "
                 "and it starts fresh."),
             t.h3("Does the demo show all of ALTOS?"),
-            t.p("No. It copies the look and the main steps of ALTOS, but each role shows only part of its menu. "
-                "The demo is written separately from the real ALTOS code."),
+            t.p("No. It copies the look and the main steps of ALTOS, but each role shows only part of its menu: at "
+                "least 16 of the 71 functions of ALTOS, about a quarter, and at least 13 of the 35 functions for "
+                "collecting, paying out and reporting money, more than a third. The demo is written separately from the "
+                "real ALTOS code."),
             t.h3("Can my office use ALTOS?"),
             t.p("ALTOS has been tested only on the developer side. Using it in actual treasury work would first need "
                 "the proper agreements and approvals, so the demo is for learning and for showing how the system "
