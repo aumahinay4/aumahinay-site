@@ -168,7 +168,7 @@ def top_items():
     books = [("/study-notes/", "Study Notes")] if live_notes() else []
     books.append((BOOK_URL, "The ALTOS Book"))
     return [("/", "Home"), (START_URL, "Start Here"),
-            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (CEDULA_URL, "Community Tax (Cedula) Calculator"), (TRANSFER_URL, "Transfer Tax Calculator"), (DEMO_URL, "ALTOS Browser Demo"), (GUIDE_URL, "ALTOS Demo Guide")]),
+            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (TRANSFER_URL, "Transfer Tax Calculator"), (CEDULA_URL, "Community Tax (Cedula) Calculator"), (DEMO_URL, "ALTOS Browser Demo"), (GUIDE_URL, "ALTOS Demo Guide")]),
             ("/tutorials/", "Tutorials"),
             ("Notes & Book", books) if len(books) > 1 else (BOOK_URL, "Book"),
             ("/blog/", "Blog"), ("/about/", "About"), ("/contact/", "Contact")]
@@ -626,8 +626,8 @@ def home():
                      "Work out the real property tax and the Special Education Fund on any assessed value, or the "
                      "community tax (cedula) of a person or a corporation, with the discount or interest, and see "
                      "how the money is shared, or the transfer tax when land is sold, donated or inherited.",
-                     [("Real Property Tax Calculator →", RPT_URL), ("Community Tax (Cedula) Calculator →", CEDULA_URL),
-                      ("Transfer Tax Calculator →", TRANSFER_URL)]),
+                     [("Real Property Tax Calculator →", RPT_URL), ("Transfer Tax Calculator →", TRANSFER_URL),
+                      ("Community Tax (Cedula) Calculator →", CEDULA_URL)]),
                     ("Learn and practice", "Study Notes and Tutorials",
                      "Local treasury work in plain words, each note with a short quiz, plus beginner-friendly "
                      "Python lessons" + ("." if VOCAB_HELD else " and English vocabulary for exams."),
