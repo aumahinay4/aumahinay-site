@@ -599,7 +599,7 @@ def home():
                 t.p("Public finance & civic tech", class_="eyebrow"),
                 t.h1("Where public finance meets Python"),
                 t.p("Plain-language writing on local treasury work and public finance, free tutorials (Python "
-                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), a free real property tax calculator, a community tax (cedula) calculator, "
+                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), a free real property tax calculator, a transfer tax calculator, a community tax (cedula) calculator, "
                     "and notes from building ALTOS. Everything here, this website included, is the work of a "
                     "treasury worker who builds software and websites.",
                     class_="lead"),
@@ -655,7 +655,7 @@ def home():
         t.h2("About the author"),
         author_card(contact=True),
         description="Plain-language writing on Philippine local treasury work and public finance, free Python "
-                    "lessons, " + ("" if VOCAB_HELD else "English exam vocabulary ") + "and real property tax and community tax (cedula) calculators.",
+                    "lessons, " + ("" if VOCAB_HELD else "English exam vocabulary ") + "and real property tax, transfer tax and community tax (cedula) calculators.",
     )
 
 
