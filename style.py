@@ -1068,10 +1068,12 @@ CSS += """
 .ced-tabs + .rpt-form { margin-top: 12px; }
 .ced-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .ced-actions .hint { margin: 0; }
-.ced-reset, #ced-reset { font: 600 .9rem var(--font-body); color: var(--panel-ink); background: transparent; border: 1.5px solid var(--line);
+.ced-reset, #ced-reset, #tt-reset { font: 600 .9rem var(--font-body); color: var(--panel-ink); background: transparent; border: 1.5px solid var(--line);
   border-radius: 999px; padding: 6px 14px; cursor: pointer; margin-left: auto; }
-#ced-reset:hover { border-color: var(--panel-ink); }
+#ced-reset:hover, #tt-reset:hover { border-color: var(--panel-ink); }
 .rpt-notes li { margin-bottom: 8px; }
+.rpt-table.tt-base tr.used th, .rpt-table.tt-base tr.used td { font-weight: 800; color: var(--panel-ink); }
+.tt-payer { margin-top: 10px; }
 .rpt-steps li { margin-bottom: 8px; }
 .rpt-example { margin: 14px 0; }
 .rpt-example h3 { margin-top: 0; }
