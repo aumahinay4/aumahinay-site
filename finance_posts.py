@@ -2328,13 +2328,13 @@ FINANCE_POSTS += [{'title': 'How to Read Your Tax Declaration, Line by Line',
           ('h', 'Market Value, Assessment Level and Assessed Value'),
           'These three numbers are the heart of the declaration.',
           ('point', 'Market value', 'The Code defines fair market value as the price at which a seller who is not '
-           'compelled to sell would sell, and a buyer who is not compelled to buy would buy. For land, it is the '
-           'area multiplied by the unit value in the local schedule of market values.'),
+           'compelled to sell would sell, and a buyer who is not compelled to buy would buy. For land, the '
+           'assessor works it out from the area and the unit value in the local schedule of market values.'),
           ('point', 'Assessment level', 'A percentage set by ordinance for each class, within the ceilings in '
            'Section 218. For land, the ceiling is 20 percent for residential, 40 percent for agricultural, and 50 '
            'percent for commercial and industrial.'),
-          ('point', 'Assessed value', 'The market value multiplied by the assessment level. The Code calls it '
-           'the taxable value, because the tax rate is applied to this number, not to the market value.'),
+          ('point', 'Assessed value', 'The market value multiplied by the assessment level. The Code says it is '
+           'the same as the taxable value. The tax rate is applied to this number, not to the market value.'),
           'A short example, with made-up figures. A residential lot has a market value of ₱500,000. At an '
           'assessment level of 20 percent, its assessed value is ₱100,000. In a municipality in a province where '
           'the basic tax is 1 percent and the Special Education Fund tax is another 1 percent, the yearly tax is '
@@ -2367,14 +2367,14 @@ FINANCE_POSTS += [{'title': 'How to Read Your Tax Declaration, Line by Line',
           'registration.',
           'For a value or classification you disagree with, Section 226 lets an owner or a person with legal '
           'interest in the property appeal to the Local Board of Assessment Appeals of the province or city, '
-          'counting from the date the written notice of assessment was received. Under Section 223, the assessor '
+          'within sixty days from the date the written notice of assessment was received. Under Section 223, the assessor '
           'must give that notice within thirty days of a new or revised assessment. Read your notice as soon as '
           'it arrives.',
           ('h', 'Try It Yourself'),
           'Take your latest tax declaration and your title side by side. Check five things: the owner’s name, '
           'the lot number, the area, the classification against how the property is really used, and the year '
-          'the assessment took effect. Then find the PIN and read it digit by digit. You will know your '
-          'property’s place on the tax map better than most owners do.',
+          'the assessment took effect. Then find the PIN and read it digit by digit, and you will know your '
+          'property’s place on the tax map.',
           ('cta', 'Read: Why the Treasury Sends Amilyar Notices, and Why the Delinquency Notice Matters',
            '/blog/why-rpt-notices-matter/'),
           ('cta', 'Read: How to Use the RPT Calculator', '/blog/how-to-use-the-rpt-calculator/'),
