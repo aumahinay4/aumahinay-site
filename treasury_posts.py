@@ -6838,10 +6838,7 @@ TREASURY_POSTS = [
             "with at least 100 residents receives at least ₱80,000 a year. The rest of the "
             "barangay share is divided 60% by population and 40% equally.",
             "This is why two local governments of similar size can receive very different amounts. Population"
-            " counts for half of the formula, and it comes from the census. For 2023, DBM used "
-            "the 2020 census for population and the 2001 master list of land area from the Land "
-            "Management Bureau. A local government that grows will see a bigger share only after a new census"
-            " is used.",
+            " counts for half of the formula.",
             ("h", "The Year the Allotment Jumped"),
             "The Mandanas-Garcia ruling showed how much the base matters. In 2022, the first year"
             " of the wider base, the allotment for all local governments came to about ₱959 "

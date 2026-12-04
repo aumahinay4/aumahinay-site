@@ -244,7 +244,8 @@ FINANCE_POSTS = [
             ("h", "So Is the Treasury Being Secretive?"),
             "No. Privacy protects people, not spending. The Data Privacy Act itself says it does "
             "not cover information about a government officer or employee’s position and official"
-            " work, such as their name, title and salary range. It also does not cover "
+            " work, such as their title, office address, and the classification and salary range of "
+            "their position. It also does not cover "
             "information about the work a contractor does for the government.",
             "So the budget, the list of projects, how much was spent and who was paid for public "
             "contracts remain public matters. Local governments are expected to post their "
@@ -2150,19 +2151,6 @@ FINANCE_POSTS += [{'title': 'How a Local Government Salary Is Computed: Grade, S
           'Circular No. 172, and multiply it by your local government’s class percentage. Then find the same '
           'position in your class annex. If the two numbers match to the peso, you have read the system '
           'correctly.',
-          ('h', 'Sources'),
-          ('source', '', 'DBM Local Budget Circular No. 172 (July 16, 2026), third tranche',
-           'https://www.dbm.gov.ph/wp-content/uploads/Issuances/2026/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-172-DATED-JULY-16-2026.pdf', ''),
-          ('source', '', 'DBM Local Budget Circular No. 165 (July 18, 2025), second tranche',
-           'https://www.dbm.gov.ph/wp-content/uploads/Issuances/2025/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-165.pdf', ''),
-          ('source', '', 'DBM Local Budget Circular No. 160 (August 12, 2024), first tranche',
-           'https://www.dbm.gov.ph/wp-content/uploads/Issuances/2024/Local-Budget-Circular/LOCAL-BUDGET-CIRCULAR-NO-160.pdf', ''),
-          ('source', '', 'Executive Order No. 64, s. 2024',
-           'https://lawphil.net/executive/execord/eo2024/eo_64_2024.html', ''),
-          ('source', '', 'Republic Act No. 11466, Salary Standardization Law of 2019',
-           'https://www.dbm.gov.ph/wp-content/uploads/RA/REPUBLIC-ACT-NO-11466-APPROVED-ON-JANUARY-8-2020.pdf', ''),
-          ('source', '', 'Republic Act No. 11964, Automatic Income Classification of Local Government Units Act',
-           'https://ldr.senate.gov.ph/sites/default/files/2024-03/ra%2011964.pdf', ''),
           ('ask', 'Does your local government pay at its class rate or the full national rate? I would be glad to hear '
                   'how your sanggunian decided.')]}]
 
@@ -2270,15 +2258,6 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
           'If you own property, take out your latest tax declaration and your title, and check whether the names '
           'and the address match. If you work in a treasury, pick five accounts on this year’s delinquency list and '
           'do the same check. Every mismatch you find now is a notice that would have gone to the wrong person.',
-          ('h', 'Sources'),
-          ('source', '', 'Republic Act No. 7160, Local Government Code of 1991, Sections 249 to 258 and 270',
-           'https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html', ''),
-          ('source', '', 'City Government of Antipolo v. Transmix Builders & Construction, Inc., G.R. No. 235484, '
-           'August 9, 2023', 'https://chanrobles.com/cralaw/2023augustdecisions.php?id=545', ''),
-          ('source', '', 'Manila Bulletin, report on the Antipolo ruling (September 15, 2023)',
-           'https://mb.com.ph/2023/9/15/notice-to-owners-registered-on-certificates-of-land-title-required-in-levy-sale-forfeiture-of-real-property-for-non-payment-of-taxes-sc', ''),
-          ('source', '', 'The 1987 Constitution of the Republic of the Philippines, Article III, Section 1',
-           'https://lawphil.net/consti/cons1987.html', ''),
           ('cta', 'Read the study note: Paying real property tax', '/study-notes/paying-real-property-tax/'),
           ('cta', 'Read: How to Use the RPT Calculator', '/blog/how-to-use-the-rpt-calculator/'),
           ('ask', 'Has a notice ever reached the wrong owner in your local government? I would like to hear how '
@@ -2383,25 +2362,6 @@ FINANCE_POSTS += [{'title': 'Lost Your Official Receipt? How the Treasury Can St
           'on each receipt matches your latest tax declaration, and that the years run without a gap. If a year '
           'is missing, ask the treasury for a statement of account now, while it is a simple question and not an '
           'urgent one.',
-          ('h', 'Sources'),
-          ('source', '', 'Republic Act No. 7160, Local Government Code of 1991, Section 270',
-           'https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html', ''),
-          ('source', '', 'Tangub City Treasurer’s Office, citizen’s charter: Receipt of payment of real property taxes',
-           'https://www.tangubcity.gov.ph/services-citizens-charter/city-treasurers-office/receipt-payment-real-property-taxes', ''),
-          ('source', '', 'Tangub City Assessor’s Office, Issuance of Certified True Copy of Tax Declaration',
-           'https://www.tangubcity.gov.ph/services-citizens-charter/city-assessors-office/records-division/issuance-certified-true-copy-tax-declaration-andor-supporting-transfer-documents', ''),
-          ('source', '', 'Manolo Fortich Municipal Treasurer’s Office, citizen’s charter',
-           'https://citizenscharter.manolofortich.gov.ph/client-office/1/service-details/337', ''),
-          ('source', '', 'Legazpi City Treasurer, citizen’s charter',
-           'https://legazpi.gov.ph/wp-content/uploads/2025/02/CITY-TREASURER.pdf', ''),
-          ('source', '', 'Quezon City, Issuance of Certified True Copy and Certificate of Records',
-           'https://quezoncity.gov.ph/wp-content/uploads/2024/03/ISSUANCE-OF-CERTIFIED-TRUE-COPY-CERTIFICATE-OF-RECORDS-AND.pdf', ''),
-          ('source', '', 'Quezon City, Issuance of Real Property Tax Clearance',
-           'https://quezoncity.gov.ph/wp-content/uploads/2022/02/Issuance-of-Real-Property-Tax-Clearance.pdf', ''),
-          ('source', '', 'Naga City Treasurer’s Office, Securing Certificate of Real Property Tax Payments',
-           'https://www2.naga.gov.ph/wp-content/uploads/2022/02/CC-5E-CTO-Securing-Certificate-of-Real-Property-Tax-Payments.pdf', ''),
-          ('source', '', 'Midsayap Municipal Treasurer, Issuance of Real Property Tax Clearance',
-           'https://midsayap.gov.ph/wp-content/uploads/2024/07/MTO5-Issuance-of-Real-Property-Tax-Cl.pdf', ''),
           ('cta', 'Read: Why the Treasury Sends Amilyar Notices, and Why the Delinquency Notice Matters',
            '/blog/why-rpt-notices-matter/'),
           ('cta', 'Read the study note: Paying real property tax', '/study-notes/paying-real-property-tax/'),
