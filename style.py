@@ -1835,7 +1835,8 @@ def _dark_by_choice(css):
 
 
 CSS = _dark_by_choice(CSS)
-CSS += """
+# the sun/moon and search buttons and the search panel; the ALTOS demo pages use them too (altos_demo.py, 2026-12-04)
+TOOLS_CSS = """
 .theme-btn { flex: none; align-self: center; display: grid; place-content: center; width: 34px; height: 34px; padding: 0; margin-left: auto;
   border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .15s, color .15s; }
 .theme-btn:hover, .theme-btn:focus-visible { border-color: var(--gold-ink); color: var(--gold-ink); }
@@ -1898,6 +1899,7 @@ CSS += """
   #search-panel .sp-head { padding: 8.5px; }
 }
 """
+CSS += TOOLS_CSS
 CSS += """
 /* Figures follow the chosen mode (Butch 2026-11-27): in dark mode, white-paper charts and diagrams turn dark
    (colours flipped, then blended onto the navy page). Photos and screenshots stay as they are. */
