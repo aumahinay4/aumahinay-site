@@ -406,8 +406,8 @@ def layout(title, active, body, description=None, url=None, og_type="website", s
         t.body(
             t.header(
                 t.div(
-                    # name and tagline at the left of the top bar, as in the downloaded pattern (Butch 2026-11-23)
-                    t.a(t.span(SITE["short_name"], class_="bn"), t.span(SITE["tagline_short"], class_="bt"),
+                    # only the name at the left of the top bar, no tagline (Butch 2026-12-04)
+                    t.a(t.span(SITE["short_name"], class_="bn"),
                         href="/", class_="brand-line", aria_label=f"{SITE['short_name']}, home"),
                     top_nav(active),
                     t.button(SEARCH_ICON, type="button", id="search-btn", class_="search-btn", aria_label="Search this site", title="Search"),
