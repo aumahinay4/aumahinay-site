@@ -350,6 +350,35 @@ noscript p{max-width:560px;margin:40px auto;padding:0 16px}
  .paper{padding:14px 12px}.paper:after{font-size:24px}
 }
 @media print{.demo-bar,.top,.strip,.side,.noprint{display:none}.content{padding:0}}
+
+/* the site's search and sun/moon buttons, at the top right of every demo page (Butch 2026-12-04). Dark mode darkens the
+   words under the screen and the search panel; the demo screens keep the ALTOS colours, as the real software has them. */
+:root{--gold:#f6c453;--gold-ink:#9a6500;--navy:#12397f;--bg:#fff;--surface:#fff;--text:#0d1d3d;--muted:#50617f;--line:#dbe3f0;--blue-ink:#1a56c4}
+:root[data-theme="dark"]{--gold-ink:#f6c453;--navy:#123272;--bg:#071631;--surface:#0d2147;--text:#e8eef9;--muted:#a0b0cf;--line:#1c3566;--blue-ink:#8fbaf5;color-scheme:dark}
+html{background:#f3f6fc}html[data-theme="dark"]{background:#071631}
+#altos-demo{color-scheme:light}
+.dtools{position:absolute;top:3px;right:10px;z-index:4;display:flex;gap:6px}
+.dtools .search-btn,.dtools .theme-btn{width:28px;height:28px;margin:0;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.dtools svg{width:15px;height:15px}
+.demo-bar{padding-right:82px}
+body.signin .dtools{top:12px;right:14px}body.signin .dtools .search-btn,body.signin .dtools .theme-btn{width:30px;height:30px}
+.demotag{right:96px}
+.msg-short{display:none}
+@media(max-width:640px){.dtools{right:8px;gap:5px}.demo-bar{padding-right:70px}body.signin .dtools{right:10px}.demotag{right:84px;left:10px}
+ .msg-full{display:none}.msg-short{display:inline}}
+:root[data-theme="dark"] .story{background:#071631;color:#e8eef9}
+:root[data-theme="dark"] .story a{color:#8fbaf5}
+:root[data-theme="dark"] .story h1,:root[data-theme="dark"] .story h2,:root[data-theme="dark"] .story ol b{color:#fff}
+:root[data-theme="dark"] .story h3,:root[data-theme="dark"] .explain h2{color:#8fbaf5}
+:root[data-theme="dark"] .story .lead{color:#c9d5ec}
+:root[data-theme="dark"] .story .eyebrow{color:#c9a7ff}
+:root[data-theme="dark"] .story .crumbs{color:#a0b0cf}
+:root[data-theme="dark"] .story ol{border-left-color:#1c3566}
+:root[data-theme="dark"] .story .note{background:#0d2147;color:#c9d5ec}
+:root[data-theme="dark"] .story .more a,:root[data-theme="dark"] .story ul.scr a{border-color:#24407a}
+:root[data-theme="dark"] .story .more a:hover,:root[data-theme="dark"] .story ul.scr a:hover{background:#0d2147;border-color:#8fbaf5}
+:root[data-theme="dark"] .story ul.scr a[aria-current]{background:#f6c453;border-color:#f6c453;color:#071631}
+:root[data-theme="dark"] .screens{border-top-color:#1c3566}
 """
 
 
@@ -544,7 +573,8 @@ def screen_text(entry):
 def demo_page(entry=None):
     """One page of the demo (the sign-in page when entry is None), written without the site layout so no ads can
     appear on it."""
-    from pages import asset_url  # imported here: pages.py imports this module
+    from pages import asset_url, SEARCH_ICON, SEARCH_PANEL, THEME_BUTTON_SCRIPT, THEME_HEAD_SCRIPT, THEME_ICONS  # pages.py imports this module
+    from style import TOOLS_CSS
     route = screen_url(entry["role"], entry["page"]) if entry else DEMO_URL
     url = f"https://{SITE['domain']}{route}"
     title = screen_title(entry) if entry else HUB_TITLE
@@ -565,7 +595,8 @@ def demo_page(entry=None):
         t.head(
             t.meta(charset="utf-8"),
             t.meta(name="viewport", content="width=device-width, initial-scale=1"),
-            t.meta(name="theme-color", content="#ffffff"),
+            t.meta(name="theme-color", content="#ffffff", id="theme-color"),
+            t.script(Raw(THEME_HEAD_SCRIPT)),  # dark mode, if the reader chose it on the site
             t.title(title),
             # https://aumahinay.dev is the only address: test copies on *.pages.dev, www. and plain http jump to it
             t.script(Raw(f'if (/\\.pages\\.dev$/.test(location.hostname) || location.hostname === "www.{SITE["domain"]}" || (location.protocol === "http:" && location.hostname === "{SITE["domain"]}")) location.replace("https://{SITE["domain"]}" + location.pathname + location.search + location.hash);')),
@@ -585,14 +616,17 @@ def demo_page(entry=None):
             t.link(rel="icon", type="image/png", sizes="32x32", href=asset_url("favicon-32.png")),
             t.link(rel="apple-touch-icon", href=asset_url("apple-touch-icon.png")),
             t.script(Raw(_breadcrumb_json(entry).replace("</", "<\\/")), type="application/ld+json"),
-            t.style(Raw(CSS)),
+            t.style(Raw(TOOLS_CSS + CSS)),
         ),
         t.body(
             # the whole yellow bar (yellow again, Butch 2026-11-23) is the way out: '<- Back to home' on the left, tap it to go to the homepage (Butch 2026-11-24) (no close mark)
-            Raw('<a class="demo-bar" href="/" title="Back to home"><span class="home">&larr; Back to home</span><span><b>DEMO</b> Sample data only. Nothing is saved.</span></a>'),
+            t.div(t.button(SEARCH_ICON, type="button", id="search-btn", class_="search-btn", aria_label="Search this site", title="Search"),
+                  t.button(THEME_ICONS, type="button", id="theme-btn", class_="theme-btn", aria_label="Dark mode", aria_pressed="false",
+                           title="Light or dark mode"), class_="dtools"),
+            Raw('<a class="demo-bar" href="/" title="Back to home"><span class="home">&larr; Back to home</span><span><b>DEMO</b> <span class="msg-full">Sample data only. Nothing is saved.</span><span class="msg-short">Sample data, not saved.</span></span></a>'),
             t.div(
                 # the sign-in page, also what a visitor sees before the script runs
-                Raw('<div class="lg"><a class="demotag" href="/" title="Back to home"><span class="home">&larr; Back to home</span><b>DEMO</b> Sample data only. Nothing is saved.</a>'
+                Raw('<div class="lg"><a class="demotag" href="/" title="Back to home"><span class="home">&larr; Back to home</span><b>DEMO</b> <span class="msg-full">Sample data only. Nothing is saved.</span><span class="msg-short">Sample data, not saved.</span></a>'
                     + login_panel + '<div class="side2" id="pick"></div></div>'),
                 id="altos-demo",
             ),
@@ -605,8 +639,12 @@ def demo_page(entry=None):
                          + "window.ALTOS_PAGES = " + json.dumps({k: [u, screen_title(SCREEN[tuple(k.split("-"))])]
                                                                  for k, u in SCREEN_URLS.items()}) + ";")),
             t.script(src=asset_url("altos-demo.js")),
+            SEARCH_PANEL,
+            t.script(src=asset_url("search.js"), defer=True),
+            t.script(Raw(THEME_BUTTON_SCRIPT)),
             class_="screen" if entry else "signin",
         ),
         lang="en",
+        **{"data-theme": "light"},
     )
     return "<!doctype html>\n" + doc
