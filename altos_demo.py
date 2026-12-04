@@ -342,16 +342,20 @@ noscript p{max-width:560px;margin:40px auto;padding:0 16px}
 # enough to answer the problem of a total operations of a local treasury. So it become ALTOS 360."). Facts only from
 # Butch and from what the site already says (Why I Built ALTOS, the book); no dates he has not given.
 # Butch 2026-12-04: "That was developed early October 2026 almost every night."
+# Butch 2026-12-04 5pm: original name "Municipal Treasury Tax Collection System", started July 24, 2026; built gradually
+# after office hours and on non-office days. Butch: became ALTOS in early Oct because it was already taking in data
+# analytics, cybersecurity and the complete functions.
 def story():
     from pages import BOOK_URL, SERIES_URL  # imported here: pages.py imports this module
     from altos_guide import GUIDE_URL
     steps = [
         ("#d9a21b", "It began at the collection counter",
-         "Early October 2026. The first version covered only the collection side: the money coming into the treasury."),
+         "July 24, 2026. It started as the Municipal Treasury Tax Collection System, covering only the money "
+         "coming into the treasury."),
         ("#2563eb", "Collections alone were not enough",
          "Following the money in did not answer the problem of running a whole local treasury."),
         ("#16a34a", "It grew into ALTOS with 360° accountability",
-         "Collect, Disburse and Report in one loop, with a named officer answerable at every step."),
+         "Early October 2026. Collect, Disburse and Report in one loop, with a named officer answerable at every step."),
         ("#8b6fd6", "Both subsystems ready, tested on the developer side",
          "The Treasury Collection System and the Treasury Disbursement System, sharing one database."),
     ]
@@ -363,16 +367,21 @@ def story():
                 "once it became clear that one side could not carry the whole job.", class_="lead"),
             t.ol([t.li(t.b(title), text, style=f"--d:{colour}") for colour, title, text in steps]),
             t.h3("It started with collections"),
-            t.p("Work on ALTOS began in early October 2026 and went on almost every night. It started on the collection "
-                "side, the money coming in: official receipts, the collectors who issue them, remittances, deposits "
-                "and the daily report of collections."),
+            t.p("Work began on July 24, 2026, under the system's original name, the Municipal Treasury Tax Collection "
+                "System. It covered the collection side, the money coming in: official receipts, the collectors who "
+                "issue them, remittances, deposits and the daily report of collections."),
+            t.p("From that day on, the system was developed gradually by its author, after office hours and on days "
+                "without office work."),
             t.h3("Why collections were not enough"),
             t.p("Money that comes in also goes out, and both have to be reported. A tool that follows only the "
                 "collections cannot tell the treasurer which checks were released, how much cash is left in each fund, "
                 "or whether the disbursement reports are ready. A collection system alone could not answer the problem "
                 "of the total operations of a local treasury."),
             t.h3("From one side to 360°"),
-            t.p("So the system was widened into ALTOS, the Automated Local Treasury Operations System, built around "
+            t.p("By early October 2026 the system was already taking in data analytics and cybersecurity, and it was "
+                "designed to grow into the complete functions of a local treasury. A collection system's name no "
+                "longer fit."),
+            t.p("So in early October 2026, with work going on almost every night, the system was widened into ALTOS, the Automated Local Treasury Operations System, built around "
                 "360° accountability. It follows public money all the way around a loop of three movements: Collect, "
                 "Disburse and Report. The reports then guide the next targets and budgets, and the loop begins again. "
                 "At every step there is a named officer who answers for the money."),
