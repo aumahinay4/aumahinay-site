@@ -27,7 +27,7 @@ Drive PDF, Chapter V, Secs. 67-72; checked 2026-12-05; no province name on the s
   date of death.
 - Sec. 70: surcharge 25% of the original amount of tax due. Sec. 71: interest 2% a month "upon the unpaid amount"
   from the due date, at most 72% (36 months). Read here as the unpaid TAX (Sec. 168 of the Code adds the surcharge
-  to the base); to be confirmed by Butch.
+  to the base); Butch confirmed 2026-12-05.
 Counting the months of interest: every month or part of a month after the deadline counts as one month (Butch
 2026-12-05: confirmed, as at his office; the page says to ask the treasurer if a bill differs).
 """
