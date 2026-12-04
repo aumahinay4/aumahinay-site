@@ -318,6 +318,7 @@ body.screen:not(.signin) #altos-demo .lg{display:none}
 .screens{border-top:1px solid #e3e8f2;border-image:none}
 .screens .grps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 26px}
 .screens h3{display:flex;align-items:center;gap:8px}.screens h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--d)}
+.screens h3.share{display:block}.screens h3.share::before{content:none}
 @media(max-width:640px){.story .in{padding:32px 16px 44px}.story .lead{font-size:17px}.screens .grps{grid-template-columns:1fr}}
 noscript p{max-width:560px;margin:40px auto;padding:0 16px}
 @media(max-width:820px){
@@ -524,6 +525,16 @@ def screens_index():
             t.h2("Every working page of the demo"),
             t.p("Each officer in ALTOS has a page of their own, with its own colour and menu. Open any of them below to "
                 "go straight to that screen, with a short explanation of what it does underneath."),
+            # how much of ALTOS the demo shows (Butch 2026-12-04), counted against the full list of ALTOS functions:
+            # 16 of 71 functions, 13 of the 35 for Collect, Disburse and Report. "At least": Butch says some forms on the
+            # list were not yet confirmed, so the real share is likely higher.
+            t.h3("How much of ALTOS the demo shows", class_="share"),
+            t.p("The demo shows at least 16 of the 71 functions of ALTOS, about a quarter of the system. Counting only "
+                "the work with money itself, collecting, paying out and reporting, it shows at least 13 of 35 functions, "
+                "more than a third. That is the part an officer uses every day: the official receipt, the day's RCD, the "
+                "count and deposit, the Cash Book, the check and the Activity Log. What the demo leaves out is mostly "
+                "the setup and the less frequent work, such as user accounts, receipt series, cash advances and bank "
+                "reconciliation."),
             t.div([t.div(t.h3(name, style=f"--d:{colour}"), _screen_links(role), class_="grp")
                    for role, (_, name, colour) in ROLE_SLUGS.items()], class_="grps"),
             class_="in",
