@@ -38,7 +38,7 @@ SHORT_LINKS = [
     ("/cedula-calculator/", "/tools/cedula-calculator/"),
     ("/cedula/", "/tools/cedula-calculator/"),
     ("/demo/", "/tools/altos-demo/"),
-    ("/projects/altos-demo/", "/tools/altos-demo/"),  # its address until 2026-11-24 (demo screens like #col-issue carry over)
+    ("/projects/altos-demo/", "/tools/altos-demo/"),  # its address until 2026-11-24 (old #col-issue links still open their screen)
     ("/tutorials/civil-service-vocabulary/", "/tutorials/#english-exam-vocabulary"),  # the series' first address (renamed 2026-11-24)
     ("/tutorials/english-exam-vocabulary/", "/tutorials/#english-exam-vocabulary"),
     ("/blog/the-altos-framework-principle-1-legality-first/", "/blog/altos-framework-legality-first/"),
@@ -94,7 +94,7 @@ def _plain(fragment):
 # a question like "how is amilyar computed?" can show the exact part of the page that answers it, as a best-answer
 # card at the top of the search panel. All of it is the site's own published text; nothing is made up or sent away.
 SECTION_SKIP = {"related reading", "about the author", "practice", "laws and rules cited", "output", "the code",
-                "contact", "try it yourself", "latest posts", "browse by topic", "sources", "share this"}
+                "contact", "try it yourself", "try it in the demo", "the other officers", "latest posts", "browse by topic", "sources", "share this"}
 
 
 def _fragment_link(route, heading):
@@ -110,7 +110,8 @@ def search_sections(route, title, kind, css, main):
     for i in range(1, len(parts) - 1, 2):
         heading = _plain(parts[i])
         text = _plain(parts[i + 1])
-        if not heading or heading.lower() in SECTION_SKIP or heading == title or len(text) < 60:
+        if (not heading or heading.lower() in SECTION_SKIP or heading == title or len(text) < 60
+                or heading.lower().startswith("other pages of the")):  # the link lists under each ALTOS demo page
             continue
         hid = re.search(r'\bid="([^"]+)"', parts[i])
         url = f"{route}#{hid.group(1)}" if hid else _fragment_link(route, heading)
@@ -129,7 +130,8 @@ def search_index(site):
         title = _plain(re.search(r"<title>(.*?)</title>", html, re.S).group(1))
         title = re.split(r" [·|—] ", title)[0]
         desc = re.search(r'<meta name="description" content="([^"]*)"', html)
-        main = re.search(r"<main.*?</main>", html, re.S)
+        # the ALTOS demo pages draw their screen with JavaScript; their words are in <article id="demo-text">
+        main = re.search(r"<main.*?</main>", html, re.S) or re.search(r'<article id="demo-text".*?</article>', html, re.S)
         body = _plain(re.sub(r"<(script|style)\b.*?</\1>", " ", main.group(0) if main else "", flags=re.S))
         kind, css = search_kind(route)
         items.append({"u": route, "t": title, "d": unescape(desc.group(1)) if desc else "", "k": kind, "c": css,

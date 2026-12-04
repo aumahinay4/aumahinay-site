@@ -23,7 +23,7 @@ from vocab import MODULES, VOCAB, module_url, word_source
 from notes import NOTES, NOTES_INFO, OUTLINE, note_url
 from rpt import RPT_URL, rpt_page
 from cedula import CEDULA_URL, cedula_page
-from altos_demo import DEMO_URL, demo_page
+from altos_demo import DEMO_URL, PAGES as DEMO_PAGES, demo_page, screen_url as demo_screen
 from altos_guide import GUIDE_URL, guide_page
 import book as BOOK
 from style import CSS
@@ -509,7 +509,7 @@ def subsystem_node(sub, summary=True):
         t.p(sub["summary"]) if summary else None,
         t.div(sub["movement"], class_="forms"),
         # the whole box opens that officer's side of the demo (Butch 2026-11-20: Home as clickable as possible)
-        t.a("Open it in the demo →", href=DEMO_URL + ("#do-home" if "Disbursement" in sub["code"] else "#col-home"), class_="go stretch"),
+        t.a("Open it in the demo →", href=demo_screen("do" if "Disbursement" in sub["code"] else "col"), class_="go stretch"),
         class_="node child",
     )
 
@@ -724,11 +724,11 @@ def contact():
 
 
 # where each Home ALTOS box leads in the demo (/tools/altos-demo/#<role>-<screen>)
-MOVEMENT_DEMO = {"Collect": "#col-issue", "Disburse": "#do-prepare", "Report": "#lo-craaf"}
-FEATURE_DEMO = {"Built from the forms": "#col-issue", "Rules, not just records": "#col-issue",
-                "Deadlines that count down": "#lo-craaf", "The sealed ledger": "#sys-log",
-                "Security Center": "#sys-home", "Correction without concealment": "#sys-log",
-                "Turnover built in": "#sys-home", "Data Analytics and Insights": "#sys-dashboard"}
+MOVEMENT_DEMO = {"Collect": ("col", "issue"), "Disburse": ("do", "prepare"), "Report": ("lo", "craaf")}
+FEATURE_DEMO = {"Built from the forms": ("col", "issue"), "Rules, not just records": ("col", "issue"),
+                "Deadlines that count down": ("lo", "craaf"), "The sealed ledger": ("sys", "log"),
+                "Security Center": ("sys", "home"), "Correction without concealment": ("sys", "log"),
+                "Turnover built in": ("sys", "home"), "Data Analytics and Insights": ("sys", "dashboard")}
 
 
 def principle_url(n):
@@ -785,12 +785,12 @@ def altos_section():
         t.p("Every transaction in a local treasury belongs to one of three movements. ALTOS follows each one, with a named officer answerable at every step.", class_="muted"),
         t.div(
             [t.div(t.h3(name), t.p(desc), t.div(forms, class_="forms"),
-                   t.a("See it in the demo →", href=DEMO_URL + MOVEMENT_DEMO.get(name, ""), class_="go stretch"), class_="card")
+                   t.a("See it in the demo →", href=demo_screen(*MOVEMENT_DEMO[name]) if name in MOVEMENT_DEMO else DEMO_URL, class_="go stretch"), class_="card")
              for name, desc, forms in ALTOS["movements"]],
             class_="grid three",
         ),
         t.h2("What ALTOS does"),
-        t.div([t.div(t.h3(title), t.p(desc), t.a("See it in the demo →", href=DEMO_URL + FEATURE_DEMO.get(title, ""), class_="go stretch"), class_="card")
+        t.div([t.div(t.h3(title), t.p(desc), t.a("See it in the demo →", href=demo_screen(*FEATURE_DEMO[title]) if title in FEATURE_DEMO else DEMO_URL, class_="go stretch"), class_="card")
                for title, desc in ALTOS["features"]], class_="grid four"),
         section_head("The ALTOS Framework", "Read the series", SERIES_URL),
         t.p("Ten principles for Philippine public fiscal administration. ALTOS checks its own records against each one in a quarterly self-assessment.", class_="muted"),
@@ -816,7 +816,7 @@ def altos_section():
 BOOK_URL = "/book/"
 # Kept on the site but hidden from Google and the sitemap: the book preview is pictures and the
 # ALTOS demo is drawn by JavaScript, so Google sees almost no text (AdSense check, Butch 2026-11-20)
-NOINDEX_URLS = {DEMO_URL, "/book/glossary/"}  # book glossary repeats /glossary/ (Butch 2026-12-04, AdSense review)  # the book is text now (Butch 2026-11-23), so Google may read it
+NOINDEX_URLS = {"/book/glossary/"}  # the ALTOS demo left this list on 2026-12-04 (Butch: index every demo page)  # book glossary repeats /glossary/ (Butch 2026-12-04, AdSense review)  # the book is text now (Butch 2026-11-23), so Google may read it
 
 # The book reader: one page at a time, Previous/Next, arrow keys, and swipe on the page.
 # Saving is made harder (no download link, no right-click or long-press save, no dragging),
@@ -3024,6 +3024,8 @@ ROUTES[BOOK.AUTHOR_URL] = _full_page(lambda: book_back(BOOK.AUTHOR, BOOK.AUTHOR_
     "Who wrote 360° Accountability, and the work and study behind it."))
 ROUTES[SERIES_URL] = _full_page(series_page)
 ROUTES[DEMO_URL] = demo_page  # a whole page of its own: no site layout, so no ads on the demo
+# every working page of the demo at its own address, e.g. /tools/altos-demo/collecting-officer/ (Butch 2026-12-04)
+ROUTES.update({demo_screen(e["role"], e["page"]): (lambda e=e: demo_page(e)) for e in DEMO_PAGES})
 # one page per published lesson; scheduled lessons appear on their publish_on date
 ROUTES.update({lesson_url(x): _full_page(lambda x=x: lesson_page(x)) for x in LESSONS if lesson_is_live(x)})
 ROUTES.update({module_url(m): _full_page(lambda m=m: module_page(m)) for m in MODULES if module_is_live(m)})
