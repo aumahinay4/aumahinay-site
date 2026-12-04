@@ -2262,3 +2262,121 @@ FINANCE_POSTS += [{'title': 'Why the Treasury Sends Amilyar Notices, and Why the
           ('cta', 'Read: How to Use the RPT Calculator', '/blog/how-to-use-the-rpt-calculator/'),
           ('ask', 'Has a notice ever reached the wrong owner in your local government? I would like to hear how '
                   'the office fixed it.')]}]
+
+
+# Stand-alone Public Finance post 2 of the 8 new treasury posts (Butch 2026-12-04), moved to Saturday Dec 5, 9 pm PH (Butch 2026-12-04, after the Lost Receipt post was dropped).
+# Angle: reading the tax declaration document itself (PIN, classification, values, effectivity,
+# annotations). The computation is covered by the study note "Real property tax basics", so this post keeps
+# it to one short example and links there. PIN structure from the BLGF Manual on Real Property Appraisal and
+# Assessment Operations (2006), Chapter II, Section 1.
+FINANCE_POSTS += [{'title': 'How to Read Your Tax Declaration, Line by Line',
+ 'slug': 'how-to-read-your-tax-declaration',
+ 'category': 'finance',
+ 'date': 'December 5, 2026',
+ 'publish_on': '2026-12-05 21:00',
+ 'summary': 'The tax declaration is the paper behind every amilyar bill, and it is worth reading past your own '
+            'name. Here is what its numbers and labels mean, which errors to look for, and what the '
+            'declaration can and cannot prove.',
+ 'body': ['Your amilyar bill does not start at the treasury. It starts with a sheet of paper from the '
+          'assessor’s office: the tax declaration. The name on it decides who is billed. The values on it decide '
+          'how much. Yet it is easy to file it away after reading only one line, your own name.',
+          'That is a pity, because an error on the tax declaration repeats itself on every bill, year after year, '
+          'until someone notices.',
+          'By the end of this post, you will know what the main entries on a tax declaration mean, how the '
+          'values on it become your tax, the mistakes worth checking for, and what the declaration does not '
+          'prove.',
+          ('h', 'Where the Tax Declaration Comes From'),
+          'Under Section 202 of the Local Government Code (Republic Act No. 7160), every person who owns or '
+          'administers real property must file a sworn declaration of it with the assessor, with a description '
+          'detailed enough for the assessor to identify the property. Section 203 adds that anyone who acquires '
+          'property, or builds an improvement on it, must file within sixty days after the acquisition, or after '
+          'the improvement is completed or occupied, whichever comes earlier.',
+          'From those declarations and its own appraisal, the assessor’s office issues the tax declaration. The '
+          'forms differ in layout from one local government to another, so the labels on yours may read a little '
+          'differently. The entries below are the ones that matter.',
+          ('h', 'The Property Index Number'),
+          'The Property Index Number, or PIN, is the property’s address in the assessor’s tax maps. The Bureau of '
+          'Local Government Finance’s manual on appraisal and assessment builds it from fourteen digits, read '
+          'from left to right:',
+          ('point', 'Digits 1 to 3', 'The province, or a city or municipality within Metro Manila.'),
+          ('point', 'Digits 4 and 5', 'The municipality, in a province, or the district, in a city.'),
+          ('point', 'Digits 6 to 9', 'The barangay.'),
+          ('point', 'Digits 10 to 12', 'The section of the tax map.'),
+          ('point', 'Digits 13 and 14', 'The parcel itself.'),
+          'The manual’s own example is 020-15-0005-002-05: parcel 05 in section 002 of barangay 0005, in '
+          'municipality 15 of province 020. A building assessed separately from the land carries the land’s PIN '
+          'plus a four-digit ending, 1001 for the first building, 1002 for the second. Machinery takes 2001, 2002 '
+          'and so on.',
+          ('quote', 'Land, building and machinery can each have their own tax declaration. One property can mean '
+                    'more than one bill.'),
+          ('h', 'Owner, Location and Description'),
+          'The owner’s name is the name the treasury bills and the name its notices go to. If you bought or '
+          'inherited the property and the old name is still there, the bills and notices are still going to '
+          'someone else.',
+          'The location and description tell the assessor which parcel this is: the barangay, the lot and survey '
+          'numbers, and the area. If your tax declaration shows a title number, check it against your title. If '
+          'the area differs from the area on the title, ask the assessor why before you pay on it for another '
+          'year.',
+          ('h', 'Classification and Actual Use'),
+          'Section 215 lists the classes for assessment: residential, agricultural, commercial, industrial, '
+          'mineral, and special. Section 217 says property is classified, valued and assessed by its actual use, '
+          'whoever owns it and whoever uses it. The Code defines actual use as the purpose for which the property '
+          'is principally or predominantly used by the person in possession.',
+          'This entry matters because the class sets the assessment level. The Code allows a level of up to 50 '
+          'percent for commercial land, but only up to 20 percent for residential land. If the use of your '
+          'property has changed, the classification may need to change too.',
+          ('h', 'Market Value, Assessment Level and Assessed Value'),
+          'These three numbers are the heart of the declaration.',
+          ('point', 'Market value', 'The Code defines fair market value as the price at which a seller who is not '
+           'compelled to sell would sell, and a buyer who is not compelled to buy would buy. For land, it is the '
+           'area multiplied by the unit value in the local schedule of market values.'),
+          ('point', 'Assessment level', 'A percentage set by ordinance for each class, within the ceilings in '
+           'Section 218. For land, the ceiling is 20 percent for residential, 40 percent for agricultural, and 50 '
+           'percent for commercial and industrial.'),
+          ('point', 'Assessed value', 'The market value multiplied by the assessment level. The Code calls it '
+           'the taxable value, because the tax rate is applied to this number, not to the market value.'),
+          'A short example, with made-up figures. A residential lot has a market value of ₱500,000. At an '
+          'assessment level of 20 percent, its assessed value is ₱100,000. In a municipality in a province where '
+          'the basic tax is 1 percent and the Special Education Fund tax is another 1 percent, the yearly tax is '
+          '₱2,000. Your own rates depend on your local ordinances.',
+          ('cta', 'Read the study note: Real property tax basics', '/study-notes/real-property-tax-basics/'),
+          ('h', 'Taxable or Exempt, and the Effectivity'),
+          'The declaration shows whether the property is taxable or exempt. An exemption on the form should match '
+          'a reason in the law. If yours says exempt and you are not sure why, ask.',
+          'It also shows when the assessment takes effect. Under Section 221, an assessment or reassessment made '
+          'after January 1 takes effect on January 1 of the following year. A reassessment for a cause such as '
+          'partial or total destruction, or a major change in actual use, takes effect at the start of the next '
+          'quarter.',
+          ('h', 'Annotations and the Previous Declaration'),
+          'According to the BLGF manual, the assessor issues tax declarations for transactions such as transfers '
+          'of ownership and subdivisions of land. If your declaration shows the number of an earlier one that it '
+          'cancels, that number lets you trace the property’s history back, one declaration at a time.',
+          'The assessor also annotates the tax declaration with any encumbrance or adverse claim over the '
+          'property, according to the BLGF manual. Read the annotation space before you buy, lend against or '
+          'inherit a property.',
+          ('h', 'What the Tax Declaration Does Not Prove'),
+          'A tax declaration is a record for taxation. The BLGF manual says that ownership of real estate is '
+          'evidenced by a certificate of title or a free patent, and by a tax declaration only in the absence of '
+          'a certificate of title. A declaration in your name is not a substitute for a title.',
+          'It also does not show that the tax is paid. Payment is shown by your official receipts, or by a '
+          'statement of account or certificate from the treasury.',
+          ('h', 'If Something Is Wrong'),
+          'For a wrong name or address, or a sale that was never recorded, go to the assessor’s office with the '
+          'supporting documents. For a transfer, Quezon City’s assessor, for example, asks for a certified copy '
+          'of the new title, the deed of conveyance, the transfer tax receipt and the BIR certificate authorizing '
+          'registration.',
+          'For a value or classification you disagree with, Section 226 lets an owner or a person with legal '
+          'interest in the property appeal to the Local Board of Assessment Appeals of the province or city, '
+          'counting from the date the written notice of assessment was received. Under Section 223, the assessor '
+          'must give that notice within thirty days of a new or revised assessment. Read your notice as soon as '
+          'it arrives.',
+          ('h', 'Try It Yourself'),
+          'Take your latest tax declaration and your title side by side. Check five things: the owner’s name, '
+          'the lot number, the area, the classification against how the property is really used, and the year '
+          'the assessment took effect. Then find the PIN and read it digit by digit. You will know your '
+          'property’s place on the tax map better than most owners do.',
+          ('cta', 'Read: Why the Treasury Sends Amilyar Notices, and Why the Delinquency Notice Matters',
+           '/blog/why-rpt-notices-matter/'),
+          ('cta', 'Read: How to Use the RPT Calculator', '/blog/how-to-use-the-rpt-calculator/'),
+          ('ask', 'Have you ever found a mistake on a tax declaration? I would like to hear what it was and how it '
+                  'was corrected.')]}]
