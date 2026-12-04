@@ -2956,6 +2956,8 @@ def faq_link_title(href):
     """Title for a FAQ 'Read more' link, or None when the page is scheduled (no links to unpublished pages)."""
     if href == RPT_URL:
         return "Real Property Tax Calculator (free tool)"
+    if href == CEDULA_URL:
+        return "Community Tax (Cedula) Calculator (free tool)"
     return page_title(href)
 
 

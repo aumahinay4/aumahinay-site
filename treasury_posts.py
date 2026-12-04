@@ -6489,6 +6489,7 @@ TREASURY_POSTS = [
             "or ₱305. My study note on the community tax covers the full rules, including "
             "corporations, exemptions and the deadlines for people who turn 18 during the year.",
             ("cta", "Read the study note: Community tax (cedula)", "/study-notes/community-tax-cedula/"),
+            ("cta", "Try the Community Tax (Cedula) Calculator", "/tools/cedula-calculator/"),
             ("h", "Why the Clerk Asks About Your Income"),
             "Like Spain’s cédula personal, today’s community tax still grows with what a person "
             "earns or owns. That is the reason for the question at the window. The amount is "

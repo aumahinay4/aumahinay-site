@@ -68,7 +68,7 @@ FAQ = [
              "A corporation pays ₱500, plus ₱2 for every ₱5,000 of real property and of gross receipts, up to "
              "₱10,000 more. The tax is due by the last day of February; after that, interest of 24% a year applies.",
         "law": "Sections 157, 158 and 161",
-        "links": [NOTE + "community-tax-cedula/", "/blog/the-cedula-explained/"],
+        "links": [NOTE + "community-tax-cedula/", "/tools/cedula-calculator/", "/blog/the-cedula-explained/"],
         "terms": ["Community tax"],
     },
     {
