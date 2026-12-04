@@ -342,6 +342,13 @@ def transfer_page():
                      "provincial code, the tax may be paid to the provincial or the municipal treasurer."),
                 class_="plain-list rpt-notes",
             ),
+            t.h2("Before you go to the treasury"),
+            t.p("Every treasurer's office publishes a citizen's charter that lists, service by service, the documents "
+                "it asks for, the steps, the fees and how long each step takes. Look for the service for paying the "
+                "transfer tax and bring everything on that list. The built-in provincial code says so too: taxpayers "
+                "submit the documents the provincial treasurer's citizen's charter requires, and the office may ask "
+                "for a copy of the BIR's Certificate Authorizing Registration (CAR) to check the transfer. If the "
+                "BIR papers are not ready yet, ask the office before the 60 days run out rather than after."),
             t.h2("Worked examples"),
             _example("1. A house and lot sold below its market value",
                      "Municipality, built-in provincial rates (0.50%). Sale for ₱850,000. Fair market value: land ₱600,000, "
