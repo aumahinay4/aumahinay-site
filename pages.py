@@ -23,6 +23,7 @@ from vocab import MODULES, VOCAB, module_url, word_source
 from notes import NOTES, NOTES_INFO, OUTLINE, note_url
 from rpt import RPT_URL, rpt_page
 from cedula import CEDULA_URL, cedula_page
+from transfer import TRANSFER_URL, transfer_page
 from altos_demo import DEMO_URL, PAGES as DEMO_PAGES, demo_page, screen_url as demo_screen
 from altos_guide import GUIDE_URL, guide_page
 import book as BOOK
@@ -136,7 +137,7 @@ CLOSE_ICON = Raw('<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><p
 def page_label(active):
     """The small orange label beside the phone menu button."""
     labels = {"/": "Public finance & civic tech", "/blog/": "Blog", "/tutorials/": "Tutorials", "/study-notes/": "Study Notes",
-              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools", CEDULA_URL: "Free Tools", GUIDE_URL: "Free Tools",
+              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools", CEDULA_URL: "Free Tools", TRANSFER_URL: "Free Tools", GUIDE_URL: "Free Tools",
               "/privacy/": "Privacy Policy", "/terms/": "Terms of Use", "/disclaimer/": "Disclaimer"}
     return labels.get(active, "Menu")
 
@@ -167,7 +168,7 @@ def top_items():
     books = [("/study-notes/", "Study Notes")] if live_notes() else []
     books.append((BOOK_URL, "The ALTOS Book"))
     return [("/", "Home"), (START_URL, "Start Here"),
-            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (CEDULA_URL, "Community Tax (Cedula) Calculator"), (DEMO_URL, "ALTOS Browser Demo"), (GUIDE_URL, "ALTOS Demo Guide")]),
+            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (CEDULA_URL, "Community Tax (Cedula) Calculator"), (TRANSFER_URL, "Transfer Tax Calculator"), (DEMO_URL, "ALTOS Browser Demo"), (GUIDE_URL, "ALTOS Demo Guide")]),
             ("/tutorials/", "Tutorials"),
             ("Notes & Book", books) if len(books) > 1 else (BOOK_URL, "Book"),
             ("/blog/", "Blog"), ("/about/", "About"), ("/contact/", "Contact")]
@@ -624,8 +625,9 @@ def home():
                     ("Free tools", "Tax Calculators",
                      "Work out the real property tax and the Special Education Fund on any assessed value, or the "
                      "community tax (cedula) of a person or a corporation, with the discount or interest, and see "
-                     "how the money is shared.",
-                     [("Real Property Tax Calculator →", RPT_URL), ("Community Tax (Cedula) Calculator →", CEDULA_URL)]),
+                     "how the money is shared, or the transfer tax when land is sold, donated or inherited.",
+                     [("Real Property Tax Calculator →", RPT_URL), ("Community Tax (Cedula) Calculator →", CEDULA_URL),
+                      ("Transfer Tax Calculator →", TRANSFER_URL)]),
                     ("Learn and practice", "Study Notes and Tutorials",
                      "Local treasury work in plain words, each note with a short quiz, plus beginner-friendly "
                      "Python lessons" + ("." if VOCAB_HELD else " and English vocabulary for exams."),
@@ -2958,6 +2960,8 @@ def faq_link_title(href):
         return "Real Property Tax Calculator (free tool)"
     if href == CEDULA_URL:
         return "Community Tax (Cedula) Calculator (free tool)"
+    if href == TRANSFER_URL:
+        return "Transfer Tax Calculator (free tool)"
     return page_title(href)
 
 
@@ -3005,7 +3009,7 @@ def faq_page():
     )
 
 
-PARTS = {"/": home, START_URL: start_here, GLOSSARY_URL: treasury_glossary, FAQ_URL: faq_page, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page, CEDULA_URL: cedula_page, GUIDE_URL: guide_page}
+PARTS = {"/": home, START_URL: start_here, GLOSSARY_URL: treasury_glossary, FAQ_URL: faq_page, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page, CEDULA_URL: cedula_page, TRANSFER_URL: transfer_page, GUIDE_URL: guide_page}
 
 
 def _full_page(build):
