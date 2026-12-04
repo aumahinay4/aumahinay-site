@@ -2311,12 +2311,12 @@ FINANCE_POSTS += [{'title': 'Lost Your Official Receipt? How the Treasury Can St
           'the previous year. Manolo Fortich in Bukidnon asks for the latest real property tax official receipt '
           'and the tax declaration. Each local government sets its own list, so check the charter posted at your '
           'own treasury.',
-          'The reason is practical. Your last receipt shows the tax declaration number of the property and the '
-          'years already paid. With it, the staff can find your account at once and start the computation from '
-          'the right year. Without it, they must first search for the property and confirm what was paid before.',
+          'The reason is practical. Your last receipt is a ready record of the last payment on the property. With '
+          'it, the staff can find your account at once and start the computation from the right year. Without '
+          'it, they must first search for the property and confirm what was paid before.',
           ('h', 'Your Receipt Is Not the Only Record'),
-          'An official receipt is an accountable form. Each one carries a serial number, and the treasurer must '
-          'account for every number, used, cancelled or still blank. When a receipt is issued, the collection is '
+          'An official receipt is an accountable form. Each one carries a serial number, and every number must be '
+          'accounted for, whether used, cancelled or still blank. When a receipt is issued, the collection is '
           'also listed by serial number in the collector’s Report of Collections and Deposits.',
           ('quote', 'Losing your copy of the receipt does not erase the payment. It only makes the payment slower '
                     'to find.'),
@@ -2329,25 +2329,26 @@ FINANCE_POSTS += [{'title': 'Lost Your Official Receipt? How the Treasury Can St
           'Here is what four local governments list in their own citizen’s charters.',
           ('point', 'A statement of account',
            'Legazpi City lists the issuance of a realty tax billing or statement of account, with no fee and about '
-           'ten minutes of processing. It shows what is due on a property, which also tells you which years are '
-           'already settled.'),
+           'ten minutes of processing. Its charter says it is issued to people who want to update their realty tax '
+           'delinquencies, so it is a good first step when you are unsure whether a year was paid.'),
           ('point', 'A certified true copy of the receipt',
-           'Quezon City issues certified true copies of receipts for business and transfer taxes at ₱50 per copy, '
-           'with an added ₱20 verification fee when you have no copy of the receipt to present. Ask whether your '
-           'treasury offers the same for real property tax.'),
+           'Quezon City’s charter for business and transfer taxes says its records include the triplicate copies '
+           'of the official receipts the City Treasurer’s Office issues. It issues certified true copies at ₱50 '
+           'per copy, with an added ₱20 verification fee when you have no copy of the receipt to present. Ask '
+           'whether your treasury offers the same for real property tax.'),
           ('point', 'A certificate of real property tax payments',
            'Naga City issues a certificate that proves the tax on a property has been paid and updated, which some '
            'transactions require, such as a building permit. Its charter lists a ₱50 certification fee and a ₱75 '
            'research fee per tax declaration, with the latest tax declaration and a community tax certificate '
            'among the requirements.'),
           ('point', 'A real property tax clearance',
-           'Quezon City issues a clearance as proof of complete payment, for a bank, a lending company or personal '
+           'Quezon City issues a clearance as proof of complete payment, for a lending company, a bank or personal '
            'use, at ₱50 per tax declaration. Midsayap in Cotabato charges ₱50 plus ₱30 for the documentary stamp. '
            'A clearance says the account is fully paid, so it may not help if an older year is still open.'),
           ('h', 'Help the Counter Find Your Payment'),
           'Bring whatever you have. Each item below narrows the search.',
-          ('point', 'The tax declaration', 'The latest copy, or at least its number. If you have none, the '
-           'assessor’s office can issue a certified copy.'),
+          ('point', 'The tax declaration', 'The latest copy, or at least its number. If you have none, ask the '
+           'assessor’s office for a certified true copy. Tangub City’s assessor, for one, lists this service.'),
           ('point', 'The name on the tax declaration', 'It may still be a parent’s or a previous owner’s name, '
            'and that is the name the office will search.'),
           ('point', 'The year and the month you paid', 'Even a rough date helps the staff find the right report '
@@ -2387,6 +2388,8 @@ FINANCE_POSTS += [{'title': 'Lost Your Official Receipt? How the Treasury Can St
            'https://lawphil.net/statutes/repacts/ra1991/ra_7160_1991.html', ''),
           ('source', '', 'Tangub City Treasurer’s Office, citizen’s charter: Receipt of payment of real property taxes',
            'https://www.tangubcity.gov.ph/services-citizens-charter/city-treasurers-office/receipt-payment-real-property-taxes', ''),
+          ('source', '', 'Tangub City Assessor’s Office, Issuance of Certified True Copy of Tax Declaration',
+           'https://www.tangubcity.gov.ph/services-citizens-charter/city-assessors-office/records-division/issuance-certified-true-copy-tax-declaration-andor-supporting-transfer-documents', ''),
           ('source', '', 'Manolo Fortich Municipal Treasurer’s Office, citizen’s charter',
            'https://citizenscharter.manolofortich.gov.ph/client-office/1/service-details/337', ''),
           ('source', '', 'Legazpi City Treasurer, citizen’s charter',
