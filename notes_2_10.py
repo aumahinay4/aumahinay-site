@@ -602,6 +602,7 @@ NOTES_2_TO_10 = [
         "sources": [
             "Republic Act No. 7160, Local Government Code of 1991, Sections 156 to 164",
         ],
+        "link": ("Try the numbers yourself:", "Community Tax (Cedula) calculator", "/tools/cedula-calculator/"),
     },
     # ------------------------------------------------------------------ Note 6
     {
