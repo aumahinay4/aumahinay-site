@@ -17,6 +17,17 @@ Republic Act No. 7160 (Local Government Code of 1991), checked word for word aga
 - Sec. 168: the sanggunian may impose a surcharge of up to 25% on a tax not paid on time, and interest of up to 2% a
   month on the unpaid tax including the surcharge, for no more than 36 months. The local revenue code sets the
   actual rates, so both are fields on the page, filled in with these ceilings.
+Built-in provincial rates (the same provincial revenue code of 2022 the RPT Calculator's built-in rates use,
+Drive PDF, Chapter V, Secs. 67-72; checked 2026-12-05; no province name on the site, as in PR #278):
+- Sec. 67: 50% of 1% of the consideration or the fair market value, whichever is higher; the fair market value is
+  the one in the prevailing schedule of fair market values enacted by the Sangguniang Panlalawigan.
+- Sec. 68: exempt: R.A. 6657 transfers; socialized housing projects under R.A. 7279 by accredited private entities
+  and individuals.
+- Sec. 69: paid to the Provincial/Municipal Treasurer within 60 days from the deed; a Deed of Adjudication from the
+  date of death.
+- Sec. 70: surcharge 25% of the original amount of tax due. Sec. 71: interest 2% a month "upon the unpaid amount"
+  from the due date, at most 72% (36 months). Read here as the unpaid TAX (Sec. 168 of the Code adds the surcharge
+  to the base); to be confirmed by Butch.
 Counting the months of interest: every month or part of a month after the deadline counts as one month (an
 assumption shown on the page; revenue codes say how their own office counts).
 """
@@ -27,6 +38,7 @@ KINDS = {
     "barter": "Exchange (barter)",
     "inheritance": "Inheritance (transfer after a death)",
     "carp": "Agrarian reform transfer (R.A. 6657)",
+    "housing": "Socialized housing project (R.A. 7279)",
 }
 PAYER = {
     "sale": "the seller",
@@ -34,16 +46,19 @@ PAYER = {
     "barter": "the transferor",
     "inheritance": "the executor or administrator of the estate",
     "carp": "nobody: the transfer is exempt",
+    "housing": "the seller or transferor",
 }
-CEILING = {"province": 5000, "city": 7500}   # 0.50% and 0.75%, in ten-thousandths of a percent
-WHERE = {"province": "Province (land in a municipality)", "city": "City"}
+PRICED = ("sale", "barter", "housing")   # transfers with a price or value received
+CEILING = {"builtin": 5000, "province": 5000, "city": 7500}   # 0.50% and 0.75%, in ten-thousandths of a percent
+WHERE = {"builtin": "Municipality, built-in provincial rates", "province": "Municipality, your province's rates",
+         "city": "City"}
 DAYS_TO_PAY = 60
 MAX_MONTHS = 36
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
           "November", "December"]
 
 # what the page opens with: amounts and dates empty, rates at the ceilings of the Code
-DEFAULTS = {"where": "province", "rate": "0.5", "kind": "sale", "price": "", "land": "", "bldg": "",
+DEFAULTS = {"where": "builtin", "rate": "0.5", "kind": "sale", "price": "", "land": "", "bldg": "",
             "start": "", "paydate": "", "surcharge": "25", "interest": "2"}
 
 
@@ -166,10 +181,10 @@ def rate_text(units):
 
 
 def compute(d):
-    where = d.get("where") if d.get("where") in CEILING else "province"
+    where = d.get("where") if d.get("where") in CEILING else "builtin"
     kind = d.get("kind") if d.get("kind") in KINDS else "sale"
     r = {"where": where, "kind": kind, "ceiling": CEILING[where]}
-    r["price"] = centavos(d.get("price")) if kind in ("sale", "barter") else 0
+    r["price"] = centavos(d.get("price")) if kind in PRICED else 0
     r["land"] = centavos(d.get("land"))
     r["bldg"] = centavos(d.get("bldg"))
     r["fmv"] = r["land"] + r["bldg"]
@@ -177,7 +192,8 @@ def compute(d):
     r["on"] = "price" if r["price"] and r["price"] >= r["fmv"] else ("fmv" if r["fmv"] else "")
     r["rate"] = pct_units(d.get("rate"))
     r["over"] = r["rate"] > r["ceiling"]
-    r["exempt"] = kind == "carp"
+    r["exempt"] = kind == "carp" or (kind == "housing" and where == "builtin")
+    r["on_tax"] = where == "builtin"  # built-in code Sec. 71: interest on the unpaid tax; RA 7160 Sec. 168: tax + surcharge
     r["tax"] = 0 if r["exempt"] else part(r["base"], r["rate"])
     start, paid = parse_date(d.get("start")), parse_date(d.get("paydate"))
     r["start"], r["paid"] = start, paid
@@ -190,7 +206,8 @@ def compute(d):
     r["s_rate"] = pct_units(d.get("surcharge"))
     r["i_rate"] = pct_units(d.get("interest"))
     r["surcharge"] = part(r["tax"], r["s_rate"]) if r["late"] else 0
-    r["interest"] = part(r["tax"] + r["surcharge"], r["i_rate"] * months) if r["late"] else 0
+    i_base = r["tax"] if r["on_tax"] else r["tax"] + r["surcharge"]
+    r["interest"] = part(i_base, r["i_rate"] * months) if r["late"] else 0
     r["i_months"] = months if r["late"] else 0
     r["total"] = r["tax"] + r["surcharge"] + r["interest"]
     return r
@@ -201,11 +218,11 @@ def view(d):
     r = compute(d)
     kind = r["kind"]
     text, hidden = {}, {}
-    hidden["price-field"] = kind not in ("sale", "barter")
+    hidden["price-field"] = kind not in PRICED
     hidden["late-fields"] = not r["late"]
     hidden["r-sur-row"] = not r["late"]
     hidden["r-int-row"] = not r["late"]
-    text["price-label"] = "Price in the deed (₱)" if kind == "sale" else "Value of what was received in exchange (₱)"
+    text["price-label"] = "Price in the deed (₱)" if kind != "barter" else "Value of what was received in exchange (₱)"
     text["start-label"] = "Date of the decedent's death" if kind == "inheritance" else "Date the deed was signed"
     text["r-what"] = KINDS[kind] + " · " + WHERE[r["where"]] + " · rate " + rate_text(r["rate"])
     text["r-tax"] = peso(r["tax"])
@@ -213,7 +230,7 @@ def view(d):
     text["r-sur-label"] = "Surcharge (" + rate_text(r["s_rate"]) + " of the tax)"
     text["r-sur"] = peso(r["surcharge"])
     text["r-int-label"] = ("Interest (" + rate_text(r["i_rate"]) + " a month × " + str(r["i_months"]) + " month"
-                           + ("" if r["i_months"] == 1 else "s") + ")")
+                           + ("" if r["i_months"] == 1 else "s") + (", on the tax)" if r["on_tax"] else ", on tax and surcharge)"))
     text["r-int"] = peso(r["interest"])
     text["r-total"] = peso(r["total"])
     text["r-due"] = peso(r["total"])
@@ -223,8 +240,16 @@ def view(d):
         text["r-deadline"] = "Type the date " + ("of death" if kind == "inheritance" else "the deed was signed") + " to see the deadline."
     text["r-payer"] = "Who must pay under the law: " + PAYER[kind] + "."
     notes = []
-    if r["exempt"]:
+    if r["exempt"] and kind == "carp":
         notes.append("Transfers under the Comprehensive Agrarian Reform Law (R.A. 6657) are exempt from this tax (Sec. 135).")
+    elif r["exempt"]:
+        notes.append("The built-in provincial code exempts socialized housing projects under R.A. 7279 by accredited "
+                     "private developers and individuals.")
+    if kind == "housing" and not r["exempt"]:
+        notes.append("The built-in provincial code exempts socialized housing projects, but the Local Government Code "
+                     "does not. Check whether your province's or city's revenue code does.")
+    if r["exempt"]:
+        pass
     elif not r["base"]:
         notes.append("Type " + ("" if hidden["price-field"] else "the price and ") + "the fair market value from the tax "
                      "declaration to work out the tax.")
@@ -247,7 +272,7 @@ def view(d):
     text["r-note"] = " ".join(notes)
     rows = ""
     if not hidden["price-field"]:
-        rows += _row("Price in the deed" if kind == "sale" else "Value received in exchange", r["price"], r["on"] == "price")
+        rows += _row("Price in the deed" if kind != "barter" else "Value received in exchange", r["price"], r["on"] == "price")
     rows += _row("Fair market value, land", r["land"], False)
     rows += _row("Fair market value, buildings and improvements", r["bldg"], False)
     rows += _row("Fair market value, total", r["fmv"], r["on"] == "fmv")

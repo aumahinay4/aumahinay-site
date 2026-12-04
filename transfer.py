@@ -61,7 +61,12 @@ def calc(*args):
 
 
 def where_changed(e):
-    el("rate").value = "0.75" if picked("where") == "city" else "0.5"
+    w = picked("where")
+    el("rate").value = "0.75" if w == "city" else "0.5"
+    el("surcharge").value = "25"
+    el("interest").value = "2"
+    for k in ("rate", "surcharge", "interest"):
+        el(k).readOnly = w == "builtin"
     calc()
 
 
@@ -77,7 +82,7 @@ def reset(*args):
         el(k).value = DEFAULTS[k]
     doc.querySelector('input[name="where"][value="' + DEFAULTS["where"] + '"]').checked = True
     el("paydate").value = today()
-    calc()
+    where_changed(None)
 
 
 form = el("transfer")
@@ -121,9 +126,9 @@ def _field(label, control, hint=None, row_id=None, hidden=False, label_id=None):
                  class_="field", id=row_id, hidden=hidden)
 
 
-def _num(id_, value="", placeholder=None, step="any"):
+def _num(id_, value="", placeholder=None, step="any", readonly=False):
     return t.input(type="number", id=id_, name=id_, value=value, step=step, min="0", inputmode="decimal",
-                   placeholder=placeholder)
+                   placeholder=placeholder, readonly=readonly or None)
 
 
 def _radio(name, value, label, checked=False):
@@ -152,7 +157,8 @@ def _faq():
          "applies its own revenue code to your case."),
         ("Can a province or city charge less than the rate the calculator fills in?",
          "Yes. The Code sets the most a province (0.50%) or a city (0.75%) may charge. The actual rate is whatever the "
-         "revenue code passed by its sanggunian says, and it may be lower. Type that rate in step 1."),
+         "revenue code passed by its sanggunian says, and it may be lower. Pick \"your province's own rates\" or "
+         "\"City\" in step 1 and type that rate."),
         ("We will register the deed next year. Can we wait to pay until then?",
          "Waiting does not stop the 60-day clock, which runs from the signing of the deed. The Register of Deeds also "
          "asks for proof that this tax was paid before it registers the deed (Sec. 135), so paying early saves both "
@@ -160,10 +166,17 @@ def _faq():
         ("Is land given under agrarian reform taxed?",
          "No. A sale, transfer or other disposition of real property under the Comprehensive Agrarian Reform Law "
          "(R.A. No. 6657) is exempt from this tax (Sec. 135). Pick that type of transfer and the calculator shows zero."),
+        ("Are socialized housing projects taxed?",
+         "The Local Government Code does not exempt them, but the built-in provincial code does: socialized housing "
+         "projects under R.A. No. 7279 by private developers and individuals accredited by the Department of Human "
+         "Settlements and Urban Development or its key shelter agencies. With the built-in provincial rates, pick that "
+         "type of transfer and the calculator shows zero. Elsewhere, check your own revenue code."),
         ("Why does my bill differ from the calculator?",
          "Usually because your province or city uses a lower rate, a different surcharge or interest rate, or a "
          "different way of counting the months late; or because the assessor's records show a different fair market "
-         "value from the copy of the tax declaration you used. Ask the treasurer's office to show you how its figure was "
+         "value from the copy of the tax declaration you used. With the built-in provincial rates, the calculator "
+         "charges interest on the tax alone, as that code's interest section reads, while the Local Government Code "
+         "allows interest on the tax and the surcharge together. Ask the treasurer's office to show you how its figure was "
          "computed."),
     ]
     out = [t.h2("Questions people ask")]
@@ -211,11 +224,14 @@ def transfer_page():
             t.form(
                 t.fieldset(
                     t.legend("1. Where is the property?"),
-                    t.div(_radio("where", "province", "In a municipality (the province levies the tax)", True),
-                          _radio("where", "city", "In a city"), class_="choices"),
-                    _field("Transfer tax rate (% of the tax base)", _num("rate", DEFAULTS["rate"], step="0.01"),
-                           "Filled in with the most the law allows: 0.50% for a province, 0.75% for a city. If your "
-                           "province's or city's revenue code sets a lower rate, type it here."),
+                    t.div(_radio("where", "builtin", "Municipality, built-in provincial rates", True),
+                          _radio("where", "province", "Municipality, your province's own rates"),
+                          _radio("where", "city", "City"), class_="choices"),
+                    _field("Transfer tax rate (% of the tax base)", _num("rate", DEFAULTS["rate"], step="0.01", readonly=True),
+                           "Built-in provincial rates: 0.50%, a 25% surcharge and 2% a month interest on the tax, as in "
+                           "the same provincial revenue code the RPT Calculator uses. With your own rates, the fields "
+                           "start at the most the law allows (0.50% for a province, 0.75% for a city); type your "
+                           "revenue code's rates if they are lower."),
                 ),
                 t.fieldset(
                     t.legend("2. How is ownership changing hands?"),
@@ -235,10 +251,10 @@ def transfer_page():
                            "The 60 days start on this date.", label_id="start-label"),
                     _field("Date you will pay", t.input(type="date", id="paydate", name="paydate")),
                     t.div(
-                        _field("Surcharge (% of the tax)", _num("surcharge", DEFAULTS["surcharge"])),
-                        _field("Interest (% a month)", _num("interest", DEFAULTS["interest"])),
-                        t.p("Filled in with the most the law allows (Sec. 168). Your revenue code may set lower rates.",
-                            class_="hint block-hint"),
+                        _field("Surcharge (% of the tax)", _num("surcharge", DEFAULTS["surcharge"], readonly=True)),
+                        _field("Interest (% a month)", _num("interest", DEFAULTS["interest"], readonly=True)),
+                        t.p("Built-in provincial rates: fixed. With your own rates, these start at the most the law "
+                            "allows (Sec. 168); your revenue code may set lower rates.", class_="hint block-hint"),
                         id="late-fields", hidden=hid["late-fields"],
                     ),
                 ),
@@ -296,12 +312,15 @@ def transfer_page():
                      "fair market value is used (Sec. 135)."),
                 t.li(t.b("The rate. "), "The tax is the base times the rate. A province may charge up to 0.50% (50% of 1%); "
                      "a city may charge up to 50% more, or 0.75% (Sec. 151). The calculator fills in the ceiling, and "
-                     "warns you if the rate you type is above it. Amounts are rounded to the centavo."),
+                     "warns you if the rate you type is above it. The built-in provincial rates use 0.50%. Amounts are rounded "
+                     "to the centavo."),
                 t.li(t.b("The deadline. "), "The tax is due within 60 days from the date the deed was signed or, for a "
                      "transfer by death, from the date of death (Sec. 135). The calculator counts the 60 days for you."),
                 t.li(t.b("Paying late. "), "If the date you will pay is after the deadline, the calculator adds a "
-                     "surcharge on the tax, then interest each month on the tax and the surcharge together. The law "
-                     "allows up to 25% and 2% a month, and stops the interest at 36 months (Sec. 168). The calculator counts "
+                     "surcharge on the tax, then interest each month. The law allows a surcharge of up to 25% and "
+                     "interest of up to 2% a month on the tax and the surcharge together, and stops the interest at 36 "
+                     "months (Sec. 168). The built-in provincial rates charge the full 25% and 2% a month, but the "
+                     "interest is on the unpaid tax only, up to 72%. The calculator counts "
                      "each month or part of a month after the deadline as one month. Your revenue code says how your "
                      "office counts it, so ask the treasurer if your bill differs."),
                 class_="rpt-steps",
@@ -311,18 +330,21 @@ def transfer_page():
                 t.li(t.b("Fair market value. "), "On the tax declaration of the property, issued by the assessor. The "
                      "land has its own tax declaration, and so does each house or building on it. Use the market value, "
                      "not the assessed value: the assessed value is only a percentage of the market value, set by the "
-                     "assessment level (Sec. 218), so using it would make the tax look much smaller than it is."),
+                     "assessment level (Sec. 218), so using it would make the tax look much smaller than it is. The "
+                     "built-in provincial code says the fair market value is the one in the schedule of fair market "
+                     "values enacted by the provincial board, which is what the tax declaration shows."),
                 t.li(t.b("Price. "), "The total consideration written in the deed of sale. If the buyer pays in "
                      "installments, it is still the full price that counts, not what has been paid so far."),
                 t.li(t.b("Date. "), "The date the deed was signed, shown in the deed. For an inheritance, the date on the "
                      "death certificate."),
                 t.li(t.b("Rate. "), "In the revenue code of the province (for land in a municipality) or of the city. The "
-                     "treasurer's office can tell you the current rate, surcharge and interest."),
+                     "treasurer's office can tell you the current rate, surcharge and interest. Under the built-in "
+                     "provincial code, the tax may be paid to the provincial or the municipal treasurer."),
                 class_="plain-list rpt-notes",
             ),
             t.h2("Worked examples"),
             _example("1. A house and lot sold below its market value",
-                     "Property in a municipality, rate 0.50%. Sale for ₱850,000. Fair market value: land ₱600,000, "
+                     "Municipality, built-in provincial rates (0.50%). Sale for ₱850,000. Fair market value: land ₱600,000, "
                      "house ₱450,000.",
                      ["Fair market value of land and house together: ₱1,050,000, higher than the ₱850,000 price.",
                       "Tax: 0.50% × ₱1,050,000 = ₱5,250. Leaving out the house would have shown only ₱4,250."],
@@ -334,13 +356,15 @@ def transfer_page():
                       "Tax: 0.60% × ₱2,400,000 = ₱14,400. At the 0.75% ceiling it would be ₱18,000."],
                      "₱14,400.00."),
             _example("3. An inheritance paid late",
-                     "Inheritance, property in a municipality, rate 0.50%. Fair market value ₱800,000. Date of death "
-                     "March 10, 2026. Paid August 20, 2026. Surcharge 25%, interest 2% a month.",
+                     "Inheritance, municipality, built-in provincial rates. Fair market value ₱800,000. Date of death "
+                     "March 10, 2026. Paid August 20, 2026.",
                      ["Deadline: May 9, 2026, 60 days after the death. August 20 is three months and 11 days later, "
                       "so 4 months of interest.",
                       "Tax: 0.50% × ₱800,000 = ₱4,000. Surcharge: 25% × ₱4,000 = ₱1,000.",
-                      "Interest: 2% × 4 months × ₱5,000 = ₱400."],
-                     "₱4,000 + ₱1,000 + ₱400 = ₱5,400.00. Paid by May 9, it would have been ₱4,000."),
+                      "Interest: 2% × 4 months × ₱4,000 = ₱320, on the tax alone.",
+                      "Under a revenue code that charges interest on the tax and the surcharge, as the Local Government "
+                      "Code allows, the interest would be ₱400 and the total ₱5,400."],
+                     "₱4,000 + ₱1,000 + ₱320 = ₱5,320.00. Paid by May 9, it would have been ₱4,000."),
             t.h2("Common mistakes"),
             t.ul(
                 t.li(t.b("Using the assessed value. "), "It is the smaller number on the tax declaration. The law uses "
