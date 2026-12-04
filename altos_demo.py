@@ -417,6 +417,10 @@ def story():
                 "data, so anyone can walk through a day in a local treasury without touching real records. Before any "
                 "office could use ALTOS for real work, a written agreement would have to come first, since building "
                 "software is not part of its developer's official duties."),
+            t.p("ALTOS is meant for every local treasury. Besides the original ALTOS there is ALTOS Flex, which "
+                "can hold all the functions of a higher-level local government, such as a city or a province. ALTOS "
+                "Flex is also tested on the developer side only. This demo uses the original ALTOS to keep the walk-"
+                "through simple."),
             t.p("The thinking behind the system is written up in the book 360° Accountability and in the ALTOS "
                 "Framework, ten principles that ALTOS checks its own records against."),
             t.div(
