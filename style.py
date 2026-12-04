@@ -2090,7 +2090,7 @@ CSS += """
 """
 CSS += """
 /* Smaller name, no tagline, in the top bar on all screens (Butch 2026-12-04) */
-.brand-line .bn { font-size: 1rem; }
+.brand-line .bn { font-size: 1.09rem; }  /* 9% bigger (Butch 2026-12-04 10pm) */
 @media (min-width: 1025px) {
   header.site .wrap { min-height: 64px; }
   header.site .top-nav a, header.site .drop-btn { padding-bottom: 0; }  /* menu sits level with the one-line name */
