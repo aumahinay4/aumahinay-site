@@ -343,7 +343,8 @@ noscript p{max-width:560px;margin:40px auto;padding:0 16px}
 # Butch and from what the site already says (Why I Built ALTOS, the book); no dates he has not given.
 # Butch 2026-12-04: "That was developed early October 2026 almost every night."
 # Butch 2026-12-04 5pm: original name "Municipal Treasury Tax Collection System", started July 24, 2026; built gradually
-# after office hours and on non-office days.
+# after office hours and on non-office days. Butch: became ALTOS in early Oct because it was already taking in data
+# analytics, cybersecurity and the complete functions.
 def story():
     from pages import BOOK_URL, SERIES_URL  # imported here: pages.py imports this module
     from altos_guide import GUIDE_URL
@@ -377,7 +378,10 @@ def story():
                 "or whether the disbursement reports are ready. A collection system alone could not answer the problem "
                 "of the total operations of a local treasury."),
             t.h3("From one side to 360°"),
-            t.p("In early October 2026, with work going on almost every night, the system was widened into ALTOS, the Automated Local Treasury Operations System, built around "
+            t.p("By early October 2026 the system was already taking in data analytics and cybersecurity, and it was "
+                "designed to grow into the complete functions of a local treasury. A collection system's name no "
+                "longer fit."),
+            t.p("So in early October 2026, with work going on almost every night, the system was widened into ALTOS, the Automated Local Treasury Operations System, built around "
                 "360° accountability. It follows public money all the way around a loop of three movements: Collect, "
                 "Disburse and Report. The reports then guide the next targets and budgets, and the loop begins again. "
                 "At every step there is a named officer who answers for the money."),
