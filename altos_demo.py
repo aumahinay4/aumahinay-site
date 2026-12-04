@@ -287,8 +287,10 @@ body.signin .lg{min-height:100vh}
 .paper .amt{font:700 20px "Avenir Next","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .fadein{animation:fadein .22s ease-out}@keyframes fadein{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
 /* The story of ALTOS, below the sign-in screen only (Butch 2026-12-04: "Below the demo can we put the history of altos") */
-.story{display:none;background:#fff;border-top:6px solid;border-image:linear-gradient(90deg,#d9a21b,#2563eb,#16a34a,#e2574c,#8b6fd6) 1}
-body.signin .story{display:block}
+.story{background:#fff;border-top:6px solid;border-image:linear-gradient(90deg,#d9a21b,#2563eb,#16a34a,#e2574c,#8b6fd6) 1}
+#demo-text[hidden]{display:none}
+/* a working page opened at its own address: the sign-in panel waits hidden until Log Out (2026-12-04) */
+body.screen:not(.signin) #altos-demo .lg{display:none}
 .story .in{max-width:760px;margin:0 auto;padding:44px 22px 56px}
 .story .eyebrow{margin:0;color:#5a33a8;font:700 13px "Avenir Next","Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .story h2{margin:6px 0 14px;font-size:clamp(26px,3.4vw,34px);line-height:1.2;color:#0b1630}
@@ -302,7 +304,21 @@ body.signin .story{display:block}
 .story .more{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .story .more a{padding:10px 16px;border:1px solid #cfd8ea;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
 .story .more a:hover{border-color:#1a56c4;background:#f3f6fc}
-@media(max-width:640px){.story .in{padding:32px 16px 44px}.story .lead{font-size:17px}}
+/* the words under each working page, and the list of every working page (2026-12-04) */
+.story h1{margin:6px 0 14px;font-size:clamp(26px,3.4vw,34px);line-height:1.2;color:#0b1630}
+.explain h2{margin:30px 0 8px;font-size:21px;color:#17418f}
+.story .crumbs{font-size:14px;color:#5b6680;margin:0 0 18px}.story .crumbs a{text-decoration:none}
+.story ol.try{list-style:decimal;padding-left:26px;border:0}.story ol.try li{padding:0 0 8px 4px}.story ol.try li::before{content:none}
+.story .note{font-size:15px;color:#4a5570;background:#f3f6fc;border-left:4px solid #f2c230;padding:10px 14px;text-align:left}
+.story .guide-more{font-size:15px;text-align:left}
+.story ul.scr{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 6px;padding:0}
+.story ul.scr a{display:inline-block;padding:7px 12px;border:1px solid #cfd8ea;border-radius:10px;text-decoration:none;font-size:15px}
+.story ul.scr a:hover{border-color:#1a56c4;background:#f3f6fc}
+.story ul.scr a[aria-current]{background:#0b1630;border-color:#0b1630;color:#fff}
+.screens{border-top:1px solid #e3e8f2;border-image:none}
+.screens .grps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 26px}
+.screens h3{display:flex;align-items:center;gap:8px}.screens h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--d)}
+@media(max-width:640px){.story .in{padding:32px 16px 44px}.story .lead{font-size:17px}.screens .grps{grid-template-columns:1fr}}
 noscript p{max-width:560px;margin:40px auto;padding:0 16px}
 @media(max-width:820px){
  .lg{display:block}.lg .panel{padding:52px 18px 22px}.lg .panel .dev{position:static;margin-top:18px;width:max-content}.demotag{left:12px;right:12px;text-align:center}.lg .c1,.lg .c2,.lg .c3{display:none}
@@ -407,11 +423,119 @@ def story():
     )
 
 
-def demo_page():
-    """The whole demo page, written without the site layout so no ads can appear on it."""
+# ------------------------------------------------------------------ one address for every working page (Butch 2026-12-04:
+# "can we index all pages of this demo, like /tools/altos-demo/collecting-officer/ and cover all its functions").
+# Each page is the same demo, opened on that screen, with its own text under it (altos_pages.py), title, description and
+# canonical address, so Google can read and list it. The demo still moves between screens without reloading
+# (static/altos-demo.js changes the address and swaps the text), so nothing typed is lost.
+from altos_pages import PAGES, ROLE_SLUGS
+
+
+def screen_url(role, page="home"):
+    """The address of one working page, such as /tools/altos-demo/collecting-officer/issue-official-receipt/."""
+    entry = SCREEN[(role, page)]
+    return DEMO_URL + ROLE_SLUGS[role][0] + "/" + (entry["slug"] + "/" if entry["slug"] else "")
+
+
+SCREEN = {(p["role"], p["page"]): p for p in PAGES}
+SCREEN_URLS = {f"{p['role']}-{p['page']}": None for p in PAGES}  # filled below, once screen_url can run
+SCREEN_URLS = {k: screen_url(*k.split("-")) for k in SCREEN_URLS}
+
+
+def screen_title(entry):
+    """The browser tab title: the screen, the officer, then the demo."""
+    role = ROLE_SLUGS[entry["role"]][1]
+    head = role if entry["page"] == "home" else f"{entry['name']} ({role})"
+    return f"{head} · ALTOS Demo · {SITE['short_name']}"
+
+
+HUB_TITLE = f"{DEMO_TITLE}: Try the Treasury Software · {SITE['short_name']}"
+
+
+def _crumbs(entry):
+    items = [("ALTOS Demo", DEMO_URL)]
+    if entry:
+        items.append((ROLE_SLUGS[entry["role"]][1], screen_url(entry["role"])))
+        if entry["page"] != "home":
+            items.append((entry["name"], screen_url(entry["role"], entry["page"])))
+    return items
+
+
+def _breadcrumb_json(entry):
+    site = f"https://{SITE['domain']}"
+    return json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": name, "item": site + url}
+        for i, (name, url) in enumerate(_crumbs(entry))]}, ensure_ascii=False)
+
+
+def _screen_links(role, here=None):
+    """Every working page of one officer, as plain links (the current one marked)."""
+    return t.ul([t.li(t.a(p["name"], href=screen_url(role, p["page"]),
+                          aria_current="page" if p["page"] == here else None))
+                 for p in PAGES if p["role"] == role], class_="scr")
+
+
+def screens_index():
+    """Under the story on the sign-in page: every working page of the demo, so each has a link to it."""
+    return t.section(
+        t.div(
+            t.h2("Every working page of the demo"),
+            t.p("Each officer in ALTOS has a page of their own, with its own colour and menu. Open any of them below to "
+                "go straight to that screen, with a short explanation of what it does underneath."),
+            t.div([t.div(t.h3(name, style=f"--d:{colour}"), _screen_links(role), class_="grp")
+                   for role, (_, name, colour) in ROLE_SLUGS.items()], class_="grps"),
+            class_="in",
+        ),
+        class_="story screens", aria_label="Every working page of the demo",
+    )
+
+
+def screen_text(entry):
+    """The words under one working page of the demo."""
+    from altos_guide import GUIDE_URL, _read_more  # imported here: altos_guide imports this module
+    role, (_, role_name, colour) = entry["role"], ROLE_SLUGS[entry["role"]]
+    others = [(k, v) for k, v in ROLE_SLUGS.items() if k != role]
+    crumbs = _crumbs(entry)
+    return t.section(
+        t.div(
+            t.nav(*[x for i, (name, url) in enumerate(crumbs)
+                    for x in ((" › " if i else None),
+                              t.a(name, href=url) if i < len(crumbs) - 1 else t.span(name, aria_current="page"))],
+                  class_="crumbs", aria_label="Breadcrumb"),
+            t.p(f"ALTOS demo · {role_name}", class_="eyebrow", style=f"color:{colour}"),
+            t.h1(entry["h1"]),
+            t.p(entry["lead"], class_="lead"),
+            [[t.h2(head), [t.p(x) for x in paras]] for head, paras in entry["sections"]],
+            t.h2("Try it in the demo"),
+            t.ol([t.li(x) for x in entry["steps"]], class_="try"),
+            t.p("Everything in the demo is made up: a sample municipality, sample officers and sample amounts. It runs "
+                "only in your browser and nothing is saved. ALTOS itself has been tested only on the developer side.",
+                class_="note"),
+            _read_more(*entry.get("more", [])),
+            t.h2(f"Other pages of the {role_name}"),
+            _screen_links(role, entry["page"]),
+            t.h2("The other officers"),
+            t.ul([t.li(t.a(name, href=screen_url(k))) for k, (_, name, _c) in others], class_="scr"),
+            t.div(
+                t.a("ALTOS Demo Guide →", href=GUIDE_URL),
+                t.a("The story of ALTOS →", href=DEMO_URL),
+                t.a("Why I Built ALTOS →", href="/blog/why-i-built-altos/"),
+                class_="more",
+            ),
+            class_="in",
+        ),
+        class_="story explain", aria_label=entry["h1"],
+    )
+
+
+def demo_page(entry=None):
+    """One page of the demo (the sign-in page when entry is None), written without the site layout so no ads can
+    appear on it."""
     from pages import asset_url  # imported here: pages.py imports this module
-    url = f"https://{SITE['domain']}{DEMO_URL}"
-    title = f"{DEMO_TITLE}: Try the Treasury Software · {SITE['short_name']}"
+    route = screen_url(entry["role"], entry["page"]) if entry else DEMO_URL
+    url = f"https://{SITE['domain']}{route}"
+    title = screen_title(entry) if entry else HUB_TITLE
+    description = entry["description"] if entry else DEMO_DESCRIPTION
     t_ = TINTS
     login_panel = (
         f'<div class="panel"><i class="c1"></i><i class="c2"></i><i class="c3"></i><div class="in">'
@@ -433,12 +557,12 @@ def demo_page():
             # https://aumahinay.dev is the only address: test copies on *.pages.dev, www. and plain http jump to it
             t.script(Raw(f'if (/\\.pages\\.dev$/.test(location.hostname) || location.hostname === "www.{SITE["domain"]}" || (location.protocol === "http:" && location.hostname === "{SITE["domain"]}")) location.replace("https://{SITE["domain"]}" + location.pathname + location.search + location.hash);')),
             t.link(rel="canonical", href=url),
-            t.meta(name="robots", content="noindex, nofollow"),  # drawn by JavaScript: no text for Google (Butch, 2026-11-20)
-            t.meta(name="description", content=DEMO_DESCRIPTION),
+            # indexable since 2026-12-04 (Butch): every page now has its own text (was noindex, nofollow from 2026-11-20)
+            t.meta(name="description", content=description),
             t.meta(property="og:type", content="website"),
             t.meta(property="og:site_name", content=SITE["short_name"]),
             t.meta(property="og:title", content=title),
-            t.meta(property="og:description", content=DEMO_DESCRIPTION),
+            t.meta(property="og:description", content=description),
             t.meta(property="og:url", content=url),
             t.meta(property="og:image", content=f"https://{SITE['domain']}" + asset_url("share.jpg")),
             t.meta(property="og:image:width", content="1200"),
@@ -447,6 +571,7 @@ def demo_page():
             t.link(rel="icon", href="/favicon.ico", sizes="any"),
             t.link(rel="icon", type="image/png", sizes="32x32", href=asset_url("favicon-32.png")),
             t.link(rel="apple-touch-icon", href=asset_url("apple-touch-icon.png")),
+            t.script(Raw(_breadcrumb_json(entry).replace("</", "<\\/")), type="application/ld+json"),
             t.style(Raw(CSS)),
         ),
         t.body(
@@ -458,12 +583,16 @@ def demo_page():
                     + login_panel + '<div class="side2" id="pick"></div></div>'),
                 id="altos-demo",
             ),
-            story(),
+            t.article(screen_text(entry) if entry else [story(), screens_index()], id="demo-text"),
             t.noscript(t.p("This demo runs in your browser. Please turn on JavaScript to try it, or read about ALTOS on the ",
                            t.a("home page", href="/#altos"), ".")),
-            t.script(Raw("window.ALTOS_BRAND = " + json.dumps(login_panel).replace("</", "<\\/") + ";")),
+            t.script(Raw("window.ALTOS_BRAND = " + json.dumps(login_panel).replace("</", "<\\/") + ";\n"
+                         # the address and title of every working page, so the demo can move between them
+                         + "window.ALTOS_HOME = " + json.dumps([DEMO_URL, HUB_TITLE]) + ";\n"
+                         + "window.ALTOS_PAGES = " + json.dumps({k: [u, screen_title(SCREEN[tuple(k.split("-"))])]
+                                                                 for k, u in SCREEN_URLS.items()}) + ";")),
             t.script(src=asset_url("altos-demo.js")),
-            class_="signin",
+            class_="screen" if entry else "signin",
         ),
         lang="en",
     )

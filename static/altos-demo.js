@@ -6,6 +6,40 @@
   var root = document.getElementById('altos-demo');
   if (!root) return;
 
+  // ------------------------------------------------------------------ addresses (2026-12-04)
+  // Every working page has its own address, such as /tools/altos-demo/collecting-officer/issue-official-receipt/,
+  // with its own words under the screen. Moving between pages changes the address without reloading, so the demo's
+  // records stay; the words are fetched from the page's own address. Old links like #col-issue still work.
+  var HOME = window.ALTOS_HOME || ['/tools/altos-demo/', 'ALTOS Demo'];
+  var PAGES = window.ALTOS_PAGES || {};
+  function urlOf(key) { return key ? (PAGES[key] ? PAGES[key][0] : HOME[0] + '#' + key) : HOME[0]; }
+  function keyOf(path) {
+    for (var k in PAGES) if (PAGES[k][0] === path) return k;
+    return null;
+  }
+  // links drawn by the screens say "#col-rcd"; they become the page's own address
+  function fixLinks(html) {
+    return html.replace(/href="#((?:col|lo|do|sys)-[a-z]+)"/g, function (m, k) { return 'href="' + urlOf(k) + '"'; });
+  }
+  var box = document.getElementById('demo-text'), TEXT = {};
+  if (box) TEXT[location.pathname] = box.innerHTML;
+  function showText(path) {
+    if (!box) return;
+    if (TEXT[path] != null) { box.innerHTML = TEXT[path]; box.hidden = !TEXT[path]; return; }
+    box.hidden = true;
+    if (!window.fetch || !window.DOMParser) return;
+    fetch(path).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (html) {
+      var d = new DOMParser().parseFromString(html, 'text/html').getElementById('demo-text');
+      TEXT[path] = d ? d.innerHTML : '';
+      if (location.pathname === path) showText(path);
+    }).catch(function () {});
+  }
+  function nav(key) {
+    var url = urlOf(key);
+    if (location.pathname + location.hash !== url) history.pushState(null, '', url);
+    route();
+  }
+
   // ------------------------------------------------------------------ helpers
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -233,12 +267,12 @@
     S.flash = null;
     return '<div style="' + vars + '"><div class="top"><span class="badge">' + R.page + '</span>' +
       '<span class="app">Automated Local Treasury Operations System · ' + esc(R.user) + '</span>' +
-      '<a class="pill" href="#" title="Back to the sign-in page, to pick another working page">Log Out</a></div>' +
+      '<a class="pill" href="' + HOME[0] + '" title="Back to the sign-in page, to pick another working page">Log Out</a></div>' +
       '<div class="strip"><i style="background:#7cc2ff"></i><i style="background:#4be3a8"></i><i style="background:#ff8a8a"></i><i style="background:#d1b6ff"></i></div>' +
       '<div class="wrap"><nav class="side" aria-label="' + esc(R.label) + ' menu">' + menu + '</nav><div class="content"><main class="fadein">' + tourBar() + fl + body + '</main></div></div></div>';
   }
   function about(text) { return '<div class="about"><i></i><p>' + text + '</p></div>'; }
-  function go(role, page) { location.hash = role + '-' + page; }
+  function go(role, page) { nav(role + '-' + page); }
   function flash(kind, html) { S.flash = [kind, html]; }
 
   // ------------------------------------------------------------------ the sign-in page: pick a working page
@@ -975,21 +1009,30 @@
     if (!S.role) {
       root.innerHTML = LOGIN;
       document.body.classList.add('signin');
-      root.querySelector('#pick').innerHTML = pickPage();
-      document.title = 'ALTOS Demo: Try the Treasury Software · Butch Mahinay';
+      root.querySelector('#pick').innerHTML = fixLinks(pickPage());
+      document.title = HOME[1];
       return;
     }
     document.body.classList.remove('signin');
-    root.innerHTML = frame(SCREENS[S.role][S.page]());
+    root.innerHTML = fixLinks(frame(SCREENS[S.role][S.page]()));
     stackTables();
     fitSheets();
-    document.title = TITLES[S.page] + ' · ALTOS Demo';
+    var key = S.role + '-' + S.page;
+    document.title = PAGES[key] ? PAGES[key][1] : TITLES[S.page] + ' · ALTOS Demo';
     if (keepScroll) window.scrollTo(0, y);
     var on = root.querySelector('.side a.on');
     if (on && on.scrollIntoView && window.innerWidth <= 820) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
   function route() {
-    var h = location.hash.replace(/^#/, '').split('-');
+    var k = location.hash.replace(/^#/, '');
+    if (/^(col|lo|do|sys)-[a-z]+$/.test(k)) {
+      // an old link such as /tools/altos-demo/#col-issue: show the page at its own address
+      if (PAGES[k]) history.replaceState(null, '', urlOf(k));
+    } else {
+      k = keyOf(location.pathname) || '';
+    }
+    showText(location.pathname);
+    var h = k.split('-');
     if (ROLES[h[0]]) {
       var first = S.role !== h[0];
       S.role = h[0];
@@ -1200,9 +1243,23 @@
       var here = S.role ? SWIPE.indexOf(S.role + '-' + S.page) : 0;
       if (here < 0) here = SWIPE.indexOf(S.role + '-home');
       var n = SWIPE.length, next = SWIPE[(here + (dx < 0 ? 1 : -1) + n) % n];
-      location.hash = next ? '#' + next : '#';
+      nav(next || null);
     }, { passive: true });
   })();
   window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+  // a tap on a link to another working page (menu, Home buttons, tour, the words under the screen) moves without reloading
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.dataset.act || a.target) return;
+    var u = new URL(a.getAttribute('href'), location.href);
+    if (u.origin !== location.origin) return;
+    var k = /^#(col|lo|do|sys)-[a-z]+$/.test(u.hash) ? u.hash.slice(1) : keyOf(u.pathname);
+    if (!k && !(u.pathname === HOME[0] && !u.hash)) return;
+    e.preventDefault();
+    nav(k);
+    window.scrollTo(0, 0);
+  });
   route();
 })();

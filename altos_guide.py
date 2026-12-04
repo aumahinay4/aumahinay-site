@@ -40,7 +40,8 @@ def _shot(name, alt, caption, small=False):
 
 def _try(screen, label):
     """'Try it' link straight to one screen of the demo."""
-    return t.p(t.a(label + " →", href=f"{DEMO_URL}#{screen}"), class_="guide-try")
+    from altos_demo import screen_url  # each screen has its own address since 2026-12-04
+    return t.p(t.a(label + " →", href=screen_url(*screen.split("-"))), class_="guide-try")
 
 
 def _read_more(*links):
