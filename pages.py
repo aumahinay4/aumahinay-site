@@ -598,7 +598,7 @@ def home():
                 t.p("Public finance & civic tech", class_="eyebrow"),
                 t.h1("Where public finance meets Python"),
                 t.p("Plain-language writing on local treasury work and public finance, free tutorials (Python "
-                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), free real property tax and community tax (cedula) calculators, "
+                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), a free real property tax calculator, a community tax (cedula) calculator, "
                     "and notes from building ALTOS. Everything here, this website included, is the work of a "
                     "treasury worker who builds software and websites.",
                     class_="lead"),
@@ -625,7 +625,7 @@ def home():
                      "Work out the real property tax and the Special Education Fund on any assessed value, or the "
                      "community tax (cedula) of a person or a corporation, with the discount or interest, and see "
                      "how the money is shared.",
-                     [("Real Property Tax Calculator →", RPT_URL), ("Community Tax Calculator →", CEDULA_URL)]),
+                     [("Real Property Tax Calculator →", RPT_URL), ("Community Tax (Cedula) Calculator →", CEDULA_URL)]),
                     ("Learn and practice", "Study Notes and Tutorials",
                      "Local treasury work in plain words, each note with a short quiz, plus beginner-friendly "
                      "Python lessons" + ("." if VOCAB_HELD else " and English vocabulary for exams."),
