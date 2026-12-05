@@ -2817,7 +2817,8 @@ FINANCE_POSTS.append({
         'Because the BCLTE confers the Local Treasurer Eligibility (LTE), a second-level eligibility, the '
         'coverage is both broad and deeply technical. My primary study references were Book II of the Local '
         'Government Code of 1991 (Republic Act No. 7160), which governs local taxation and fiscal matters, and '
-        'the first edition of the Local Treasury Operations Manual (LTOM).',
+        'the first edition of the Local Treasury Operations Manual (LTOM), since the second edition was not yet '
+        'available at the time.',
         'To make sure nothing caught me off guard, I built my review around the official scope of the BCLTE, '
         'which has two parts:',
         ('point', 'General Ability', 'Verbal and analytical reasoning, leadership and management, and Republic '
