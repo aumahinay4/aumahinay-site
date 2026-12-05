@@ -2522,8 +2522,8 @@ FINANCE_POSTS += [{'title': 'The Real Property Tax Clearance: What It Proves and
           ('h', 'What the Clearance Says'),
           'A real property tax clearance is a certificate from the treasurer’s office showing that the real '
           'property tax on a property has been paid. Offices give it different names, such as tax clearance or '
-          'certification of tax payment, but the idea is the same. Quezon City’s citizen’s charter describes it as '
-          'proof of complete real property tax payment, issued for use with a bank or lending company or for '
+          'certification of tax payment, but the idea is the same. An earlier edition of Quezon City’s citizen’s '
+          'charter describes it as proof of complete real property tax payment, issued for use with a bank or lending company or for '
           'personal needs.',
           'The clearance speaks only for the property it names, and only for the real property tax. It says '
           'nothing about ownership, and it does not cover national taxes such as the capital gains tax or the '
@@ -2544,15 +2544,17 @@ FINANCE_POSTS += [{'title': 'The Real Property Tax Clearance: What It Proves and
           'one of the ways the assessor learns that the owner on its records has changed.',
           ('h', 'How the Clearance Is Issued'),
           'Each local government sets its own steps in its citizen’s charter, but the pattern is similar. Quezon '
-          'City’s charter is a good example:',
-          ('point', 'Apply', 'Fill out the clearance form and submit the latest official receipt for the real '
-           'property tax and a photocopy of the title, plus the latest tax clearance if you have one.'),
-          ('point', 'Verification', 'The office confirms that the applicant is the owner or an authorized '
-           'person, and checks the payment records for arrears, adjustments and other charges.'),
-          ('point', 'Pay the fee', 'The charter lists ₱50 per tax declaration.'),
-          ('point', 'Release', 'The clearance is released with a security seal. The charter allows one day when a '
-           'previous clearance is submitted, and three days for a new application.'),
-          'Smaller offices can be quicker. The City of Ilagan’s 2026 citizen’s charter asks only for the tax bill, '
+          'City’s current guide, updated in October 2025, is a good example:',
+          ('point', 'Apply', 'Submit the application form with photocopies of the latest official receipt for the '
+           'real property tax and the updated tax declaration, a copy of the owner’s ID, and the previous tax '
+           'clearance if you have one. The city also accepts applications by email.'),
+          ('point', 'Pay', 'The office issues an order of payment. Pay the amount on it.'),
+          ('point', 'Release', 'You receive a claim stub with a release date, and you claim the clearance on that '
+           'date.'),
+          'An earlier edition of the same charter describes the work in between: before issuing the clearance, the '
+          'office checks the payment records for arrears, adjustments and other charges, and it releases the '
+          'clearance with a security seal.',
+          'Other offices can be quicker. The City of Ilagan’s 2026 citizen’s charter asks only for the tax bill, '
           'lists a fee of ₱80, and allows seven minutes from computing the tax to printing the clearance. Your own '
           'office may differ from both, so read its charter first.',
           ('h', 'What Holds a Clearance Up'),
@@ -2567,7 +2569,8 @@ FINANCE_POSTS += [{'title': 'The Real Property Tax Clearance: What It Proves and
            'the buyer’s ID where a sold property is still in the seller’s name, and for an extrajudicial '
            'settlement where the owner has died.'),
           ('point', 'You are not the owner', 'A representative needs the owner’s authority. Quezon City asks for '
-           'a special power of attorney or an authorization letter, or a secretary’s certificate for a company.'),
+           'a special power of attorney, or a secretary’s certificate for a company, when you apply, and an SPA or '
+           'authorization letter when the clearance is released.'),
           ('cta', 'Read: Paying the Amilyar on Property Not in Your Name', '/blog/paying-tax-on-property-not-in-your-name/'),
           ('h', 'For Buyers: Ask Before You Pay'),
           'A buyer has the most to lose from unpaid tax, because the sale cannot be registered until it is '
@@ -2666,9 +2669,11 @@ FINANCE_POSTS += [{'title': 'Machinery and the Amilyar: When Equipment Gets Its 
           'corporations that supply water or generate and transmit power. An owner who claims an exemption must '
           'file proof with the assessor within thirty days of declaring the property, or the property is listed '
           'as taxable.',
-          'There is also a cap for renewable energy. Under Section 15(c) of the Renewable Energy Act (Republic Act '
-          'No. 9513), realty taxes on the equipment, machinery and civil works of a registered renewable energy '
-          'developer may not exceed 1.5 percent of their original cost less depreciation.',
+          'There is also a cap for renewable energy. Under Section 15 of the Renewable Energy Act of 2008 (Republic '
+          'Act No. 9513), realty and other taxes on civil works, equipment, machinery and other improvements of a '
+          'registered renewable energy developer, actually and exclusively used for renewable energy facilities, '
+          'may not exceed 1.5 percent of their original cost less accumulated normal depreciation, or net book '
+          'value.',
           ('cta', 'Read the study note: Real property tax basics', '/study-notes/real-property-tax-basics/'),
           ('h', 'What Owners Should Keep'),
           ('point', 'Proof of cost', 'Keep the invoice or deed of sale, and for imported machinery, the papers on '
@@ -2737,11 +2742,11 @@ FINANCE_POSTS += [{'title': 'Heirs and Co-Owners: Who Pays the Amilyar on the Fa
           ('h', 'Paying for Everyone Does Not Make One Heir the Owner'),
           'The Supreme Court faced this in Paulmitan v. Court of Appeals, decided on November 25, 1992. A lot owned '
           'in common had been forfeited to the province for unpaid taxes, and one co-owner later redeemed the '
-          'whole property with her own money. She then claimed it as hers alone.',
+          'whole property. The question was whether that made her the owner of the whole lot.',
           'The Court disagreed. It held that the redemption by one co-heir or co-owner of the property in its '
           'totality does not vest in that person ownership over it. The co-ownership continued. What she gained '
-          'was the right to be reimbursed for the other co-owner’s share of the redemption price, with a lien on '
-          'the property until she was paid.',
+          'was the right to be reimbursed for half of the redemption price, the share of the other co-owners in that '
+          'case, with a lien on the property until she was paid.',
           'The same idea holds for ordinary yearly payments. The receipts show that one heir kept the tax paid. They '
           'do not move the property into that heir’s name.',
           ('cta', 'Read: Paying the Amilyar on Property Not in Your Name', '/blog/paying-tax-on-property-not-in-your-name/'),
@@ -2756,8 +2761,10 @@ FINANCE_POSTS += [{'title': 'Heirs and Co-Owners: Who Pays the Amilyar on the Fa
            'estate.'),
           ('point', 'The provincial or city treasurer', 'For the local transfer tax. For a transfer by death, the '
            'sixty days to pay run from the date of death, not from the date the heirs sign their settlement.'),
-          ('point', 'The Register of Deeds and the assessor', 'To register the settlement on the title and, after '
-           'that, to issue new tax declarations in the heirs’ names.'),
+          ('point', 'The Register of Deeds and the assessor', 'To register the settlement on the title and to '
+           'issue new tax declarations in the heirs’ names. Under Section 135(b) of the Local Government Code, '
+           'both the Register of Deeds and the provincial assessor first ask for proof that the transfer tax was '
+           'paid.'),
           ('cta', 'Try the free Transfer Tax Calculator', '/tools/transfer-tax-calculator/'),
           ('h', 'A Simple Family Arrangement'),
           'Until the estate is settled, a few habits keep the family land safe and the family at peace.',
