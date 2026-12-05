@@ -2832,7 +2832,7 @@ FINANCE_POSTS.append({
         'Safekeeping of Local Funds and Records at 15% each.',
         'I studied almost every single day for about six months. When exam day came in 2017, I had to travel to another '
         'provincial city just to reach my assigned testing center. I left the bus terminal at almost 2:00 AM '
-        'and arrived in the city at almost 5:00 AM. I may not recall the exact minute I stepped off the bus, but '
+        'and arrived in the city at almost 5:00 AM, about three hours on a trip that usually takes two to four. I may not recall the exact minute I stepped off the bus, but '
         'I am certain that I arrived on time, safely ahead of the closing of the testing center gates. Despite '
         'the lack of sleep from the overnight trip, I felt calm. I knew I would pass because I had put in the '
         'work, and when the results came out, I did.',
