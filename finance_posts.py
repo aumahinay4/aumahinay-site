@@ -2790,7 +2790,7 @@ FINANCE_POSTS += [{'title': 'Heirs and Co-Owners: Who Pays the Amilyar on the Fa
                   'kept it there, and what finally helped families you know settle it.')]}]
 
 FINANCE_POSTS.append({
-    'title': 'How I Passed the BCLTE and ICLTE in Consecutive Years: Overnight Bus Rides, Daily Repetition, and '
+    'title': 'How I Passed the BCLTE and ICLTE in Consecutive Years: Pre-Dawn Bus Rides, Daily Repetition, and '
              'Graduate-Level Grit',
     'slug': 'how-i-passed-the-bclte-and-iclte',
     'category': 'finance',
@@ -2834,7 +2834,7 @@ FINANCE_POSTS.append({
         'provincial city just to reach my assigned testing center. I left the bus terminal at almost 2:00 AM '
         'and arrived in the city at almost 5:00 AM, about three hours on a trip that usually takes two to four. I may not recall the exact minute I stepped off the bus, but '
         'I am certain that I arrived on time, safely ahead of the closing of the testing center gates. Despite '
-        'the lack of sleep from the overnight trip, I felt calm. I knew I would pass because I had put in the '
+        'the lack of sleep from the early trip, I felt calm. I knew I would pass because I had put in the '
         'work, and when the results came out, I did.',
         ('h', 'Stepping Up to the ICLTE in 2018, and How My Master’s Degree Made the Difference'),
         'Passing the BCLTE gave me the Local Treasurer Eligibility, which is required to take the next level of the '
@@ -2874,7 +2874,7 @@ FINANCE_POSTS.append({
          'long. A single case scenario could fill an entire page just to ask one to three questions. This was '
          'especially true in the ICLTE, which tests how well you analyze complex local finance situations, a '
          'skill where graduate-level management and policy training becomes a real advantage.'),
-        'Those overnight bus rides at almost 2:00 AM, the early-morning trips to make it before the gates closed, and the '
+        'Those pre-dawn bus rides at almost 2:00 AM, the early-morning trips to make it before the gates closed, and the '
         'countless hours spent poring over Book II of the Local Government Code and the LTOM were exhausting at '
         'the time. Looking back, every hour was worth it.',
         ('cta', 'Read: 360 Degrees: My First Post as Acting Municipal Treasurer',
