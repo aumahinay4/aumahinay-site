@@ -2380,3 +2380,411 @@ FINANCE_POSTS += [{'title': 'How to Read Your Tax Declaration, Line by Line',
           ('cta', 'Read: How to Use the RPT Calculator', '/blog/how-to-use-the-rpt-calculator/'),
           ('ask', 'Have you ever found a mistake on a tax declaration? I would like to hear what it was and how it '
                   'was corrected.')]}]
+
+
+# Stand-alone Public Finance post 3 of the treasury posts (Butch 2026-12-05: write the four strong ones while
+# preparing for AdSense). Sunday Dec 13, 9 pm PH. Angle: paying or following up the real property tax of a
+# property that is not in your name; when an authorization letter or SPA is needed. Privacy law itself is in
+# "Your Data at the Treasury Counter", so this post links there and does not repeat it. Facts: Quezon City
+# citizen's charters (RPT billing/payment, RPT clearance, assessor certified copies), Civil Code Arts. 1878 and
+# 1919(3), DFA advisory on the Apostille Convention (May 14, 2019), Philippine Embassy Ankara notarial FAQ,
+# Kawayan Hills Corp. v. Court of Appeals, G.R. No. 203090 (2018).
+FINANCE_POSTS += [{'title': 'Paying the Amilyar on Property Not in Your Name: When You Need an SPA',
+ 'slug': 'paying-tax-on-property-not-in-your-name',
+ 'category': 'finance',
+ 'date': 'December 13, 2026',
+ 'publish_on': '2026-12-13 21:00',
+ 'summary': 'Many people pay the real property tax for a parent, a sibling abroad, or a seller whose name is '
+            'still on the papers. Paying is usually simple. Asking for records, clearances and refunds is not. '
+            'Here is where an authorization letter or a special power of attorney comes in.',
+ 'body': ['A daughter pays the amilyar for her mother’s lot every January. A brother pays for the land of a '
+          'sister who works abroad. A buyer pays for a lot whose tax declaration still carries the seller’s '
+          'name. None of them is the declared owner, and all of them are doing something useful.',
+          'Paying is usually the easy part. The trouble starts when the same person asks the office for '
+          'something more: a certified copy of the tax declaration, a tax clearance for a sale, or a refund. '
+          'That is when the counter asks, “May SPA po ba kayo?” Do you have a special power of attorney?',
+          'By the end of this post, you will know what you can do for a property that is not in your name, '
+          'what paying the tax does and does not give you, when an authorization letter is enough, when an SPA '
+          'is needed, and what to do when the owner is abroad or has died.',
+          ('h', 'Paying the Tax Itself'),
+          'Paying usually needs only the details of the property. Quezon City’s citizen’s charter for the '
+          'billing and payment of real property tax, for example, asks the payer to present the latest official receipt, the tax declaration or the title. It does not list an '
+          'ID, an authorization letter or an SPA for paying the current tax.',
+          'Requirements are set by each local government, so check your own treasury’s citizen’s charter before '
+          'you go. But the logic is easy to see. A payment adds money to the property’s account. It does not '
+          'take anything out, and it does not reveal anything that the payer did not bring to the counter.',
+          ('h', 'Paying Does Not Make You the Owner'),
+          'This is the point most often misunderstood. Paying the tax for years does not move the property into '
+          'your name. The Supreme Court has long held that tax declarations and realty tax payments are '
+          'not conclusive evidence of ownership, although they are good indicia of possession in the concept of '
+          'owner. It said so again in Kawayan Hills Corporation v. Court of Appeals, decided in 2018.',
+          'In plain words, your receipts can help show that you possessed and cared for a property, but they do '
+          'not replace a title, a deed of sale or a settlement of an estate. The name on the tax declaration '
+          'changes only when the assessor records a transfer.',
+          ('cta', 'Read: How to Read Your Tax Declaration, Line by Line', '/blog/how-to-read-your-tax-declaration/'),
+          ('h', 'Where an Authorization Comes In'),
+          'The picture changes when you ask the office to give you something about the property, or to hand '
+          'over money. Look at what Quezon City’s charters ask of someone who is not the declared owner:',
+          ('point', 'Certified copy of a tax declaration', 'The assessor’s office asks a representative for a '
+           'notarized SPA executed by the property owner, plus government-issued IDs. Its charter adds that '
+           'extensions of authorization are not permitted unless the SPA states them.'),
+          ('point', 'Real property tax clearance', 'The treasurer’s office asks for an SPA, or a secretary’s '
+           'certificate for a company, if the applicant is not the declared owner. At release, the representative '
+           'shows an SPA or authorization letter and an ID. Owners abroad send an SPA.'),
+          ('point', 'Tax credit claims', 'For a claim on an overpayment, the charter asks for an SPA with a '
+           'government-issued ID if the claimant is not the declared owner.'),
+          'The reason is the owner’s protection. A tax clearance can be used in a sale. A certified copy of a '
+          'tax declaration shows a person’s property and its value. A refund is money. The office has to be sure '
+          'that the owner agreed before any of these goes to someone else.',
+          ('cta', 'Read: Your Data at the Treasury Counter', '/blog/your-data-at-the-treasury-counter/'),
+          ('h', 'Authorization Letter or SPA?'),
+          'An authorization letter is a simple signed letter from the owner naming a representative for a '
+          'stated errand. Some offices accept one, with copies of IDs, for routine errands. Quezon City’s '
+          'treasurer, for one, accepts an SPA or an authorization letter when a representative picks up a tax '
+          'clearance.',
+          'A special power of attorney is a written authority for specific acts, usually notarized. The Civil '
+          'Code, in Article 1878, lists acts for which a special power is necessary. Among them:',
+          ('point', 'Transferring ownership of real property', 'Any contract by which the ownership of an '
+           'immovable is transmitted or acquired, whether as a gift or for a price.'),
+          ('point', 'Rights over real property', 'Creating or conveying real rights over immovable property, such '
+           'as a mortgage.'),
+          ('point', 'Inheritance', 'Accepting or repudiating an inheritance.'),
+          ('point', 'Unusual payments', 'Making payments that are not usually considered acts of administration.'),
+          'So the rule of thumb is this. If the errand only pays the tax, the office may ask for nothing more than the property’s '
+          'details, as in Quezon City. '
+          'If it asks for records, a clearance or a refund, expect the office to ask for an authorization letter '
+          'or an SPA, and follow what its citizen’s charter says. If the errand is part of selling, mortgaging '
+          'or settling the property, the law itself calls for a special power.',
+          ('h', 'What a Useful SPA Says'),
+          'Because offices read an SPA strictly, a vague one can send you home. An SPA that works at the counter '
+          'usually has these parts:',
+          ('point', 'Both names in full', 'The owner who gives the authority and the person who receives it, '
+           'with their addresses and IDs.'),
+          ('point', 'The property, exactly', 'The tax declaration number, the Property Index Number, the title '
+           'number if there is one, and the location.'),
+          ('point', 'Every act you need', 'For example: pay the real property tax, request certified copies of '
+           'the tax declaration, apply for and receive the tax clearance, and file and receive a refund or tax '
+           'credit. An act not written in the SPA may be refused.'),
+          ('point', 'Signature and notarization', 'Signed by the owner and notarized, with copies of the IDs of '
+           'both parties attached.'),
+          ('h', 'When the Owner Is Abroad'),
+          'An owner who works or lives abroad has two common ways to sign an SPA.',
+          ('point', 'At a Philippine embassy or consulate', 'The owner appears in person and signs before a '
+           'consular officer, who acknowledges the document.'),
+          ('point', 'Before a local notary, then apostilled', 'Since May 14, 2019, when the Apostille Convention '
+           'took effect in the Philippines, a public document from most member countries that carries an '
+           'apostille no longer needs authentication by a Philippine embassy or consulate.'),
+          'Ask the embassy or consulate where the owner lives which way applies there, before the owner signs.',
+          ('h', 'When the Owner Has Died'),
+          'An SPA does not outlive the person who gave it. Under Article 1919 of the Civil Code, an agency is '
+          'extinguished by the death of the principal. A representative who held an SPA from a parent cannot '
+          'keep using it after the parent dies.',
+          'The tax still has to be paid. For records and clearances, the office '
+          'will now deal with the heirs. Quezon City’s assessor, for example, asks for proof of heirship, such as '
+          'an extrajudicial settlement, a marriage or birth certificate, or a will, together with the death '
+          'certificate and an ID. Its treasurer asks for an extrajudicial settlement before issuing a tax '
+          'clearance for a property whose owner has died.',
+          ('h', 'When You Bought the Property but the Name Has Not Changed'),
+          'A buyer whose tax declaration still shows the seller is in the same spot as any other non-owner, until '
+          'the transfer is recorded. Quezon City’s treasurer, for instance, asks such a buyer for the deed of sale '
+          'and a copy of the buyer’s ID before issuing a tax clearance. The lasting fix is to finish the transfer '
+          'at the assessor’s office, so that the bills, notices and clearances carry your name.',
+          ('h', 'Try It Yourself'),
+          'If you pay for a property that is not in your name, list every errand you may need to do for it this '
+          'year: paying, getting a copy of the tax declaration, a tax clearance, a refund. Then read your '
+          'treasury’s and assessor’s citizen’s charters and note what each one asks of a representative. Ask the '
+          'owner to sign one SPA that covers all of them, while it is easy to do.',
+          ('cta', 'Read the study note: Paying real property tax', '/study-notes/paying-real-property-tax/'),
+          ('ask', 'Have you ever been turned away at a counter for lack of an SPA? I would like to hear what the '
+                  'errand was and how you solved it.')]}]
+
+
+# Stand-alone Public Finance post 5 of the treasury posts (Butch 2026-12-05, "strong" list). Sunday Dec 20, 9 pm PH.
+# Angle: the real property tax clearance, why the registry needs it (R.A. No. 456), how it is issued, and what
+# holds it up. Facts: R.A. No. 456 (1950) Secs. 1-2; Quezon City citizen's charters (RPT clearance 2022 and
+# current page; certified copies); City of Ilagan citizen's charter 2026 (service 17). ILT Part 4 (transfer tax,
+# Dec 21) is not linked because it publishes a day later.
+FINANCE_POSTS += [{'title': 'The Real Property Tax Clearance: What It Proves and Why a Sale Waits for It',
+ 'slug': 'real-property-tax-clearance',
+ 'category': 'finance',
+ 'date': 'December 20, 2026',
+ 'publish_on': '2026-12-20 21:00',
+ 'summary': 'A sale, a mortgage or a long lease of land can stall at the Register of Deeds for one missing '
+            'paper: proof that the amilyar is paid. Here is what the tax clearance is, the law behind it, how to '
+            'get one, and what can hold it up.',
+ 'body': ['The deed is signed, the buyer has paid, and everyone is ready to go to the Register of Deeds. Then '
+          'someone asks for the tax clearance, and it turns out that the amilyar has not been paid for two years. '
+          'The sale waits until it is.',
+          'The real property tax clearance looks like a small piece of paper, but it is the treasury’s answer to '
+          'one question that matters to every buyer, lender and registry: is this property clean of unpaid tax?',
+          'By the end of this post, you will know what the clearance certifies, the law that makes the registry '
+          'ask for it, how it is issued, and the problems that can delay it.',
+          ('h', 'What the Clearance Says'),
+          'A real property tax clearance is a certificate from the treasurer’s office showing that the real '
+          'property tax on a property has been paid. Offices give it different names, such as tax clearance or '
+          'certification of tax payment, but the idea is the same. An earlier edition of Quezon City’s citizen’s '
+          'charter describes it as proof of complete real property tax payment, issued for use with a bank or lending company or for '
+          'personal needs.',
+          'The clearance speaks only for the property it names, and only for the real property tax. It says '
+          'nothing about ownership, and it does not cover national taxes such as the capital gains tax or the '
+          'estate tax, which are paid to the Bureau of Internal Revenue.',
+          ('h', 'The Law Behind It'),
+          'The rule that a sale waits for the tax is older than the Local Government Code. Republic Act No. 456, '
+          'approved on June 8, 1950, says that no voluntary document by which real property or an interest in it '
+          'is sold, transferred, assigned, mortgaged or leased shall be registered unless the real estate taxes '
+          'levied and actually due on it have been fully paid.',
+          'The same law gives the paper its role. A certificate of the provincial, city or municipal treasurer '
+          'showing that the property is not delinquent in taxes is sufficient evidence of payment. And if the '
+          'evidence is not presented within fifteen days from the entry of the document in the primary entry book '
+          'of the Register of Deeds, the entry is deemed cancelled.',
+          ('quote', 'No clearance, no registration. And a registration that waits more than fifteen days for the '
+                    'clearance starts over.'),
+          'Republic Act No. 456 also asks that every document transferring real property filed with the Register '
+          'of Deeds come with an extra copy, which the registry sends to the provincial or city assessor. That is '
+          'one of the ways the assessor learns that the owner on its records has changed.',
+          ('h', 'How the Clearance Is Issued'),
+          'Each local government sets its own steps in its citizen’s charter, but the pattern is similar. Quezon '
+          'City’s current guide, updated in October 2025, is a good example:',
+          ('point', 'Apply', 'Submit the application form with photocopies of the latest official receipt for the '
+           'real property tax and the updated tax declaration, a copy of the owner’s ID, and the previous tax '
+           'clearance if you have one. The city also accepts applications by email.'),
+          ('point', 'Pay', 'The office issues an order of payment. Pay the amount on it.'),
+          ('point', 'Release', 'You receive a claim stub with a release date, and you claim the clearance on that '
+           'date.'),
+          'An earlier edition of the same charter describes the work in between: before issuing the clearance, the '
+          'office checks the payment records for arrears, adjustments and other charges, and it releases the '
+          'clearance with a security seal.',
+          'Other offices can be quicker. The City of Ilagan’s 2026 citizen’s charter asks only for the tax bill, '
+          'lists a fee of ₱80, and allows seven minutes from computing the tax to printing the clearance. Your own '
+          'office may differ from both, so read its charter first.',
+          ('h', 'What Holds a Clearance Up'),
+          'These are the problems worth checking before you apply.',
+          ('point', 'Unpaid earlier years', 'The clearance can only certify what the records show. If an earlier '
+           'year or quarter is unpaid, it has to be settled first, together with any interest.'),
+          ('point', 'One property, several tax declarations', 'Land, a building on it and machinery can each '
+           'have their own tax declaration, and each one has its own tax. A clearance for the land does not '
+           'clear an unpaid building.'),
+          ('point', 'A different name on the record', 'If the tax declaration still carries a seller or a '
+           'deceased owner, expect the office to ask for more papers. Quezon City asks for the deed of sale and '
+           'the buyer’s ID where a sold property is still in the seller’s name, and for an extrajudicial '
+           'settlement where the owner has died.'),
+          ('point', 'You are not the owner', 'A representative needs the owner’s authority. Quezon City asks for '
+           'a special power of attorney, or a secretary’s certificate for a company, when you apply, and an SPA or '
+           'authorization letter when the clearance is released.'),
+          ('cta', 'Read: Paying the Amilyar on Property Not in Your Name', '/blog/paying-tax-on-property-not-in-your-name/'),
+          ('h', 'For Buyers: Ask Before You Pay'),
+          'A buyer has the most to lose from unpaid tax, because the sale cannot be registered until it is '
+          'settled. Before you pay a seller in full, ask for a current tax clearance for every tax declaration on '
+          'the property, and compare the names, numbers and areas with the title. Agree in writing on who pays '
+          'any arrears that turn up.',
+          ('h', 'For Treasury Staff: Make the Clearance Easy to Trust'),
+          'A clearance is only as good as the ledger behind it. Post every payment on the day it is made, so that '
+          'a clearance issued tomorrow does not miss it. Check every tax declaration on the property, not only '
+          'the one the applicant brings. Number and log every clearance issued, and use a seal or other security '
+          'feature, so that a forged copy is easy to spot.',
+          ('cta', 'Read: How to Read Your Tax Declaration, Line by Line', '/blog/how-to-read-your-tax-declaration/'),
+          ('cta', 'Try the free Transfer Tax Calculator', '/tools/transfer-tax-calculator/'),
+          ('ask', 'Has a tax clearance ever held up a sale you were part of? I would like to hear what the problem '
+                  'was and how it was fixed.')]}]
+
+
+# Stand-alone Public Finance post 7 of the treasury posts (Butch 2026-12-05, "strong" list). Sunday Dec 27, 9 pm PH.
+# Angle: machinery as real property: what counts (LGC Sec. 199(o)), its own tax declaration, value by cost
+# (Secs. 224-225), worked example, exemptions only by link (Study Note "Real property tax basics" already lists
+# them). Facts: MERALCO v. City Assessor and City Treasurer of Lucena City, G.R. No. 166102, Aug. 5, 2015
+# (quotes Secs. 199(o), 224, 225); R.A. No. 12001 Sec. 4 (SMV excludes machinery, per Study Note 17);
+# R.A. No. 9513 Sec. 15(c) (rpt.py). Study Note 17 (SMV, Dec 29) not linked: publishes later.
+FINANCE_POSTS += [{'title': 'Machinery and the Amilyar: When Equipment Gets Its Own Tax Declaration',
+ 'slug': 'real-property-tax-on-machinery',
+ 'category': 'finance',
+ 'date': 'December 27, 2026',
+ 'publish_on': '2026-12-27 21:00',
+ 'summary': 'Real property tax is not only for land and buildings. A rice mill, a generator set or a line of '
+            'factory equipment can carry its own tax declaration and its own bill. Here is what counts as '
+            'machinery, how its value is worked out, and what owners should keep.',
+ 'body': ['Picture a family that opens a small rice mill on its own land. Every year it pays the amilyar on the '
+          'land and on the mill building. Then a third tax declaration arrives, for the milling machine itself, '
+          'and with it a third bill.',
+          'It can come as a surprise that equipment can be real property at all. Under the Local Government '
+          'Code, it can, and it is assessed in its own way, by its cost rather than by the per-square-meter values used '
+          'for land.',
+          'By the end of this post, you will know what the Code means by machinery, how its market value and '
+          'depreciation are worked out, how the tax is computed from there, and what an owner should keep on '
+          'file.',
+          ('h', 'What Counts as Machinery'),
+          'Section 199(o) of the Local Government Code (Republic Act No. 7160) gives a wide definition. Machinery '
+          'embraces machines, equipment, mechanical contrivances, instruments, appliances or apparatus, which may '
+          'or may not be attached, permanently or temporarily, to the real property.',
+          'The same definition goes further. It includes the physical facilities for production, installations and '
+          'service facilities, and machinery that is mobile, self-powered or self-propelled. Machinery not '
+          'permanently attached is covered if it is actually, directly and exclusively used to meet the needs of '
+          'the industry, business or activity, and by its nature and purpose is designed for, or necessary to, its '
+          'manufacturing, mining, logging, commercial, industrial or agricultural purposes.',
+          ('quote', 'The test is not whether the equipment is bolted to the floor. It is what the equipment is '
+                    'used for.'),
+          'The Supreme Court applied this definition in a case from Lucena City. In Manila Electric Company v. '
+          'City Assessor and City Treasurer of Lucena City, decided in 2015, it held that transformers, electric '
+          'posts, transmission lines, insulators and electric meters may qualify as machinery subject to real '
+          'property tax. In the same case, it voided the city’s 1997 assessment for not following the Code and for '
+          'denying the company due process, while leaving the city free to assess again. Both halves of that '
+          'ruling matter: machinery can be taxed, but only through a proper assessment.',
+          ('h', 'Its Own Tax Declaration'),
+          'Machinery is declared and assessed separately from the land and the building. The Bureau of Local '
+          'Government Finance’s assessment manual gives machinery its own Property Index Number, the land’s '
+          'number plus an ending of 2001, 2002 and so on. One property can therefore carry three tax '
+          'declarations, and each one is billed.',
+          'The duty to declare is the same as for any real property. The owner files a sworn declaration with the '
+          'assessor, and anyone who acquires property, or completes an improvement, files within sixty days.',
+          ('cta', 'Read: How to Read Your Tax Declaration, Line by Line', '/blog/how-to-read-your-tax-declaration/'),
+          ('h', 'How the Value Is Worked Out'),
+          'Land is valued from the schedule of market values, but under Section 4 of the Real Property Valuation '
+          'and Assessment Reform Act (Republic Act No. 12001), that schedule covers all kinds of real property '
+          'except machinery. Machinery has its own rules in Sections 224 and 225 of the Local Government Code.',
+          ('point', 'Brand-new machinery', 'The fair market value is the acquisition cost.'),
+          ('point', 'All other machinery', 'The fair market value is the remaining economic life divided by the '
+           'estimated economic life, multiplied by the replacement or reproduction cost.'),
+          ('point', 'Imported machinery', 'The acquisition cost includes freight, insurance, bank and other '
+           'charges, brokerage, arrastre and handling, duties and taxes, and the cost of inland transport, '
+           'handling and installation at the present site.'),
+          ('point', 'Depreciation', 'Section 225 allows a depreciation allowance of not more than 5 percent of '
+           'the original, replacement or reproduction cost for each year of use. The remaining value is fixed at '
+           'not less than 20 percent of that cost for as long as the machinery is useful and in operation.'),
+          ('h', 'A Worked Example'),
+          'Here is a simple case with made-up figures, using the 5 percent maximum allowance. A rice mill bought '
+          'brand-new for ₱1,000,000 starts with a market value of ₱1,000,000.',
+          ('point', 'After four years of use', 'Four years at 5 percent is 20 percent, or ₱200,000. The value is '
+           '₱800,000.'),
+          ('point', 'After sixteen years of use', 'Sixteen years at 5 percent is 80 percent. The value reaches '
+           'the 20 percent floor of ₱200,000 and stays there while the mill is useful and in operation.'),
+          'Next comes the assessment level. Section 218 sets ceilings for machinery: 40 percent if agricultural, 50 '
+          'percent if residential, and 80 percent if commercial or industrial. Each province or city sets its own '
+          'level by ordinance, within those ceilings.',
+          'Say the four-year-old mill is classed as agricultural at 40 percent. Its assessed value is ₱320,000. '
+          'In a municipality where the basic tax is 1 percent and the Special Education Fund tax is another 1 '
+          'percent, the yearly tax is ₱6,400. Your own levels and rates depend on your local ordinances.',
+          ('cta', 'Try the free RPT Calculator, which has a machinery option', '/tools/rpt-calculator/'),
+          ('h', 'Exemptions and Special Rates'),
+          'Some machinery is exempt under Section 234 of the Code, for example machinery and equipment used for '
+          'pollution control and environmental protection, and those used by local water districts and government '
+          'corporations that supply water or generate and transmit power. An owner who claims an exemption must '
+          'file proof with the assessor within thirty days of declaring the property, or the property is listed '
+          'as taxable.',
+          'There is also a cap for renewable energy. Under Section 15 of the Renewable Energy Act of 2008 (Republic '
+          'Act No. 9513), realty and other taxes on civil works, equipment, machinery and other improvements of a '
+          'registered renewable energy developer, actually and exclusively used for renewable energy facilities, '
+          'may not exceed 1.5 percent of their original cost less accumulated normal depreciation, or net book '
+          'value.',
+          ('cta', 'Read the study note: Real property tax basics', '/study-notes/real-property-tax-basics/'),
+          ('h', 'What Owners Should Keep'),
+          ('point', 'Proof of cost', 'Keep the invoice or deed of sale, and for imported machinery, the papers on '
+           'freight, duties and installation. These set the starting value.'),
+          ('point', 'The year it started running', 'Depreciation counts years of use, so the date the machinery '
+           'went into operation matters.'),
+          ('point', 'A list that matches the tax declarations', 'Match each machine to its tax declaration, so '
+           'that nothing is billed twice or missed.'),
+          ('point', 'Changes, reported promptly', 'If a machine is sold, moved, or no longer useful and in '
+           'operation, tell the assessor in writing and keep a received copy, so the records can be updated.'),
+          ('h', 'Try It Yourself'),
+          'Walk through your farm, shop or plant and list every machine that is used for the business. For each '
+          'one, write the year it was bought, its cost, and the tax declaration it is on, if any. If a machine '
+          'has no tax declaration, ask the assessor whether it should have one.',
+          ('ask', 'Have you seen machinery declared for real property tax in your local government, such as a '
+                  'rice mill or a generator set? I would like to hear how it was handled.')]}]
+
+
+# Stand-alone Public Finance post 8 of the treasury posts (Butch 2026-12-05, "strong" list). Tuesday Jan 12, 9 pm PH.
+# Angle: property still in a deceased parent's name, owned in common by the heirs: who pays, who pays back,
+# why paying alone does not make one heir the owner, and the path to a new tax declaration. Kept apart from
+# ILT Part 5 (notice to auction, linked) and the SPA post's "owner has died" paragraph (linked).
+# Facts: Civil Code Arts. 485, 488, 1078; Paulmitan v. Court of Appeals, G.R. No. 61584, Nov. 25, 1992;
+# LGC Sec. 246 (lien, per Study Note "Paying real property tax"); Rules of Court Rule 74 Sec. 1; LGC Sec. 135
+# (transfer by death, 60 days from death, per transfer.py FAQ).
+FINANCE_POSTS += [{'title': 'Heirs and Co-Owners: Who Pays the Amilyar on the Family Land?',
+ 'slug': 'heirs-co-owners-real-property-tax',
+ 'category': 'finance',
+ 'date': 'January 12, 2027',
+ 'publish_on': '2027-01-12 21:00',
+ 'summary': 'When parents pass away, the family land often stays in their name for years while one sibling pays '
+            'the amilyar for everyone. Here is what the law says about shares, reimbursement and ownership, and '
+            'how the property finally gets a new tax declaration.',
+ 'body': ['Picture five siblings and one lot left by their parents. Two live abroad, one lives on the land, and '
+          'one pays the amilyar every January because somebody has to. Years pass. The tax declaration still '
+          'carries the father’s name, and nobody is quite sure who owns what.',
+          'The same questions come up every time. Who should pay? Can the one who pays ask the others to share? Does paying make that sibling the '
+          'owner?',
+          'By the end of this post, you will know how the law treats land that heirs have not yet divided, what '
+          'the tax means for all of them, who can be asked to contribute, and the usual path to putting the '
+          'property in the heirs’ names.',
+          ('h', 'Owned in Common Until It Is Divided'),
+          'Article 1078 of the Civil Code says that when there are two or more heirs, the whole estate of the '
+          'person who died is, before its partition, owned in common by those heirs, subject to the payment of the '
+          'debts of the deceased.',
+          'In plain words, until the heirs divide the property, each of them owns a share of the whole lot, not a '
+          'particular corner of it. The sibling who lives on the land does not own the part where the house '
+          'stands, and the sibling abroad has not lost a share by being away.',
+          ('h', 'The Tax Rests on the Whole Property'),
+          'The real property tax for a year accrues on January 1, and from that day it is a lien on the property, '
+          'superior to any mortgage or other claim, under Section 246 of the Local Government Code. The lien stays '
+          'until the tax is paid.',
+          'That is why an unpaid tax is everyone’s problem, not only the problem of the heir who forgot. The '
+          'delinquency, the notices and, in the end, the auction all concern the whole property, whoever’s share '
+          'went unpaid.',
+          ('cta', 'Read: Inside the Local Treasury, Part 5: Unpaid Amilyar, From Notice to Auction',
+           '/blog/unpaid-amilyar-notice-to-auction/'),
+          ('h', 'Who Pays, and Who Pays Back'),
+          'The Civil Code answers this directly. Under Article 485, the share of each co-owner in the benefits as '
+          'well as in the charges is proportional to their interest. Under Article 488, each co-owner has the right '
+          'to compel the others to contribute to the expenses of preserving the property and to the taxes.',
+          'A co-owner may avoid that duty only by renouncing so much of their undivided share as equals their part '
+          'of the expenses and taxes, and only if the waiver does not prejudice the co-ownership.',
+          ('quote', 'The sibling who pays for everyone is not doing a favor that can be forgotten. The law gives '
+                    'that sibling a right to be paid back.'),
+          ('h', 'Paying for Everyone Does Not Make One Heir the Owner'),
+          'The Supreme Court faced this in Paulmitan v. Court of Appeals, decided on November 25, 1992. A lot owned '
+          'in common had been forfeited to the province for unpaid taxes, and one co-owner later redeemed the '
+          'whole property. The question was whether that made her the owner of the whole lot.',
+          'The Court disagreed. It held that the redemption by one co-heir or co-owner of the property in its '
+          'totality does not vest in that person ownership over it. The co-ownership continued. What she gained '
+          'was the right to be reimbursed for half of the redemption price, the share of the other co-owners in that '
+          'case, with a lien on the property until she was paid.',
+          'The same idea holds for ordinary yearly payments. The receipts show that one heir kept the tax paid. They '
+          'do not move the property into that heir’s name.',
+          ('cta', 'Read: Paying the Amilyar on Property Not in Your Name', '/blog/paying-tax-on-property-not-in-your-name/'),
+          ('h', 'The Path to a New Tax Declaration'),
+          'The bills keep coming in the parent’s name until the heirs settle the estate and record the transfer. '
+          'When the person who died left no will and no debts, and the heirs are all of age or the minors are '
+          'represented, Rule 74, Section 1 of the Rules of Court lets the heirs divide the estate among themselves '
+          'by a public instrument filed with the Register of Deeds, without going to court. The rule also requires '
+          'the settlement to be published in a newspaper of general circulation.',
+          'Along the way, the heirs deal with three offices:',
+          ('point', 'The Bureau of Internal Revenue', 'For the estate tax, a national tax on the transfer of the '
+           'estate.'),
+          ('point', 'The provincial or city treasurer', 'For the local transfer tax. For a transfer by death, the '
+           'sixty days to pay run from the date of death, not from the date the heirs sign their settlement.'),
+          ('point', 'The Register of Deeds and the assessor', 'To register the settlement on the title and to '
+           'issue new tax declarations in the heirs’ names. Under Section 135(b) of the Local Government Code, '
+           'both the Register of Deeds and the provincial assessor first ask for proof that the transfer tax was '
+           'paid.'),
+          ('cta', 'Try the free Transfer Tax Calculator', '/tools/transfer-tax-calculator/'),
+          ('h', 'A Simple Family Arrangement'),
+          'Until the estate is settled, a few habits keep the family land safe and the family at peace.',
+          ('point', 'One person, one folder', 'Agree on who pays each year, and keep every official receipt in one '
+           'folder by year, with copies for everyone.'),
+          ('point', 'Shares in writing', 'Write down how much each heir puts in, so that reimbursement is a matter '
+           'of record, not memory.'),
+          ('point', 'An SPA from those abroad', 'An heir who handles the papers for the others needs their written '
+           'authority for records, clearances and the settlement itself.'),
+          ('point', 'Settle sooner rather than later', 'Every year of delay is another year of bills in a name '
+           'that cannot sign, and another year for the family to drift apart on the facts.'),
+          ('h', 'For Treasury Staff'),
+          'An heir who comes to pay should be welcomed, and the payment accepted and receipted as for any other '
+          'taxpayer. Questions about the account, copies of records and clearances are different: follow your '
+          'office’s citizen’s charter on proof of heirship and authority. And when an heir asks who owns the land, '
+          'the honest answer is that the treasury records payments, not ownership.',
+          ('h', 'Try It Yourself'),
+          'If your family has land still in a parent’s name, write down three things this week: the tax '
+          'declaration numbers for the land and anything built on it, the year up to which the tax is paid, and '
+          'who has paid in each year. Share the list with every heir. It is a first step toward settling the '
+          'estate, and it keeps everyone working from the same facts.',
+          ('ask', 'Is your family land still in a parent’s or grandparent’s name? I would like to hear what has '
+                  'kept it there, and what finally helped families you know settle it.')]}]
