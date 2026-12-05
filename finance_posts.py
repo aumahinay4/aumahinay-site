@@ -2794,8 +2794,8 @@ FINANCE_POSTS.append({
              'Graduate-Level Grit',
     'slug': 'how-i-passed-the-bclte-and-iclte',
     'category': 'personal',
-    'date': 'December 6, 2026',
-    'publish_on': '2026-12-06 21:00',
+    'date': 'December 5, 2026',
+    'publish_on': '2026-12-05 10:30',
     'summary': ('Two local treasury exams in two straight years: how six months of daily study, two 2:00 AM bus rides '
                 'and my master’s degree carried me through the BCLTE in 2017 and the ICLTE in 2018.'),
     'body': [
