@@ -2796,7 +2796,7 @@ FINANCE_POSTS.append({
     'category': 'personal',
     'date': 'December 5, 2026',
     'publish_on': '2026-12-05 10:30',
-    'summary': ('Two local treasury exams in two straight years: how six months of daily study, two 2:00 AM bus rides '
+    'summary': ('Two local treasury exams in two straight years: how six months of daily study, two pre-dawn bus rides '
                 'and my master’s degree carried me through the BCLTE in 2017 and the ICLTE in 2018.'),
     'body': [
         'Passing one specialized government examination is already a milestone. Passing two in consecutive '
@@ -2832,14 +2832,14 @@ FINANCE_POSTS.append({
         'Resources carries the most weight at 35%, followed by Management of Local Treasury Services and '
         'Safekeeping of Local Funds and Records at 15% each.',
         'I studied almost every single day for about six months. When exam day came in 2017, I had to travel to another '
-        'provincial city just to reach my assigned testing center. I left the bus terminal at almost 2:00 AM '
+        'provincial city just to reach my assigned testing center. I left the bus terminal at 2:00 AM '
         'and arrived in the city at almost 5:00 AM, about three hours on a trip that usually takes two to four. I may not recall the exact minute I stepped off the bus, but '
         'I am certain that I arrived on time, safely ahead of the closing of the testing center gates. Despite '
         'the lack of sleep from the early trip, I felt calm. I knew I would pass because I had put in the '
         'work, and when the results came out, I did.',
         ('h', 'Stepping Up to the ICLTE in 2018, and How My Master’s Degree Made the Difference'),
         'Passing the BCLTE gave me the Local Treasurer Eligibility, which is required to take the next level of the '
-        'SEAL Program: the ICLTE. In 2018, I decided not to lose momentum and applied to take it.',
+        'SEAL Program: the ICLTE, the promotional examination for the local treasury service. In 2018, I decided not to lose momentum and applied to take it.',
         'The ICLTE shifts sharply from foundational rules to higher-level fiscal governance and strategic '
         'decision-making. My review expanded to cover its technical areas, the SEAL Level 2 competencies:',
         ('point', 'Data Analytics for Local Treasury', 'Tax analysis, revenue forecasting and modeling, and '
@@ -2859,7 +2859,7 @@ FINANCE_POSTS.append({
         'competing fiscal options, and justify administrative decisions. That graduate-level foundation made it '
         'far easier to work through the ICLTE’s analytical scenarios.',
         'Once again, I paired my academic background with the same disciplined daily study routine. I left the '
-        'bus terminal at almost 2:00 AM for the same provincial city, arrived at almost 5:00 AM, and made sure I was '
+        'bus terminal at 2:30 AM for the same provincial city, arrived at almost 5:00 AM, and made sure I was '
         'inside the testing venue well before the gates closed at exactly 7:30 AM. And once again, the '
         'preparation paid off: I passed the ICLTE on my first try.',
         ('h', 'Three Lessons for Aspiring Local Treasury Examinees'),
@@ -2875,7 +2875,7 @@ FINANCE_POSTS.append({
          'long. A single case scenario could fill an entire page just to ask one to three questions. This was '
          'especially true in the ICLTE, which tests how well you analyze complex local finance situations, a '
          'skill where graduate-level management and policy training becomes a real advantage.'),
-        'Those pre-dawn bus rides at almost 2:00 AM, the early-morning trips to make it before the gates closed, and the '
+        'Those pre-dawn bus rides, the early-morning trips to make it before the gates closed, and the '
         'countless hours spent poring over Book II of the Local Government Code and the LTOM were exhausting at '
         'the time. Looking back, every hour was worth it.',
         ('cta', 'Read: 360 Degrees: My First Post as Acting Municipal Treasurer',

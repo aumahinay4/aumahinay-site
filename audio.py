@@ -192,6 +192,8 @@ def spoken(text):
     s = re.sub(r"\bVAT\b", "vat", s)
     s = re.sub(r"\bDILG\b", "D-I-L-G", s)
     s = re.sub(r"\bIRA\b", "era", s)
+    # Butch 2026-12-05: BCLTE, ICLTE (and ACLTE) are spelled out letter by letter, like DILG.
+    s = re.sub(r"\b([ABI]CLTE)\b", lambda m: "-".join(m.group(1)), s)
     # Butch 2026-11-28: ".dev" is said "dot dev", ".com" "dot com", ".org" "dot org" (aumahinay.dev -> "aumahinay dot dev").
     # Without this the voice drops the dot and says only "dev".
     s = re.sub(r"(?<=\w)\.(dev|com|org)\b", lambda m: " dot " + m.group(1).lower(), s, flags=re.I)
