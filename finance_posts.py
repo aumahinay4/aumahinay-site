@@ -2811,7 +2811,7 @@ FINANCE_POSTS.append({
         'My journey actually began with a closed door. In 2016, as the DOF–BLGF rolled out the SEAL Program, I '
         'could not yet take the exam, because I did not hold a supervisory post at the time.',
         'Instead of getting discouraged, I waited for my window of opportunity. That break arrived in 2017, when '
-        'the BCLTE became an eligibility exam open to anyone who wanted to join the local treasury service. The '
+        'the BCLTE became an eligibility exam open to all qualified applicants who wanted to join the local treasury service. The '
         'moment I learned that I could finally take it, I committed to a six-month review plan.',
         ('h', 'Six Months of Preparation and Knowing the Coverage'),
         'Because the BCLTE confers the Local Treasurer Eligibility (LTE), a second-level eligibility, the '
@@ -2823,9 +2823,9 @@ FINANCE_POSTS.append({
         ('point', 'General Ability', 'Verbal and analytical reasoning, leadership and management, and Republic '
          'Act No. 6713, the Code of Conduct and Ethical Standards for Public Officials and Employees.'),
         ('point', 'Specialized and Technical Area', 'Mobilization of Resources; Management of Local Treasury '
-         'Services; Safekeeping of Local Funds and Records; Preparation and Analysis of Treasury Reports; '
+         'Services; Safekeeping of Local Funds and Records; Preparation and Analysis of Treasury and Treasury-related Reports; '
          'Coordinating and Communicating Local Treasury Matters with Stakeholders; Management of Other Public '
-         'Financial Management (PFM) Areas; and Inter-Government and Other Fund Transfers.'),
+         'Financial Management (PFM) Areas; and Management of Inter-Government and Other Fund Transfers.'),
         'If you are reviewing now, the latest official exam announcement, for the June 2025 BCLTE, gives General '
         'Ability 25% of the exam and the technical area 75%. Within the technical area, Mobilization of '
         'Resources carries the most weight at 35%, followed by Management of Local Treasury Services and '
@@ -2837,7 +2837,7 @@ FINANCE_POSTS.append({
         'the lack of sleep from the overnight trip, I felt calm. I knew I would pass because I had put in the '
         'work, and when the results came out, I did.',
         ('h', 'Stepping Up to the ICLTE in 2018, and How My Master’s Degree Made the Difference'),
-        'Passing the BCLTE gave me the Local Treasurer Eligibility, the requirement for the next level of the '
+        'Passing the BCLTE gave me the Local Treasurer Eligibility, which is required to take the next level of the '
         'SEAL Program: the ICLTE. In 2018, I decided not to lose momentum and applied to take it.',
         'The ICLTE shifts sharply from foundational rules to higher-level fiscal governance and strategic '
         'decision-making. My review expanded to cover its technical areas, the SEAL Level 2 competencies:',
@@ -2874,7 +2874,7 @@ FINANCE_POSTS.append({
          'long. A single case scenario could fill an entire page just to ask one to three questions. This was '
          'especially true in the ICLTE, which tests how well you analyze complex local finance situations, a '
          'skill where graduate-level management and policy training becomes a real advantage.'),
-        'Those overnight bus rides at almost 2:00 AM, the early-morning rush to beat the gate closing, and the '
+        'Those overnight bus rides at almost 2:00 AM, the early-morning trips to make it before the gates closed, and the '
         'countless hours spent poring over Book II of the Local Government Code and the LTOM were exhausting at '
         'the time. Looking back, every hour was worth it.',
         ('cta', 'Read: 360 Degrees: My First Post as Acting Municipal Treasurer',
