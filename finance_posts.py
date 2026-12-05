@@ -2796,7 +2796,7 @@ FINANCE_POSTS.append({
     'category': 'finance',
     'date': 'December 6, 2026',
     'publish_on': '2026-12-06 21:00',
-    'summary': ('Two local treasury exams in two straight years: how a year of daily study, two 1:00 AM bus rides '
+    'summary': ('Two local treasury exams in two straight years: how six months of daily study, two 2:00 AM bus rides '
                 'and my master’s degree carried me through the BCLTE in 2017 and the ICLTE in 2018.'),
     'body': [
         'Passing one specialized government examination is already a milestone. Passing two in consecutive '
@@ -2812,8 +2812,8 @@ FINANCE_POSTS.append({
         'could not yet take the exam, because I did not hold a supervisory post at the time.',
         'Instead of getting discouraged, I waited for my window of opportunity. That break arrived in 2017, when '
         'the BCLTE became an eligibility exam open to anyone who wanted to join the local treasury service. The '
-        'moment I learned that I could finally take it, I committed to a full one-year review plan.',
-        ('h', 'One Year of Preparation and Knowing the Coverage'),
+        'moment I learned that I could finally take it, I committed to a six-month review plan.',
+        ('h', 'Six Months of Preparation and Knowing the Coverage'),
         'Because the BCLTE confers the Local Treasurer Eligibility (LTE), a second-level eligibility, the '
         'coverage is both broad and deeply technical. My primary study references were Book II of the Local '
         'Government Code of 1991 (Republic Act No. 7160), which governs local taxation and fiscal matters, and '
@@ -2830,9 +2830,9 @@ FINANCE_POSTS.append({
         'Ability 25% of the exam and the technical area 75%. Within the technical area, Mobilization of '
         'Resources carries the most weight at 35%, followed by Management of Local Treasury Services and '
         'Safekeeping of Local Funds and Records at 15% each.',
-        'I studied almost every single day for a year. When exam day came in 2017, I had to travel to another '
-        'provincial city just to reach my assigned testing center. I boarded an overnight bus at around 1:00 AM '
-        'and arrived in the city at around 6:00 AM. I may not recall the exact minute I stepped off the bus, but '
+        'I studied almost every single day for about six months. When exam day came in 2017, I had to travel to another '
+        'provincial city just to reach my assigned testing center. I left the bus terminal at almost 2:00 AM '
+        'and arrived in the city at almost 5:00 AM. I may not recall the exact minute I stepped off the bus, but '
         'I am certain that I arrived on time, safely ahead of the closing of the testing center gates. Despite '
         'the lack of sleep from the overnight trip, I felt calm. I knew I would pass because I had put in the '
         'work, and when the results came out, I did.',
@@ -2857,8 +2857,8 @@ FINANCE_POSTS.append({
         'and public expenditure management had already trained me to dissect complex governance problems, weigh '
         'competing fiscal options, and justify administrative decisions. That graduate-level foundation made it '
         'far easier to work through the ICLTE’s analytical scenarios.',
-        'Once again, I paired my academic background with the same disciplined daily study routine. I boarded a '
-        'bus at around 1:00 AM to the same provincial city, arrived at around 6:00 AM, and made sure I was '
+        'Once again, I paired my academic background with the same disciplined daily study routine. I left the '
+        'bus terminal at almost 2:00 AM for the same provincial city, arrived at almost 5:00 AM, and made sure I was '
         'inside the testing venue well before the gates closed at exactly 7:30 AM. And once again, the '
         'preparation paid off: I passed the ICLTE on my first try.',
         ('h', 'Three Lessons for Aspiring Local Treasury Examinees'),
@@ -2874,7 +2874,7 @@ FINANCE_POSTS.append({
          'long. A single case scenario could fill an entire page just to ask one to three questions. This was '
          'especially true in the ICLTE, which tests how well you analyze complex local finance situations, a '
          'skill where graduate-level management and policy training becomes a real advantage.'),
-        'Those overnight bus rides at around 1:00 AM, the early-morning rush to beat the gate closing, and the '
+        'Those overnight bus rides at almost 2:00 AM, the early-morning rush to beat the gate closing, and the '
         'countless hours spent poring over Book II of the Local Government Code and the LTOM were exhausting at '
         'the time. Looking back, every hour was worth it.',
         ('cta', 'Read: 360 Degrees: My First Post as Acting Municipal Treasurer',
