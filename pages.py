@@ -600,7 +600,7 @@ def home():
                 t.p("Public finance & civic tech", class_="eyebrow"),
                 t.h1("Where public finance meets Python"),
                 t.p("Plain-language writing on local treasury work and public finance, free tutorials (Python "
-                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), a free real property tax calculator, a transfer tax calculator, a community tax (cedula) calculator, a business tax calculator, "
+                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), a free real property tax calculator, a transfer tax calculator, a business tax calculator, a community tax (cedula) calculator, "
                     "and notes from building ALTOS. Everything here, this website included, is the work of a "
                     "treasury worker who builds software and websites.",
                     class_="lead"),
@@ -629,7 +629,7 @@ def home():
                      "how the money is shared, the transfer tax when land is sold, donated or inherited, or the yearly "
                      "business tax at permit renewal.",
                      [("Real Property Tax Calculator →", RPT_URL), ("Transfer Tax Calculator →", TRANSFER_URL),
-                      ("Community Tax (Cedula) Calculator →", CEDULA_URL), ("Business Tax Calculator →", BUSINESS_URL)]),
+                      ("Business Tax Calculator →", BUSINESS_URL), ("Community Tax (Cedula) Calculator →", CEDULA_URL)]),
                     ("Learn and practice", "Study Notes and Tutorials",
                      "Local treasury work in plain words, each note with a short quiz, plus beginner-friendly "
                      "Python lessons" + ("." if VOCAB_HELD else " and English vocabulary for exams."),
@@ -657,7 +657,7 @@ def home():
         t.h2("About the author"),
         author_card(contact=True),
         description="Plain-language writing on Philippine local treasury work and public finance, free Python "
-                    "lessons, " + ("" if VOCAB_HELD else "English exam vocabulary ") + "and real property tax, transfer tax, community tax (cedula) and business tax calculators.",
+                    "lessons, " + ("" if VOCAB_HELD else "English exam vocabulary ") + "and real property tax, transfer tax, business tax and community tax (cedula) calculators.",
     )
 
 
@@ -2596,8 +2596,8 @@ def start_here():
              "shows how a treasury system can issue receipts and prepare reports, using made-up data.",
              [item("Free tool", "Real Property Tax Calculator", RPT_URL, "works on any phone"),
               post_link(rpt_post, "Guide") if rpt_post else None,
-              item("Free tool", "Business Tax Calculator", BUSINESS_URL, "for permit renewal"),
               item("Free tool", "Transfer Tax Calculator", TRANSFER_URL, "sale, donation, inheritance"),
+              item("Free tool", "Business Tax Calculator", BUSINESS_URL, "for permit renewal"),
               item("Free tool", "Community Tax (Cedula) Calculator", CEDULA_URL, "person or corporation"),
               item("Free tool", "ALTOS Browser Demo", DEMO_URL, "made-up data")]),
         step(2, "blue", "Learn the basics", "Read the Study Notes in order",
