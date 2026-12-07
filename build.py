@@ -39,6 +39,8 @@ SHORT_LINKS = [
     ("/cedula/", "/tools/cedula-calculator/"),
     ("/transfer-tax-calculator/", "/tools/transfer-tax-calculator/"),
     ("/transfer-tax/", "/tools/transfer-tax-calculator/"),
+    ("/business-tax-calculator/", "/tools/business-tax-calculator/"),
+    ("/business-tax/", "/tools/business-tax-calculator/"),
     ("/demo/", "/tools/altos-demo/"),
     ("/projects/altos-demo/", "/tools/altos-demo/"),  # its address until 2026-11-24 (old #col-issue links still open their screen)
     ("/tutorials/civil-service-vocabulary/", "/tutorials/#english-exam-vocabulary"),  # the series' first address (renamed 2026-11-24)
