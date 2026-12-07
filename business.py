@@ -20,6 +20,7 @@ from pathlib import Path
 import tags as t
 from business_math import DEFAULTS, ESS_AS, KINDS, PAY, SITUS, view
 from cedula import MICROPYTHON
+from related_tools import tax_tools_bar
 from tags import Raw
 
 BUSINESS_URL = "/tools/business-tax-calculator/"
@@ -214,16 +215,6 @@ def _ceiling_table():
         class_="rpt-table lbt-ceilings"), class_="table-scroll")
 
 
-def _related():
-    """Related Tax Tools bar (blueprint): the four calculators in the Free Tools menu order, this one marked."""
-    tools = [(RPT_URL, "Real Property Tax"), (TRANSFER_URL, "Transfer Tax"), (BUSINESS_URL, "Business Tax"),
-             (CEDULA_URL, "Community Tax (Cedula)")]   # same order as the Free Tools menu (Butch 2026-12-07)
-    return t.nav(t.p("Related tax tools", class_="eyebrow"),
-                 t.div([t.span(label, class_="here", aria_current="page") if href == BUSINESS_URL else
-                        t.a(label, href=href) for href, label in tools], class_="lbt-tools"),
-                 class_="lbt-related", aria_label="Related tax tools")
-
-
 def _read_more():
     """Links to the site's longer pieces, shown only once each is live."""
     from pages import live_notes, post_is_live  # imported here: pages.py imports this module
@@ -387,7 +378,7 @@ def business_page():
                     "One-Stop Shop before paying."),
                 class_="disclaimer rpt-disclaimer",
             ),
-            _related(),
+            tax_tools_bar(BUSINESS_URL),
             t.h2("How the calculator works it out"),
             t.ol(
                 t.li(t.b("The ceiling, not a national rate. "), "There is no single business tax rate for the whole "
