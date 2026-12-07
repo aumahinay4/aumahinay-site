@@ -43,6 +43,7 @@ import json
 
 import tags as t
 from counter import counter_box
+from related_tools import tax_tools_bar
 from tags import Raw
 
 RPT_URL = "/tools/rpt-calculator/"
@@ -1154,6 +1155,7 @@ def rpt_page():
                     "Provincial Treasurer's Office and Assessor's Office before making any payment or financial decision."),
                 class_="disclaimer rpt-disclaimer",
             ),
+            tax_tools_bar(RPT_URL),
             *_explanations(),
             t.h2("How the tax is shared"),
             t.p("The basic real property tax, including any interest, is divided by law. In a municipality, the "

@@ -1101,7 +1101,7 @@ h3.rpt-q { margin-bottom: 4px; }
 .lbt-related { margin: 22px 0 8px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
 .lbt-related .eyebrow { margin: 0 0 6px; }
 .lbt-tools { display: flex; flex-wrap: wrap; gap: 8px; }
-.lbt-tools a, .lbt-tools .here { padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 600; font-size: .9rem; text-decoration: none; }
+.lbt-tools a, .lbt-tools .here { color: var(--panel-ink); padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 600; font-size: .9rem; text-decoration: none; }
 .lbt-tools a:hover { border-color: var(--panel-ink); }
 .lbt-tools .here { background: var(--panel-ink); border-color: var(--panel-ink); color: #fff; }
 @media (max-width: 640px) { .rpt-table th, .rpt-table td { padding: 7px 4px; } .rpt-table { font-size: .86em; } }
