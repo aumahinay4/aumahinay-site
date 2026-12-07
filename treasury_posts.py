@@ -5194,15 +5194,21 @@ TREASURY_POSTS = [
             ("point", "Back to the books", "The validated deposit slip comes back to the office and is "
              "attached to the report, so the books, the report and the bank all show the same amount."),
             ("h", "Which Banks May Hold a Local Government’s Money"),
-            "A local government cannot open accounts wherever it likes. The Department of Finance’s "
-            "Department Circular No. 001-2015, dated June 1, 2015, sets the rules for authorized government "
-            "depository banks.",
-            ("point", "Government banks first", "Local governments deposit with government financial "
-             "institutions that hold a universal bank license and a CAMELS rating of at least 3."),
-            ("point", "Collection banks", "Another bank may be used only to collect payments, for a fee, "
-             "and the collections must move to the government bank on the next banking day."),
-            ("point", "Other banks, by exception", "A non-government bank account is allowed only under conditions the circular lists. Among them are the lack of an accessible government bank or collection facility within a twenty-kilometer radius, and security reasons backed by a police certification. Even then, the account may hold only operating funds, and the balance is "
-             "capped at three months of operating expenses or the deposit insurance limit, whichever is lower. That limit was ₱500,000 when the circular was issued."),
+            "A local government cannot open accounts wherever it likes. The rules for authorized government "
+            "depository banks now come from the Department of Finance’s Department Circular No. 01.2017, "
+            "dated May 11, 2017, which the Bureau of Local Government Finance sent to local governments in "
+            "July 2017.",
+            ("point", "Authorized banks first", "Provinces, cities and municipalities keep their money in the "
+             "government depository banks on the authorized list, such as Land Bank and the Development Bank "
+             "of the Philippines. Ask the provincial treasurer for the current list, because bank names and "
+             "authorities change."),
+            ("point", "Other banks, only for a reason", "Another bank is allowed only when the authorized banks "
+             "cannot offer the service needed, cannot be reached within 20 kilometers, or when there is a "
+             "security risk confirmed by the police. The local government keeps the proof on file."),
+            ("point", "A ceiling, then a deadline", "Such an account has a maximum balance by income class, "
+             "from ₱2.5 million for a sixth-class municipality to ₱15 million for a first-class one, and "
+             "₱500,000 for a barangay. Once an authorized bank opens a branch in the area, the money moves "
+             "there within three banking days."),
             ("h", "Keep the Funds Apart"),
             "A treasury does not pour everything into one account. Collections for the General Fund, the "
             "Special Education Fund and trust funds are reported and deposited separately, so that money "
@@ -5238,8 +5244,8 @@ TREASURY_POSTS = [
             ("point", "Deposit intact", "The full amount collected, with nothing taken out (PD 1445, "
              "Section 69)."),
             ("point", "Deposit on time", "Daily, or on the next banking day for late collections."),
-            ("point", "Use the right bank", "Government banks first, under DOF Department Circular No. "
-             "001-2015."),
+            ("point", "Use the right bank", "Authorized government banks first, under DOF Department "
+             "Circular No. 01.2017."),
             ("point", "Let the papers match", "Receipts, report and deposit slip should tell one story."),
             ("h", "Your Part 13 Action Plan"),
             ("point", "If you collect", "Check your last five deposit slips against your reports. Do the "
