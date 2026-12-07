@@ -268,7 +268,7 @@ TERMS = [
         "means": "A bond that protects the government, not the officer, against loss of public money in an "
                  "officer's care. Every officer who holds public funds must be bonded, through the Bureau of the "
                  "Treasury, for an amount based on their maximum accountability.",
-        "law": "Section 305; PD 1445, Section 101; Treasury Circular No. 02-2019",
+        "law": "Section 305; PD 1445, Section 101; Treasury Circular No. 1-2026",
         "more": [NOTE + "accountability-bonds-cash-counts-shortages/"],
         "see": ["Accountable officer"],
     },

@@ -2429,7 +2429,7 @@ BLOG = [
             " lost through the officer's fault, the government has a way to be made whole. Both "
             "Section 101 of PD 1445 and Section 305 of the Local Government Code require it. The "
             "Bureau of the Treasury handles the bonding of accountable officers, under Treasury Circular "
-            "No. 02-2019, dated April 25, 2019.",
+            "No. 1-2026, dated January 22, 2026.",
             "Two details are easy to forget. First, the amount of the bond should follow the size"
             " of the accountability. A collector who now handles far more cash than when the bond"
             " was first set may be bonded for far too little without anyone noticing. Second, "
