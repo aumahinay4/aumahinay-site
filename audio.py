@@ -198,6 +198,11 @@ def spoken(text):
     # Without this the voice drops the dot and says only "dev".
     s = re.sub(r"(?<=\w)\.(dev|com|org)\b", lambda m: " dot " + m.group(1).lower(), s, flags=re.I)
     s = re.sub(r"(?<![\w.])\.(dev|com|org)\b", lambda m: "dot " + m.group(1).lower(), s, flags=re.I)
+    # Butch 2026-12-07: "2:00 AM" is said "two A M", never "two zero zero". Whole hours drop the ":00";
+    # other times keep their minutes ("7:30" -> "seven thirty", "2:05" -> "two oh five").
+    s = re.sub(r"(?<![\d:])(1[0-2]|0?[1-9]):([0-5]\d)(?![\d:])",
+               lambda m: str(int(m.group(1))) + ("" if m.group(2) == "00" else
+                                                 " oh " + m.group(2)[1] if m.group(2)[0] == "0" else " " + m.group(2)), s)
     s = re.sub(r"\be\.g\.,?", "for example,", s)
     s = re.sub(r"\bi\.e\.,?", "that is,", s)
     s = re.sub(r"\bvs\.?(?=\s)", "versus", s)
