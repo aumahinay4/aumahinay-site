@@ -986,7 +986,7 @@ PA_POSTS += [
              "fixed. A pretend one cannot."),
             ("cta", "Read: The ALTOS Framework, Principle 1: Legality First",
              "/blog/altos-framework-legality-first/"),
-            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, Accountable Forms and the RAAF",
+            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, When One Official Receipt Goes Missing",
              "/blog/accountable-forms-blank-receipts/"),
             ("h", "What You Can Do This Week"),
             ("point", "Pick one form",

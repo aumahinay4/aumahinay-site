@@ -1191,7 +1191,7 @@ TREASURY_POSTS = [
              "storeroom is dry and labeled."),
             ("point", "If you are a resident", "Ask whether your local government has a records officer and "
              "an approved disposition schedule."),
-            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, Accountable Forms and the RAAF", "/blog/accountable-forms-blank-receipts/"),
+            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, When One Official Receipt Goes Missing", "/blog/accountable-forms-blank-receipts/"),
             ("cta", "Read: Inside the Local Treasury, Part 9: When COA Writes, From Audit Memo to Disallowance", "/blog/when-coa-writes/"),
             ("cta", "Read: Inside the Local Treasury, Part 20: Who Does What in the Treasurer’s Office", "/blog/inside-the-treasurers-office/"),
             ("cta", "Read: Inside the Local Treasury, Part 12: The Surprise Cash Count, and What a Shortage Means", "/blog/cash-counts-and-shortages/"),
@@ -3476,15 +3476,15 @@ TREASURY_POSTS = [
             "treasurer arrived about a tax on his printing?",
             "The clerk smiled. It was a question she heard about once a year, usually from someone who had "
             "just paid the municipality and assumed that settled everything.",
-            "(The print shop, its owner and the figures are invented for this post. The sections of the Local "
-            "Government Code described below are real and are cited.)",
+            "(The print shop, its owner and every peso amount here are made up for teaching. The Code "
+            "sections are real.)",
             "Part 25 covered the idle land tax. This part returns to taxes on business, and to one that the "
             "Local Government Code gives to the province rather than the municipality: the tax on the business of "
             "printing and publication. You will learn what it covers, who may levy it and at what rate, how "
             "a shop in its first year is taxed, what is exempt, and how it fits with the fees the municipality "
             "collects.",
-            ("photo", "blog/finance-printing.jpg", "The printing and publication tax: levied by the province "
-             "or city, up to half of one percent of last year’s gross receipts, with school texts exempt. "
+            ("photo", "blog/finance-printing.jpg", "The printing and publication tax: a provincial and city "
+             "tax on printers and publishers, with prescribed school texts exempt. "
              "(Illustration: Butch Mahinay, aumahinay.dev)", "medium"),
             ("h", "What It Covers"),
             "Section 136 of the Local Government Code of 1991 allows the province to tax the business of "
@@ -3495,18 +3495,16 @@ TREASURY_POSTS = [
              "customers, and the business that publishes its own materials."),
             "Part 24 showed that the franchise tax in Section 137 has almost the same structure. Both are "
             "provincial taxes on a particular kind of business, measured by gross receipts.",
-            ("h", "Who May Levy It, and How Much"),
-            ("point", "Who levies it", "The province. Under Section 151, a city may also levy the taxes a "
-             "province may, with rates up to 50 percent higher than the provincial maximum."),
-            ("point", "The base", "The gross annual receipts for the preceding calendar year."),
-            ("point", "The ceiling", "Not more than 50 percent of 1 percent, which is half of one percent, "
-             "or 0.5 percent."),
-            ("point", "A business in its first year", "Not more than one-twentieth of 1 percent of the "
-             "capital investment, or 0.05 percent."),
-            ("point", "From the second year", "The tax is based on the gross receipts for the preceding "
-             "calendar year, regardless of when the business started to operate."),
-            "As always, the provincial or city revenue code sets the actual rate within the ceiling. Read "
-            "it before quoting a number.",
+            ("h", "The Rate: Borrowed From Part 24"),
+            "If you read Part 24, you already know the numbers, because Section 136 uses the same ceilings "
+            "as the franchise tax in Section 137. In short: the province may charge up to 0.5 percent of the "
+            "shop’s gross receipts from the year before; a shop in its first year pays up to 0.05 percent of "
+            "its capital investment instead; and a city may go up to 50 percent higher under Section 151. "
+            "Part 24 walks through those ceilings in detail, so this part spends its time on what is "
+            "different for a print shop: what counts as printing, and the school-text exemption.",
+            "One reminder still matters at the counter. The Code sets only the ceiling. The provincial or "
+            "city revenue code sets the rate the shop actually pays, so read that code before quoting a "
+            "number.",
             ("h", "The Exemption for School Texts"),
             "Section 136 exempts receipts from the printing or publishing of books or other reading materials "
             "prescribed by the Department of Education, Culture and Sports as school texts or references. "
@@ -3520,7 +3518,7 @@ TREASURY_POSTS = [
              "are printing for a school, but they are not books or reading materials prescribed as texts. "
              "Those receipts remain taxable."),
             ("h", "A Worked Example"),
-            "The numbers below are invented to show the arithmetic. They are not any province’s actual rate.",
+            "Every figure here is made up to show the steps. No province’s real rate is used.",
             ("point", "Gross receipts, 2026", "₱2,000,000 in total. Of this, ₱400,000 came from printing "
              "reading materials prescribed as school references, with the documents to prove it."),
             ("point", "Taxable receipts", "₱2,000,000 − ₱400,000 = ₱1,600,000."),
@@ -3529,7 +3527,7 @@ TREASURY_POSTS = [
             ("point", "The same shop in a city", "A city may go up to 50 percent above the provincial "
              "ceiling under Section 151. At 0.75 percent, the tax on ₱1,600,000 would be ₱12,000."),
             ("point", "A new shop", "A shop that opens in 2027 with a capital investment of ₱600,000 owes "
-             "not more than 0.05 percent, or ₱300, for its first year. In 2028 it is taxed on its 2027 "
+             "not more than 0.05 percent, or ₱300, for its first year. In 2028, it is taxed on its 2027 "
              "receipts."),
             ("photo", "blog/finance-printing-steps.jpg", "Computing the printing and publication tax: "
              "remove the exempt school-text receipts, then apply the rate. Figures are invented. "
@@ -3560,13 +3558,15 @@ TREASURY_POSTS = [
             ("h", "Mistakes to Avoid"),
             ("point", "Assuming the municipality collects it", "Section 136 gives it to the province, and to cities."),
             ("point", "Exempting everything printed for a school", "Only prescribed school texts and references."),
-            ("point", "Using this year’s receipts", "The base is the preceding calendar year."),
+            ("point", "Quoting the Code’s ceiling as the rate", "The provincial or city revenue code sets the actual rate."),
             ("point", "No proof for the exemption", "Keep the order and the document that prescribes the material."),
             ("h", "What to Remember"),
-            ("point", "A provincial and city tax", "Section 136, with Section 151 for cities."),
-            ("point", "Half of one percent at most", "Of the preceding year’s gross receipts."),
-            ("point", "First year: capital investment", "Not more than one-twentieth of 1 percent."),
-            ("point", "School texts are exempt", "Receipts from prescribed texts and references."),
+            ("point", "The province’s tax, not the municipality’s", "Section 136 gives it to provinces, and "
+             "Section 151 to cities."),
+            ("point", "Same ceilings as the franchise tax", "See Part 24 for the numbers."),
+            ("point", "Exempt receipts come out first", "Only receipts from DepEd-prescribed texts and "
+             "references, with proof."),
+            ("point", "The permit fee is separate", "The municipality still charges its regulatory fees."),
             ("h", "Your Part 26 Action Plan"),
             ("point", "If you run a print shop", "Ask the provincial treasurer’s office whether you are "
              "listed, and what records to bring."),
@@ -3783,7 +3783,7 @@ TREASURY_POSTS = [
             ("point", "The same company in a city", "If the receipts had been realized in a city whose code "
              "uses the full 50 percent allowance, the rate could reach 0.75 percent, or ₱300,000."),
             ("point", "A new franchise", "A new radio station starts operating under its franchise in 2027, with a capital investment "
-             "of ₱10,000,000. Its first-year tax may not exceed 0.05 percent, or ₱5,000. In 2028 it is taxed "
+             "of ₱10,000,000. Its first-year tax may not exceed 0.05 percent, or ₱5,000. In 2028, it is taxed "
              "on its 2027 gross receipts, even if it operated for only a few months."),
             ("photo", "blog/finance-franchise-steps.jpg", "How the franchise tax is computed: last year’s "
              "gross receipts for an established franchise, the capital investment for a new one. Figures are "
@@ -4500,7 +4500,7 @@ TREASURY_POSTS = [
             "receipts in order.",
             ("cta", "Read: Inside the Local Treasury, Part 15: Fee or Tax? Why the Difference Matters", "/blog/fee-or-tax/"),
             ("cta", "Read: Inside the Local Treasury, Part 13: From the Cash Box to the Bank, Why Deposits Cannot Wait", "/blog/deposits-cash-box-to-bank/"),
-            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, Accountable Forms and the RAAF", "/blog/accountable-forms-blank-receipts/"),
+            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, When One Official Receipt Goes Missing", "/blog/accountable-forms-blank-receipts/"),
             ("cta", "Read: Inside the Local Treasury, Part 18: Paid Too Much? Refunds, Tax Credits and Protests", "/blog/local-tax-refunds-and-credits/"),
             ("ask", "Does your local government’s public market pay for itself? Have you ever seen its budget?"),
         ],
@@ -5003,7 +5003,7 @@ TREASURY_POSTS = [
             "proposed change to the fee schedule.",
             ("cta", "Read the study note: Fees and charges", "/study-notes/fees-and-charges/"),
             ("cta", "Read: Inside the Local Treasury, Part 2: The January Rush and Your Business Permit", "/blog/january-rush-business-permit/"),
-            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, Accountable Forms and the RAAF", "/blog/accountable-forms-blank-receipts/"),
+            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, When One Official Receipt Goes Missing", "/blog/accountable-forms-blank-receipts/"),
             ("cta", "Read: Inside the Local Treasury, Part 14: Closing a Business the Right Way", "/blog/closing-a-business-the-right-way/"),
             ("ask", "Which line on your business permit assessment have you wondered about?"),
         ],
@@ -5254,7 +5254,7 @@ TREASURY_POSTS = [
             "deposit run for the whole office. The cabinet has been empty on weekends ever since.",
             ("cta", "Read the study note: Collection and deposit", "/study-notes/collection-and-deposit/"),
             ("cta", "Read: Inside the Local Treasury, Part 12: The Surprise Cash Count, and What a Shortage Means", "/blog/cash-counts-and-shortages/"),
-            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, Accountable Forms and the RAAF", "/blog/accountable-forms-blank-receipts/"),
+            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, When One Official Receipt Goes Missing", "/blog/accountable-forms-blank-receipts/"),
             ("cta", "Read: Inside the Local Treasury, Part 7: From Budget to Check, How a Local Government Pays Its Bills", "/blog/from-budget-to-check/"),
             ("ask", "How far is the nearest bank from your town hall? How does your treasury handle the trip?"),
         ],
@@ -5265,35 +5265,30 @@ TREASURY_POSTS = [
         "publish_on": "2027-01-20 21:00",  # blog rotation, one series a day (Butch 2026-11-14)
         "slug": "cash-counts-and-shortages",
         "category": "treasury",
-        "summary": ("An auditor can walk in and count a collector’s cash at any time. This post walks through a "
-                   "cash count, how a shortage is computed, why the law treats a missing peso so seriously, and "
-                   "the habits that keep an honest collector safe."),
+        "summary": ("An auditor can walk in and count a collector’s cash at any time. Stand beside one collector "
+                   "through a surprise count: the tally by denomination, the shortage computed to the peso, "
+                   "the places a small shortage can hide, and the five-minute habit that makes the next "
+                   "count a non-event."),
         "body": [
             "At three in the afternoon, two people from the audit team walked up to a collector’s window and "
             "asked her to stop accepting payments. They were there for a cash count. She had not been told "
             "in advance, and that was the point. She closed her drawer, brought out her booklet of receipts "
             "and her cash box, and waited. She was nervous, though she had no reason to be. Or so she hoped.",
             "(The collector, the auditors and the office are invented for teaching, and so are the figures.)",
-            "A cash count is one of the simplest controls in public finance. When you "
-            "finish reading, you will know who answers for public money, how a cash count is done, how a "
-            "shortage is computed, what the law says when cash is short or lost, and the daily habits that "
-            "make a surprise count a non-event.",
+            "A cash count is one of the simplest controls in public finance. When you finish reading, you "
+            "will know how a count is done at the window, how cash is tallied by denomination, how a "
+            "shortage is computed, where a small shortage can hide, and how to run your own count every day, "
+            "so the auditor’s count holds no surprises.",
             ("photo", "blog/finance-cash-count.jpg", "The cash count: list the receipts, count the cash, "
              "compare the two, and explain any difference at once. (Illustration: Butch Mahinay, "
              "aumahinay.dev)", "medium"),
-            ("h", "Who Answers for Public Money"),
-            "Under the Government Auditing Code, Presidential Decree No. 1445, any officer whose duties "
-            "permit or require the possession or custody of government funds or property is accountable for "
-            "them and for their safekeeping (Section 101). In a local treasury, that includes the treasurer, "
-            "cashiers, collectors and disbursing officers. The same section requires these officers to be "
-            "bonded.",
-            ("point", "The bond", "A fidelity bond, processed through the Bureau of the Treasury, protects the government, not the officer. It is there to make the government whole if public money is lost, and it does not clear the officer of liability."),
-            ("point", "The head of the office", "The head of each agency is immediately and primarily "
-             "responsible for all its funds and property, and those under the head answer to the head "
-             "(Section 102)."),
-            ("point", "Supervision", "A head who fails to supervise accountable officers with due care can "
-             "be held jointly and solidarily liable with the officer who is primarily accountable (Section "
-             "104)."),
+            ("h", "Why the Count Comes Unannounced"),
+            "Under Section 348 of the Local Government Code, the books, accounts and cash of the treasurer "
+            "and of every accountable officer are open to the Commission on Audit at any time. A count that "
+            "is announced the day before proves only that the money could be gathered by morning. A count "
+            "that arrives without warning shows what is actually in the box. That is why an honest collector "
+            "has nothing to lose from surprise counts, and much to gain: each clean count is a record in her "
+            "favor.",
             ("quote", "A collector holds the public’s money for a few hours. The law expects it back in full."),
             ("h", "How a Cash Count Works"),
             "A cash count compares two things: what the records say the collector should have, and what the "
@@ -5307,221 +5302,201 @@ TREASURY_POSTS = [
              "listed one by one and checked against the receipts they paid for."),
             ("point", "Compare and sign", "If the two totals match, the count is clean. If they do not, the "
              "difference is recorded, and the collector is asked to explain it."),
+            ("h", "Counting by Denomination"),
+            "Counting a pile of mixed bills in one pass invites mistakes. Sorting by denomination first, then "
+            "multiplying, gives a figure anyone can check. Here is the collector’s box.",
+            ("point", "₱1,000 bills", "25 pieces, ₱25,000."),
+            ("point", "₱500 bills", "14 pieces, ₱7,000."),
+            ("point", "₱200 bills", "15 pieces, ₱3,000."),
+            ("point", "₱100 bills", "22 pieces, ₱2,200."),
+            ("point", "₱50 bills", "9 pieces, ₱450."),
+            ("point", "₱20 bills and coins", "₱300 in all."),
+            ("point", "Total cash", "₱25,000 + ₱7,000 + ₱3,000 + ₱2,200 + ₱450 + ₱300 = ₱37,950."),
             ("h", "Computing a Shortage: A Worked Example"),
-            "Here is the count at our collector’s window, step by step.",
+            "Now the cash is set against the receipts, step by step.",
             ("point", "Last deposit", "Covered receipts up to number 7820."),
             ("point", "Receipts issued since", "Numbers 7821 to 7864, which total ₱38,450. That is her "
              "accountability for undeposited collections."),
-            ("point", "Cash counted", "₱37,950 in bills and coins."),
+            ("point", "Cash counted", "₱37,950, from the tally above."),
             ("point", "Checks on hand", "One check for ₱300, payable to the municipality and matching a "
              "receipt in the series."),
             ("point", "Total on hand", "₱37,950 plus ₱300 equals ₱38,250."),
             ("point", "Shortage", "₱38,450 minus ₱38,250 equals ₱200."),
-            "Two hundred pesos. She looked at the figure twice. Then she remembered: a taxpayer had paid "
-            "₱200 that morning, and she had written the receipt, but had she put the money in the box? A "
-            "small shortage still has to be explained and restored right away. The size of the amount does "
-            "not change the duty.",
-            ("h", "Why a Missing Peso Is Serious"),
-            "A shortage is more than an accounting problem. Article 217 of the Revised Penal Code, on "
-            "malversation of public funds, says that when a public officer fails to have public funds or "
-            "property duly forthcoming upon demand by a duly authorized officer, that failure is prima facie "
-            "evidence that the officer put the missing funds or property to personal use.",
-            "Prima facie means that the law presumes it until the officer proves otherwise. That is why an "
-            "honest collector with a sloppy cash box is still in danger. The presumption does not ask "
-            "whether the officer is a good person. It asks whether the money is there.",
-            ("point", "Liability for funds", "An officer accountable for funds is liable for all losses that "
-             "result from their unlawful deposit, use or application, and for losses caused by negligence "
-             "in keeping them (PD 1445, Section 105)."),
-            ("point", "Orders from above", "Acting on a superior’s instruction does not relieve an "
-             "accountable officer of liability, unless the officer notified the superior in writing that "
-             "the payment was illegal (PD 1445, Section 106)."),
-            ("h", "When the Treasurer Is Found Short"),
-            "The Government Auditing Code has a rule for the most serious case. When an examination of a "
-            "local treasurer’s accounts shows a shortage in the cash that should be on hand, the examining "
-            "officer takes full possession of the office and its contents, notifies the Commission on Audit "
-            "and the local chief executive, closes the treasurer’s accounts up to the date of possession, "
-            "and carries on the office’s public business for the time being (PD 1445, Section 46).",
-            ("h", "Losses That Are Not the Officer’s Fault"),
-            "Robbery, fire and flood happen. The law gives an honest officer a way to be cleared. When "
-            "government funds or property are lost in transit, or through fire, theft or another casualty, "
-            "the officer must notify the Commission on Audit or the auditor at once, and file an "
-            "application for relief, with the available evidence, within thirty days of the loss, unless a "
-            "longer period is allowed in a particular case (PD 1445, Section 73).",
-            "Missing that deadline can cost the officer the relief. If you are ever robbed while carrying "
-            "collections, the police report is only the first paper. The application for relief is the one "
-            "that protects you.",
-            ("h", "Habits That Make a Surprise Count a Non-Event"),
-            ("point", "Count your own cash every day", "Before the end of the day, total your receipts and "
-             "count your box. A gap you find at four o’clock is easier to explain than one an auditor finds "
-             "the next morning."),
-            ("point", "Deposit intact and on time", "The Government Auditing Code requires collecting "
-             "officers to deposit the full amounts they collect (PD 1445, Section 69). Do not pay expenses "
-             "out of collections."),
-            ("point", "Never mix your own money with public money", "Keep your personal wallet away from the "
-             "cash box, and never lend from collections, even for an hour."),
-            ("point", "Keep checks matched to receipts", "Each check should point to the receipt it paid."),
-            ("point", "Keep your bond current", "Know when it expires and what amount it covers."),
-            ("point", "Object in writing", "If you are told to release money in a way you believe is "
-             "illegal, put your objection on paper before you act."),
+            "Two hundred pesos. She looked at the figure twice. A small shortage still has to be explained "
+            "and restored right away. The size of the amount does not change the duty.",
+            ("h", "Where a Small Shortage Can Hide"),
+            "Before anyone assumes the worst, these are the first places to look. Each one leaves a trail "
+            "in the receipts, the checks or the box.",
+            ("point", "Change given twice", "A taxpayer paid with a large bill, and the change went out "
+             "once from the box and once more from the drawer."),
+            ("point", "A receipt written for the wrong amount", "Compare each receipt in the series with "
+             "the payment it records."),
+            ("point", "A check listed at the wrong figure", "Read each check’s amount in words, not just in "
+             "numbers."),
+            ("point", "Personal money in the same place", "When the collector’s own bills sit beside public "
+             "money, a peso can move from one to the other without anyone noticing."),
+            ("h", "What Is at Stake"),
+            "A shortage is more than an accounting problem. Under Article 217 of the Revised Penal Code, when "
+            "a public officer fails to produce public funds on demand by an authorized officer, that failure "
+            "is prima facie evidence that the officer used them for personal purposes. The presumption does "
+            "not ask whether the officer is a good person. It asks whether the money is there.",
+            "The study note on accountability explains the rest of the law: who counts as an accountable "
+            "officer, the fidelity bond, the liability of the head of office, what happens when a treasurer "
+            "is found short, and how an officer applies for relief after a robbery or fire.",
+            ("cta", "Read the study note: Accountability: bonds, cash counts and shortages", "/study-notes/accountability-bonds-cash-counts-shortages/"),
+            ("h", "The Five-Minute Self-Count"),
+            "The best defense against a surprise count is to do one yourself before closing every day. Once "
+            "it becomes a habit, it fits in five minutes.",
+            ("point", "Minute one", "Write the first and last receipt numbers since your last deposit."),
+            ("point", "Minute two", "Total the receipts."),
+            ("point", "Minutes three and four", "Sort and tally the cash by denomination, then list the "
+             "checks."),
+            ("point", "Minute five", "Compare. If there is a difference, trace it now, while the day is "
+             "still fresh."),
+            "A gap you find at four o’clock is easier to explain than one an auditor finds the next morning.",
             ("h", "For Taxpayers"),
             "Always ask for an official receipt, and check that its amount matches what you paid. The "
             "receipt is your proof of payment, and it is also what lets an auditor find any money that did "
             "not reach the treasury. Every receipt you insist on helps keep a collector honest and helps "
             "clear an honest one.",
             ("h", "Mistakes to Avoid"),
-            ("point", "Leaving collections undeposited for days", "Money in a box is exposed to loss and to "
-             "suspicion."),
+            ("point", "Counting mixed bills in one pass", "Sort by denomination first."),
             ("point", "Using the cash box for change from your own wallet", "It blurs whose money is whose."),
             ("point", "Waiting to explain a shortage", "Explain and restore it at once."),
-            ("point", "Forgetting the 30-day deadline after a robbery", "File the application for relief "
-             "on time."),
+            ("point", "Skipping your own count on a busy day", "Busy days are when mistakes happen."),
             ("h", "What to Remember"),
-            ("point", "Accountable officers answer for public money", "And they must be bonded (PD 1445, "
-             "Section 101)."),
             ("point", "A cash count compares records with cash", "Receipts since the last deposit against "
              "what is in the box."),
+            ("point", "Tally by denomination", "It gives a figure anyone can check."),
+            ("point", "Trace before you assume", "Start with the receipts, the checks and your own wallet."),
             ("point", "Failure to produce funds on demand is serious", "Under Article 217, it is prima facie "
              "evidence of malversation."),
-            ("point", "Honest losses can be relieved", "Notify at once and file within 30 days."),
             ("h", "Your Part 12 Action Plan"),
-            ("point", "If you handle collections", "Do your own cash count before closing today, using the "
-             "steps above."),
+            ("point", "If you handle collections", "Do the five-minute self-count before closing today."),
             ("point", "If you supervise collectors", "Hold one unannounced count this month, and treat a "
              "clean result as good news, not as wasted time."),
             ("point", "If you pay taxes or fees", "Check the next official receipt you receive before you "
              "leave the window."),
-            "The ₱200 turned up in the collector’s own wallet. While making change that morning, she had slipped the taxpayer’s bills in with her own money by mistake. She restored "
-            "it on the spot, the auditors noted the explanation, and the next morning she bought a separate "
-            "coin purse for her own money. She has not mixed the two since.",
-            ("cta", "Read the study note: Accountability: bonds, cash counts and shortages", "/study-notes/accountability-bonds-cash-counts-shortages/"),
-            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, Accountable Forms and the RAAF", "/blog/accountable-forms-blank-receipts/"),
+            "The ₱200 turned up in the collector’s own wallet. While making change that morning, she had "
+            "slipped the taxpayer’s bills in with her own money by mistake. She restored it on the spot, the "
+            "auditors noted the explanation, and the next morning she bought a separate coin purse for her "
+            "own money. She has not mixed the two since.",
+            ("cta", "Read: Inside the Local Treasury, Part 11: The Blank Receipt Problem, When One Official Receipt Goes Missing", "/blog/accountable-forms-blank-receipts/"),
             ("cta", "Read: Inside the Local Treasury, Part 9: When COA Writes, From Audit Memo to Disallowance", "/blog/when-coa-writes/"),
             ("cta", "Read: Inside the Local Treasury, Part 8: Cash Advances, the Money You Must Account For Later", "/blog/cash-advances-explained/"),
             ("ask", "Have you ever been part of a surprise cash count, on either side of the window? What did it teach you?"),
         ],
     },
     {
-        "title": "Inside the Local Treasury, Part 11: The Blank Receipt Problem, Accountable Forms and the RAAF",
+        "title": "Inside the Local Treasury, Part 11: The Blank Receipt Problem, When One Official Receipt Goes Missing",
         "date": "January 18, 2027",
         "publish_on": "2027-01-18 21:00",  # blog rotation, one series a day (Butch 2026-11-14)
         "slug": "accountable-forms-blank-receipts",
         "category": "treasury",
         "summary": ("A blank official receipt has no value, yet losing one can cause more trouble than losing "
-                   "cash. That is why receipts are counted by serial number. Follow a booklet through a "
-                   "treasury, see what the RAAF report shows, and learn what to do when a form goes missing."),
+                   "cash. Follow one missing receipt from the moment the gap shows up to the moment it is "
+                   "found, and learn how to check your own receipt at the window."),
         "body": [
             "A collector at a public market finished her day, counted her cash and balanced her report. "
-            "Everything matched, except one thing. In her booklet of official receipts, number 4517 was "
-            "missing. Not used, not cancelled, just gone. The cash was complete, so she wondered whether it "
-            "mattered. Her supervisor told her it mattered more than she thought.",
+            "Everything matched, except one thing. When she wrote down the receipt numbers she had used, "
+            "the list jumped from 30289 to 30291. Receipt 30290 was not in her report. The cash was "
+            "complete, so she wondered whether it mattered. Her supervisor told her it mattered more than "
+            "she thought.",
             "(The collector and the market are a composite. No real person, office or form is described.)",
             "A missing receipt is a door left open. Anyone holding a blank official receipt could collect money "
             "that never reaches the treasury, and the taxpayer would walk away believing they had paid. "
-            "Stay with me to the end, and you will know what accountable forms are, how a booklet moves "
-            "from the supplier to the collector and back, how the RAAF report keeps every serial number in "
-            "view, and the habits that keep a collector safe.",
+            "Stay with me to the end, and you will know how a missing number shows up, how to search for it "
+            "step by step, what the law asks when a form is truly lost, and how a taxpayer can check a "
+            "receipt before leaving the window.",
             ("photo", "blog/finance-accountable-forms.jpg", "Accountable forms: counted by serial number, "
-             "issued in order, reported in the RAAF, and reported at once when lost. (Illustration: Butch "
-             "Mahinay, aumahinay.dev)", "medium"),
-            ("h", "What Makes a Form Accountable"),
-            "Some printed forms are worth nothing until they are used, but become proof of payment once they "
-            "are. Official receipts, community tax certificates and cash tickets are examples. Because of "
-            "that, the officer who holds them answers for every one, by serial number, until it is used, "
-            "cancelled or returned.",
-            ("point", "Official receipts for general collections", "Accountable Form No. 51 is an official "
-             "receipt used for taxes, fees and charges."),
-            ("point", "Official receipts for real property tax", "Accountable Form No. 56 shows the "
-             "property, its assessed value, and the basic tax and Special Education Fund separately."),
-            ("point", "Community tax certificates", "The cedula from Part 3, for individuals and "
-             "corporations."),
-            ("point", "Cash tickets", "Forms with a printed money value, such as those sold at markets. For "
-             "these, a missing piece can mean a liability for its face value."),
+             "issued in order, and reported at once when lost. (Illustration: Butch Mahinay, "
+             "aumahinay.dev)", "medium"),
+            ("h", "Why a Blank Piece of Paper Matters"),
+            "An official receipt is proof that the treasury received money. That is exactly what makes a "
+            "blank one dangerous. It is printed with a serial number, issued to a collector who signs for "
+            "it, and counted until it is used, cancelled or returned. The study note on accountable forms "
+            "lists the kinds of forms, follows a booklet from the supplier to the collector, and explains "
+            "the monthly RAAF report. This part looks at the day something goes wrong.",
+            ("cta", "Read the study note: Accountable forms and the RAAF", "/study-notes/accountable-forms-and-raaf/"),
             ("quote", "A blank receipt is worth nothing until someone uses it. That is exactly why it must be "
              "counted."),
-            ("h", "The Life of a Booklet"),
-            ("point", "Supply", "The treasurer obtains forms from the provincial treasurer’s office or "
-             "directly from the National Printing Office."),
-            ("point", "Custody", "The stock is kept in a safe place, and every booklet received is recorded "
-             "by form number and serial numbers."),
-            ("point", "Issue", "Booklets are issued to collectors in serial order, and the collector signs "
-             "for them. From that moment, the collector answers for every receipt inside."),
-            ("point", "Use", "Receipts are used in serial order, one per payment. A spoiled receipt is marked "
-             "“Cancelled,” with all its copies left in the booklet."),
-            ("point", "Return", "A finished booklet, with its copies, goes back to the treasurer and is kept "
-             "for audit."),
-            ("h", "The RAAF: Four Numbers That Must Agree"),
-            "The Report of Accountability for Accountable Forms, or RAAF, is how a collector reports the "
-            "forms in their care. For each kind of form, it shows the quantity and the first and last serial "
-            "numbers in four columns:",
-            ("point", "Beginning balance", "Forms on hand at the start of the period."),
-            ("point", "Receipts", "Forms received during the period."),
-            ("point", "Issued", "Forms used, including cancelled ones, or issued to others."),
-            ("point", "Ending balance", "Forms still on hand at the end of the period."),
-            "The arithmetic must hold: beginning balance plus receipts, minus issued, equals ending balance. "
-            "Each collector prepares a RAAF every month. The liquidating officer combines them into a "
-            "Consolidated RAAF, or CRAAF, submitted on or before the 5th day of the following month.",
-            ("h", "A Worked Example"),
-            ("point", "June 1", "A collector holds two booklets, serial numbers 12401 to 12500: 100 "
-             "receipts."),
-            ("point", "June 10", "She receives five more booklets, 12501 to 12750: 250 receipts."),
-            ("point", "During June", "She uses 12401 to 12580, including two cancelled: 180 receipts."),
-            ("point", "Ending balance", "100 + 250 − 180 = 170 receipts, serial numbers 12581 to 12750. "
-             "Check: 12750 − 12581 + 1 = 170."),
-            "When the count and the serial numbers agree, the RAAF tells a clean story. When they do not, "
-            "the gap is where the questions start.",
-            ("h", "What Auditors Look For"),
-            "COA auditors match the serial numbers on the RAAF against the receipts, the reports of "
-            "collections and deposits, and the deposits themselves. A gap or a repeated number stands out. "
-            "If receipt 4517 appears in no report and is not marked cancelled, someone must explain where it "
-            "went.",
-            "That is why the collector’s complete cash did not settle the matter. The cash proved what she "
-            "collected with the receipts she used. It said nothing about a receipt someone else might use.",
-            ("h", "When a Form Goes Missing"),
-            ("point", "Report it at once", "Tell the treasurer and the COA auditor the same day. A late "
-             "report looks worse than an early one."),
-            ("point", "Apply for relief when the law allows", "Under Section 73 of PD 1445, when government "
-             "funds or property are lost through fire, theft or other casualty, the accountable officer "
-             "notifies COA immediately and files an application for relief, with evidence, within 30 days."),
-            ("point", "Expect a question about care", "Relief is given only when the evidence shows the "
-             "loss was not due to the officer’s negligence."),
-            ("h", "Habits That Keep a Collector Safe"),
-            ("point", "Never pre-sign or pre-fill receipts", "A signed blank receipt is a gift to anyone who "
-             "finds it."),
-            ("point", "Never lend a booklet", "Not even for a few minutes. The collector who signed for it "
-             "answers for it."),
-            ("point", "Never use another collector’s booklet", "Every receipt must come from your own "
-             "issued series."),
-            ("point", "Count at the start and end of the day", "And lock unused booklets away."),
+            ("h", "How a Missing Number Shows Up"),
+            "Receipts are used in serial order, so the numbers used in a day should form an unbroken run. "
+            "A gap is easy to see once the numbers are written down. Here is the collector’s day.",
+            ("point", "Booklets in use", "Two booklets of 50 receipts, numbered 30251 to 30350. She started "
+             "the day at 30251."),
+            ("point", "Receipts in her report", "30251 to 30289, then 30291 to 30310."),
+            ("point", "Count them", "30289 − 30251 + 1 = 39, and 30310 − 30291 + 1 = 20. That is 59 receipts."),
+            ("point", "What the run should be", "30251 to 30310 is 30310 − 30251 + 1 = 60 receipts."),
+            ("point", "The gap", "60 − 59 = 1. Receipt 30290 is unaccounted for."),
+            "Notice that her cash could not reveal this. The cash matched the 59 receipts she reported. A "
+            "missing blank receipt changes no total. Only the serial numbers show it.",
+            ("h", "The Search, Step by Step"),
+            "A gap does not always mean a lost form. There are three possibilities, and each one is checked "
+            "in order.",
+            ("point", "Step 1: Look at the booklet", "If the duplicate and triplicate copies of 30290 are "
+             "still in the booklet and filled in, the receipt was used. The payment is real, and it is "
+             "missing from the report, not from the booklet. Find the money and add it."),
+            ("point", "Step 2: Check for a spoiled receipt", "If the copies are filled in but crossed out, "
+             "the receipt may have been spoiled and torn out by mistake. A spoiled receipt is marked "
+             "cancelled, and every copy is kept in the booklet."),
+            ("point", "Step 3: Search the workplace", "If the copies are blank and the original is gone, a "
+             "blank receipt has left the booklet. Search the counter, the collection bag and the "
+             "collector’s papers, with the supervisor present."),
+            ("point", "Step 4: Report the result", "Whatever the search finds, the treasurer is told the same "
+             "day, and the finding is written down."),
+            ("h", "What the Law Asks When a Form Is Truly Lost"),
+            "If the search finds nothing, timing matters. When government funds or property are lost in "
+            "transit, or through fire, theft or another casualty, Section 73 of Presidential Decree No. 1445 "
+            "requires the accountable officer to notify the Commission on Audit or its auditor immediately "
+            "and to apply for relief, with evidence, within 30 days, unless a longer period is allowed. "
+            "Credit is given only when the evidence warrants it, so the officer should expect questions "
+            "about how the form was kept. A form that is simply missing should still be reported to the "
+            "treasurer at once, in writing.",
+            "COA auditors later match serial numbers against the receipts, the collection reports and the "
+            "deposits. A number that appears nowhere, and is not marked cancelled, will be asked about. It "
+            "is far better for that question to be answered in a report the collector filed on day one.",
             ("h", "What Taxpayers Can Do"),
-            "Always ask for an official receipt, and look at it before you leave the window. Check that it "
-            "has a serial number, the correct amount and the date. A handwritten note, an acknowledgment slip "
-            "or a receipt from a booklet that looks different from the usual is worth a polite question. Your receipt is your proof, and the treasury’s record that the money arrived. For real property tax, the receipt should also show the property, and the basic tax and the Special Education Fund as separate amounts. Keep these receipts with the tax declaration, as Part 5 advised.",
+            "The blank receipt problem is also the taxpayer’s problem, because a receipt from a missing "
+            "booklet would look real. A few seconds at the window protect you.",
+            ("point", "Ask for an official receipt every time", "A handwritten note or an acknowledgment slip "
+             "is not proof of payment."),
+            ("point", "Read it before you leave", "Check the serial number, the amount, the date and your "
+             "name."),
+            ("point", "For real property tax", "The receipt should show the property, and the basic tax and "
+             "the Special Education Fund as separate amounts."),
+            ("point", "If something looks different", "A receipt that looks unlike the usual form is worth a "
+             "polite question to the treasurer’s office."),
+            "Keep your receipts with the tax declaration, as Part 5 advised. Your receipt is your proof, "
+            "and the treasury’s record that the money arrived.",
             ("h", "For Treasury Workers"),
-            ("point", "Issue in order, record every booklet", "Keep the stock record current, by serial "
-             "number."),
-            ("point", "Check the RAAF arithmetic monthly", "Do not wait for the auditor to find a gap."),
-            ("point", "Explain why it matters", "New collectors follow rules better when they understand "
-             "the blank receipt problem."),
+            ("point", "Write the serial run before you count cash", "The gap shows up in seconds when the "
+             "numbers are listed first."),
+            ("point", "Keep spoiled receipts in the booklet", "With all their copies, marked cancelled."),
+            ("point", "Search with a witness", "A supervisor present during the search protects the "
+             "collector, whatever is found."),
+            ("point", "Teach the why", "New collectors follow the rules better when they understand that a "
+             "blank receipt can be used against them."),
             ("h", "Mistakes to Avoid"),
             ("point", "Thinking complete cash closes the matter", "A missing blank receipt is a separate "
-             "risk."),
-            ("point", "Throwing away a spoiled receipt", "Mark it cancelled and keep every copy."),
-            ("point", "Lending a booklet", "Accountability does not transfer."),
-            ("point", "Reporting a loss days later", "Report it the same day."),
+             "risk that cash cannot show."),
+            ("point", "Throwing away a spoiled receipt", "It turns a harmless mistake into a gap."),
+            ("point", "Searching quietly and alone", "Tell the supervisor at once."),
+            ("point", "Reporting a loss days later", "The 30-day clock for relief has already started."),
             ("h", "The Collector’s Receipt"),
-            "The supervisor helped her search the stall area and the collection bag. Receipt 4517 turned up "
-            "between the pages of her cash notebook, torn out by accident and still blank. She marked it "
-            "cancelled, kept it with the booklet, and noted it in her report. From then on, she counted her "
-            "receipts at the end of every day, not just her cash.",
+            "The booklet answered the first question: the copies of 30290 were blank, so the receipt had not "
+            "been used. The supervisor helped her search the stall area and the collection bag. Receipt 30290 "
+            "turned up between the pages of her cash notebook, torn out by accident and still blank. She "
+            "marked it cancelled, kept it with the booklet, and noted it in her report. From then on, she "
+            "listed her receipt numbers before she counted her cash.",
             ("h", "What to Remember"),
-            ("point", "Blank forms carry risk", "That is why they are counted by serial number."),
-            ("point", "Beginning plus receipts minus issued equals ending", "The RAAF must always balance."),
-            ("point", "CRAAF by the 5th", "Collectors’ reports are consolidated monthly."),
+            ("point", "Cash cannot show a missing blank receipt", "Only the serial numbers can."),
+            ("point", "Count the run", "Last number minus first number, plus one."),
+            ("point", "Booklet first, then search", "The copies tell you whether the receipt was used."),
             ("point", "Report losses at once", "PD 1445, Section 73, sets 30 days for relief."),
             ("h", "The Question to Ask"),
             "Do you check the serial number on your official receipt? If you work in a treasury, ask your "
-            "office: when did we last reconcile every booklet issued with every receipt reported?",
-            ("cta", "Read the study note: Accountable forms and the RAAF", "/study-notes/accountable-forms-and-raaf/"),
+            "office: when a receipt number is missing, does everyone know the first three things to check?",
             ("cta", "Read: Inside the Local Treasury, Part 3: The Cedula", "/blog/the-cedula-explained/"),
             ("cta", "Read: Inside the Local Treasury, Part 9: When COA Writes", "/blog/when-coa-writes/"),
             ("cta", "Read: Inside the Local Treasury, Part 10: Where to See How Your Local Government Spends", "/blog/where-to-see-how-your-town-spends/"),
@@ -5812,35 +5787,26 @@ TREASURY_POSTS = [
             "the amount stays on the books as something they owe.",
             ("quote", "A cash advance is not an allowance. It is a loan from the local government that is repaid with "
              "receipts."),
-            ("h", "The Rules in the Law"),
-            ("point", "Only under COA’s rules", "Section 339 of the Local Government Code says no cash "
-             "advance may be granted to any local official or employee except under the rules of the "
-             "Commission on Audit (COA)."),
-            ("point", "Only for a specific purpose", "Section 89 of the Government Auditing Code, Presidential "
-             "Decree No. 1445, allows a cash advance only for a legally authorized, specific purpose."),
-            ("point", "One at a time", "The same section says no new cash advance is given until the "
-             "previous one is settled."),
-            "COA Circular No. 97-002 sets out the details that offices follow. The study note on "
-            "disbursements lists them with the related sections.",
+            ("h", "The Rules, Briefly"),
+            "Section 339 of the Local Government Code leaves cash advances to the rules of the Commission on "
+            "Audit (COA). Section 89 of the Government Auditing Code, Presidential Decree No. 1445, allows an "
+            "advance only for a specific, legally authorized purpose, and never while an earlier one is still "
+            "open. COA Circular No. 97-002 fills in the details, and the study note on disbursements lists them "
+            "in one place. This part follows one employee and one trip.",
             ("cta", "Read the study note: Disbursements, vouchers, checks and cash advances", "/study-notes/disbursements-vouchers-checks-cash-advances/"),
-            ("h", "Who May Receive One"),
-            ("point", "Disbursing officers", "Under COA Circular No. 97-002, only permanently appointed "
-             "officials may be designated disbursing officers, the people who hold cash advances for "
-             "payrolls or petty expenses."),
-            ("point", "Elected officials", "They may get cash advances only for official travel."),
-            ("point", "No passing it along", "A cash advance may not be transferred from one accountable "
-             "officer to another. The person who signed for it answers for it."),
-            ("h", "The Deadlines"),
-            "Each kind of advance has its own clock under COA Circular No. 97-002:",
-            ("point", "Salaries and wages", "Liquidated within 5 days after the end of each pay period."),
-            ("point", "Petty operating and field expenses", "Liquidated within 20 days after the end of the "
-             "year."),
-            ("point", "Local travel", "Within 30 days after returning to the official station."),
-            ("point", "Foreign travel", "Within 60 days after returning to the Philippines."),
-            ("point", "Year end", "All cash advances are liquidated by the end of the year, and unused "
-             "balances are refunded."),
-            "Our employee returned from her seminar on March 6. Thirty days later is April 5. The note on her "
-            "payslip arrived after that date had passed.",
+            ("h", "Three Things the Traveler Must Know"),
+            ("point", "The advance is hers alone", "It was released in her name. She cannot hand it, or any "
+             "part of it, to a co-worker to spend or settle, because the officer who signed for it stays "
+             "accountable for it."),
+            ("point", "Her clock", "For local travel, COA Circular No. 97-002 gives her 30 days after she "
+             "returns to her official station. A trip abroad would give 60 days after her return to the "
+             "Philippines."),
+            ("point", "The year-end line", "Whatever the trip, every advance is settled by the end of the "
+             "year, and any unused balance is refunded."),
+            ("h", "Turning the Clock into a Date"),
+            "Thirty days is easy to say and easy to lose track of, so write the deadline as a date on the day "
+            "you return. Our employee returned from her seminar on March 6. Thirty days after March 6 is "
+            "April 5. The note on her payslip arrived after that date had passed.",
             ("h", "A Worked Example"),
             ("point", "The advance", "₱5,000 for a three-day seminar in another province."),
             ("point", "The spending", "Fares, meals and registration, supported by receipts, total "
@@ -5904,8 +5870,8 @@ TREASURY_POSTS = [
             ("point", "A cash advance is a debt", "It is cleared only by receipts and a refund of the "
              "balance."),
             ("point", "Specific purpose, one at a time", "PD 1445, Section 89, and COA’s rules."),
-            ("point", "Know your clock", "Five days for payroll, 30 days after local travel, 60 after "
-             "foreign travel."),
+            ("point", "Know your clock as a date", "Thirty days after local travel, 60 after a trip "
+             "abroad."),
             ("point", "Late means consequences", "Salary may be withheld, and charges may follow."),
             ("h", "The Question to Ask"),
             "Do you have a cash advance open right now, and do you know its deadline as a date? If you work "
@@ -5923,9 +5889,9 @@ TREASURY_POSTS = [
         "publish_on": "2027-01-01 21:00",  # blog rotation, one series a day (Butch 2026-11-14)
         "slug": "from-budget-to-check",
         "category": "treasury",
-        "summary": "Why does a supplier wait weeks for a check after delivering the goods? Follow one payment "
-                   "from the budget to the check, through three certifications, an approval and two "
-                   "signatures, and see what each one protects.",
+        "summary": "Why does a supplier wait weeks for a check after delivering the goods? Walk one voucher "
+                   "from desk to desk, from the delivery receipt to the check, and see what each signature "
+                   "protects and how a supplier can keep a payment moving.",
         "body": [
             "A supplier of office chairs stood at the treasury window with a delivery receipt in one hand and "
             "his phone in the other. “The chairs were delivered two weeks ago,” he said. “They are already "
@@ -5935,68 +5901,55 @@ TREASURY_POSTS = [
             "described.)",
             "To someone outside, the wait looks like red tape. Inside, every signature on that voucher answers "
             "a question the law requires someone to ask before public money leaves the treasury. This post "
-            "explains each step from the budget to the check, who signs at each one, what the signature "
-            "means, and what a supplier, an employee or a resident can do to keep a payment moving.",
+            "walks the supplier’s voucher from desk to desk, shows what each desk is checking, where a "
+            "voucher tends to stop, and what a supplier, an employee or a resident can do to keep a payment "
+            "moving.",
             ("photo", "blog/finance-budget-to-check.jpg", "From budget to check: an appropriation, an "
              "obligation, a voucher, and a check with two signatures. (Illustration: Butch Mahinay, "
              "aumahinay.dev)", "medium"),
-            ("h", "Rule One: No Appropriation, No Payment"),
-            "Section 305 of the Local Government Code sets the first principle: no money is paid out of the "
-            "local treasury except under an appropriation ordinance or law. The annual budget, passed by the "
-            "sanggunian, is that ordinance. It lists how much each office may spend, and on what.",
-            "Section 336 adds that appropriated funds are used only for the purpose they were appropriated "
-            "for. Money set aside for office equipment cannot quietly pay for a fiesta. If a need was not in "
-            "the budget, the sanggunian has to act first.",
+            ("h", "Before the Voucher: Two Conditions"),
+            "Two things had to be true before the supplier’s folder could even start moving.",
+            ("point", "The chairs had to be in the budget", "Under Section 305 of the Local Government Code, "
+             "public money leaves the treasury only under an appropriation ordinance or law. The annual "
+             "budget passed by the sanggunian is that ordinance, and Section 336 keeps each amount tied to "
+             "the purpose it was set aside for."),
+            ("point", "The chairs had to arrive first", "Section 338 bars payment on a contract until the "
+             "goods are delivered or the service is done. That is why the delivery receipt is the first "
+             "page in the folder, not the last."),
             ("quote", "The budget is not a wish list. It is the permission slip for every peso that leaves."),
-            ("h", "Rule Two: Deliver First, Then Get Paid"),
-            "Section 338 says no money is paid on a contract under which no services were rendered or goods "
-            "delivered. The chairs had to arrive, and the office had to confirm they matched what was ordered, "
-            "before any payment could begin.",
-            "That is the reason for the delivery receipt in the supplier’s hand. It is the first document in "
-            "his payment folder, not the last.",
-            ("h", "Three Certifications and an Approval"),
-            "Section 344 is the heart of the process. No money may be disbursed unless three officers have "
-            "each certified their part:",
-            ("point", "The budget officer", "Certifies that an appropriation exists for the purpose. "
-             "Question answered: is this expense in the budget?"),
-            ("point", "The accountant", "Obligates the appropriation, setting the amount aside so it cannot "
-             "be spent twice. Question answered: is the money reserved for this claim?"),
-            ("point", "The treasurer", "Certifies that funds are available. Question answered: is there "
-             "cash to pay it?"),
-            "Section 344 then requires the head of the office with control of the fund to certify the voucher "
-            "or payroll as to the validity, propriety and legality of the claim. In the supplier’s case, that "
-            "was the head of the office that ordered the chairs.",
-            "Finally, the local chief executive approves the voucher. The same section exempts regularly "
-            "recurring administrative expenses, such as payrolls for regular employees, light, water and "
-            "telephone bills, and remittances to government creditors like the GSIS and SSS. Those do not need "
-            "the mayor’s own signature on each voucher.",
-            "The study note on disbursements lists these rules with their section numbers and a worked "
-            "example.",
+            ("h", "The Voucher’s Route, Desk by Desk"),
+            "Offices arrange the route in their own order. What Sections 344 and 345 require is that every "
+            "one of these signatures is in place before any money is released. Here is what each desk was "
+            "asking about the chairs.",
+            ("point", "The office that ordered the chairs", "Its head certifies that the claim is valid, proper "
+             "and legal. For the chairs, that means confirming they were ordered and received as described."),
+            ("point", "The budget office", "Is there an appropriation for office equipment, with enough "
+             "left in it?"),
+            ("point", "The accountant", "Can this amount be obligated, so the same money is not promised to "
+             "two claims?"),
+            ("point", "The treasurer", "Is there cash in the fund to pay it?"),
+            ("point", "The mayor", "Approves the voucher. Regularly recurring expenses, such as payrolls for "
+             "regular employees, utility bills and remittances to government creditors like the GSIS, are "
+             "exempt from the mayor’s own signature under the same section."),
+            ("point", "The check", "Under Section 345, the treasurer signs it and the local administrator "
+             "countersigns it, with their immediate assistants signing when either is temporarily away."),
+            "The study note on disbursements sets out these rules, with their section numbers, in one place.",
             ("cta", "Read the study note: Disbursements, vouchers, checks and cash advances", "/study-notes/disbursements-vouchers-checks-cash-advances/"),
-            ("h", "Two Signatures on the Check"),
-            "Under Section 345, checks are drawn by the local treasurer and countersigned by the local "
-            "administrator. If either is temporarily absent or incapacitated, the duty passes to their "
-            "immediate assistant.",
-            "Two signatures mean no single person can both prepare and release a payment. The same idea runs "
-            "through the whole process: the person who asks for the money, the person who checks the budget, "
-            "the person who reserves it, the person who confirms the cash and the person who approves are meant to be different people.",
-            ("h", "A Limit on Spending Ahead of Collections"),
-            "A treasurer cannot pay everything in the budget just because it was approved. Section 337 limits "
-            "total disbursements from a fund to its actual collections plus 50% of its estimated revenue not "
-            "yet collected.",
-            ("point", "An example", "A fund expects ₱100 million this year and has collected ₱60 million. "
-             "The limit is ₱60 million + 50% × ₱40 million = ₱80 million."),
-            ("point", "At year end", "Section 337 allows no cash overdraft in any fund at the end of the "
-             "year."),
-            "This is one reason payments are sometimes scheduled rather than released the day a voucher is "
-            "complete. The treasurer’s certification of available funds has to be true when it is signed.",
-            ("h", "Why Each Signature Is Taken Seriously"),
-            "Signing is not a formality, because the law attaches liability to it. Under Section 342, an "
-            "accountable officer who follows a superior’s order to make an illegal payment is not relieved of "
-            "liability unless they object in writing, and the superior who gave the order is jointly and "
-            "severally liable.",
-            "So when a treasurer asks for a missing document, it is not stubbornness. It is the officer making "
-            "sure that the certification they sign is true.",
+            ("h", "Why the Desks Belong to Different People"),
+            "Look at the route again. The person who asks for the money, the person who checks the budget, "
+            "the person who reserves it, the person who confirms the cash and the person who approves are "
+            "meant to be different people. Even the check needs two hands. No one person can both create a "
+            "claim and pay it, and that is the whole point of the route.",
+            ("h", "When a Complete Voucher Still Waits"),
+            "A voucher with every signature can still wait for cash. Section 337 caps what a fund may pay out "
+            "at its actual collections plus half of the revenue still expected, so a treasurer early in the "
+            "year may have to schedule payments rather than release them all at once. The treasurer’s "
+            "certification that funds are available has to be true on the day it is signed.",
+            ("h", "Why a Signature Is Not a Formality"),
+            "The law attaches liability to each signature. Under Section 342, an accountable officer who "
+            "makes an illegal payment on a superior’s order is still liable unless the officer objected in "
+            "writing, and the superior shares that liability. So when a treasurer asks for a missing document, "
+            "it is not stubbornness. It is the officer making sure that what they certify is true.",
             ("h", "Where Payments Get Stuck"),
             "The supplier’s voucher was not lost. It was waiting, and the reasons for waiting fall into a few "
             "kinds.",
@@ -6010,15 +5963,10 @@ TREASURY_POSTS = [
             ("h", "What a Supplier or Employee Can Do"),
             ("point", "Submit complete papers", "Ask the ordering office for its list of required documents "
              "before delivery, not after."),
-            ("point", "Ask where the voucher is", "A polite question at each office, such as “Which "
-             "signature is still missing?”, moves a voucher faster than a complaint."),
+            ("point", "Ask which desk has it", "A polite question, such as “Which signature is still "
+             "missing?”, moves a voucher faster than a complaint."),
             ("point", "Keep copies", "Keep the delivery receipt, the invoice and any acknowledgment of the "
              "documents you submitted."),
-            ("h", "What a Resident Can Check"),
-            "Payments are public money, and some of the trail is public too. Section 352 requires the treasurer "
-            "to post, within 30 days after the year ends, a summary of all revenues collected and funds "
-            "received, and of the appropriations and disbursements, in at least three public places. Ask your "
-            "local government where it is posted, and read it.",
             ("h", "For Treasury Workers"),
             ("point", "Check before you certify", "Your certification of available funds is a statement of "
              "fact. Confirm the balance, not just the paper."),
@@ -6040,11 +5988,11 @@ TREASURY_POSTS = [
             "countersigned by the administrator, was ready three days later. The supplier left with a list of "
             "documents for his next delivery.",
             ("h", "What to Remember"),
-            ("point", "No appropriation, no payment", "Section 305 ties every peso to the budget."),
-            ("point", "Three certifications", "Budget officer, accountant and treasurer, then the head of "
-             "office and the approving authority (Section 344)."),
-            ("point", "Two signatures on the check", "Treasurer and administrator (Section 345)."),
-            ("point", "Signatures carry liability", "That is why missing papers stop a payment."),
+            ("point", "Budget first, delivery first", "Sections 305 and 338 come before any voucher."),
+            ("point", "Every desk asks one question", "Is it needed, budgeted, reserved, funded and "
+             "approved? (Section 344)"),
+            ("point", "Two hands on every check", "Treasurer and administrator (Section 345)."),
+            ("point", "Ask which signature is missing", "It is the fastest way to move a voucher."),
             ("h", "The Question to Ask"),
             "Have you ever waited for a check from your local government? Which signature was missing? If you work in a "
             "treasury, ask your office: how long does a complete voucher take to become a check, and where "
