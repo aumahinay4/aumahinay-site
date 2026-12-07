@@ -5446,12 +5446,13 @@ TREASURY_POSTS = [
             ("point", "Step 4: Report the result", "Whatever the search finds, the treasurer is told the same "
              "day, and the finding is written down."),
             ("h", "What the Law Asks When a Form Is Truly Lost"),
-            "If the search finds nothing, the matter becomes a loss of government property, and timing "
-            "matters. Under Section 73 of Presidential Decree No. 1445, when government funds or property are "
-            "lost through fire, theft or other casualty, the accountable officer notifies the Commission on "
-            "Audit immediately and files an application for relief, with evidence, within 30 days. Credit "
-            "is given only when the evidence supports it, so the officer should expect questions about how "
-            "the form was kept.",
+            "If the search finds nothing, timing matters. When government funds or property are lost in "
+            "transit, or through fire, theft or another casualty, Section 73 of Presidential Decree No. 1445 "
+            "requires the accountable officer to notify the Commission on Audit or its auditor immediately "
+            "and to apply for relief, with evidence, within 30 days, unless a longer period is allowed. "
+            "Credit is given only when the evidence warrants it, so the officer should expect questions "
+            "about how the form was kept. A form that is simply missing should still be reported to the "
+            "treasurer at once, in writing.",
             "COA auditors later match serial numbers against the receipts, the collection reports and the "
             "deposits. A number that appears nowhere, and is not marked cancelled, will be asked about. It "
             "is far better for that question to be answered in a report the collector filed on day one.",
@@ -5917,8 +5918,8 @@ TREASURY_POSTS = [
              "page in the folder, not the last."),
             ("quote", "The budget is not a wish list. It is the permission slip for every peso that leaves."),
             ("h", "The Voucher’s Route, Desk by Desk"),
-            "Offices arrange the route in their own order. What Section 344 requires is that every one of "
-            "these signatures is on the voucher before any money is released. Here is what each desk was "
+            "Offices arrange the route in their own order. What Sections 344 and 345 require is that every "
+            "one of these signatures is in place before any money is released. Here is what each desk was "
             "asking about the chairs.",
             ("point", "The office that ordered the chairs", "Its head certifies that the claim is valid, proper "
              "and legal. For the chairs, that means confirming they were ordered and received as described."),
