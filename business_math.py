@@ -280,6 +280,8 @@ def compute(d):
     if r["bmbe_free"]:
         annual = 0
         rule = "exempt by your local ordinance (R.A. 9178, Sec. 7)"
+    if status != "new" and not r["bmbe_free"] and kind != "peddler" and not r["gross"]:
+        rule = "type last year's gross sales"
     r["annual"] = annual
     r["rule"] = rule
     q = annual // 4
@@ -362,7 +364,8 @@ def view(d):
     text["r-int"] = peso(r["interest"])
     text["r-total"] = peso(r["total"])
     share = {"principal": "30%", "factory": "70%"}.get(r["situs"], "")
-    text["r-share-label"] = "Sales taxable here (" + share + " of " + peso(r["gross"]) + ", Sec. 150)"
+    text["r-share-label"] = ("Sales taxable here (" + share + " of " + peso(r["gross"]) + ", Sec. 150)") if share else \
+        "Sales taxable here (Sec. 150)"
     text["r-share"] = peso(r["taxable"])
     if r["pay"] == "year":
         text["r-quarters"] = "Quarterly: " + " · ".join(peso(x) for x in r["quarters"]) + \
@@ -388,7 +391,7 @@ def view(d):
                      + " (Sec. 152(a)), at up to 1%. Ask the barangay treasurer for its rate.")
     if status == "new":
         notes.append("The Code's schedules use last year's gross sales, which a new business does not have. Your revenue "
-                     "code sets the first-year tax, usually on the capital invested. From the next year, the tax "
+                     "code sets the first-year tax, for example as a percentage of the capital invested. From the next year, the tax "
                      "follows the gross sales of the year before.")
     if status == "bmbe" and not r["bmbe_free"]:
         notes.append("R.A. 9178 exempts a BMBE from income tax. It only encourages local governments to lower or remove "

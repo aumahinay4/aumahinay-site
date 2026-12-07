@@ -152,12 +152,12 @@ FAQ = [
     ("Is the business tax the same as the Mayor's permit fee?",
      "No. The business tax is a tax on doing business, worked out from last year's gross sales under Section 143. "
      "The Mayor's permit fee, and the sanitary, inspection and similar fees that come with it, are regulatory fees "
-     "that must match the cost of regulating the business (Section 147). Both are usually paid in the same visit, so "
-     "they appear on one bill, but this calculator works out the tax only."),
+     "that must match the cost of regulating the business (Section 147). Both may be paid at the same window, but "
+     "this calculator works out the tax only."),
     ("My sari-sari store sold only ₱25,000 last year. Do I pay the municipality?",
      "Not the business tax. A store or retailer with a fixed place of business and gross sales of ₱30,000 or less in "
-     "a municipality, or ₱50,000 or less in a city, is taxed by the barangay, at up to 1% (Section 152(a)). The store "
-     "still needs a barangay clearance and a Mayor's permit to operate."),
+     "a municipality, or ₱50,000 or less in a city, is taxed by the barangay, at up to 1% (Section 152(a)). The "
+     "barangay clearance and any permit fees are separate from this tax."),
     ("Is a registered BMBE free of the business tax?",
      "Not by itself. The Barangay Micro Business Enterprises Act (R.A. 9178, Section 7) exempts a BMBE from tax on "
      "the income of the business, and only encourages local governments to reduce or remove their own taxes, fees "
@@ -174,7 +174,7 @@ FAQ = [
      "project office or plantation is (Section 150). Pick the share in step 2 to see each side's tax."),
     ("I am opening a new business this year. How much is the tax?",
      "The schedules of Section 143 use last year's gross sales, which a new business does not have, and the Code sets "
-     "no separate rule for it. Your city's or municipality's revenue code does, usually as a small percentage of the "
+     "no separate rule for it. Your city's or municipality's revenue code does, for example as a percentage of the "
      "capital invested. Pick \"Newly started business\" and type the capital and that rate. From the next year, the "
      "tax follows the gross sales of the year before."),
     ("Can I pay by quarter?",
@@ -279,7 +279,7 @@ def business_page():
                     t.div(_radio("where", "muni", "Municipality", True), _radio("where", "city", "City"),
                           _radio("where", "mm", "Metro Manila municipality (Pateros)"), class_="choices"),
                     t.p("Rate to use", class_="lbt-sub"),
-                    t.div(_radio("basis", "code", "Most the Code allows", True),
+                    t.div(_radio("basis", "code", "The most the Code allows", True),
                           _radio("basis", "own", "My revenue code's own rate"), class_="choices"),
                     _field(txt["own-label"], _num("own_rate", placeholder="e.g. 1.5"),
                            "A city or Metro Manila municipality may charge up to 50% more than a municipality "
@@ -292,7 +292,7 @@ def business_page():
                     _field("Sells essential goods", _select("ess_as", ESS_AS),
                            "Rice, corn, flour, meat, dairy, processed food, sugar, salt, cooking oil and gas, laundry "
                            "soap, detergents, medicine, farm inputs, feeds, school supplies, cement: one-half of the "
-                           "usual rates. Exporters use the manufacturer line.",
+                           "usual rates (Sec. 143(c)). The Code puts exporters under the same half rates; pick the line that fits the business.",
                            row_id="ess-field", hidden=hid["ess-field"]),
                     t.p("Status", class_="lbt-sub"),
                     t.div(_radio("status", "existing", "Existing business (renewal)", True),
@@ -397,8 +397,9 @@ def business_page():
                 t.li(t.b("The tax base. "), "The tax for this year is worked out from the gross sales or receipts of "
                      "last year, the whole calendar year from January to December. For manufacturers, wholesalers and "
                      "contractors, the Code gives a fixed amount for each bracket of sales, then a percentage for the "
-                     "largest businesses. Retailers pay 2% of the first ₱400,000 and 1% of the rest. The calculator "
-                     "reads the retailers' line that way so that a store never owes less for selling more."),
+                     "largest businesses. For retailers, the Code lists 2% for sales of ₱400,000 or less and 1% for more. "
+                     "The calculator reads this as 2% of the first ₱400,000 plus 1% of the rest, so that a store never "
+                     "owes less for selling more."),
                 t.li(t.b("City or municipality. "), "A city, and a municipality in Metro Manila, may charge up to 50% "
                      "more than the municipal ceiling (Secs. 144 and 151), so the calculator multiplies the ceiling "
                      "by 1.5. Essential goods and exporters pay one-half of the usual rates (Sec. 143(c))."),
@@ -432,8 +433,8 @@ def business_page():
                 class_="plain-list rpt-notes",
             ),
             t.h2("Before you go to the treasury"),
-            t.p("Every treasurer's office and Business One-Stop Shop publishes a citizen's charter that lists, service "
-                "by service, the documents it asks for, the steps, the fees and how long each step takes. Look for the "
+            t.p("Every government office must publish a citizen's charter (R.A. 11032). The charter lists, service "
+                "by service, the documents the office asks for, the steps, the fees and how long each step takes. Look for the "
                 "renewal of a business permit and bring everything on that list. Bring last year's sales figures in "
                 "the form the office asks for, so the gross sales on your declaration match your records."),
             t.p("Expect more than the tax on the bill. The Mayor's permit fee and other regulatory fees are separate "
@@ -443,13 +444,13 @@ def business_page():
                 "officially retired (Sec. 145)."),
             t.h2("Worked examples"),
             _example("1. A retail store in a municipality",
-                     "Municipality, most the Code allows. Retailer, existing business. Gross sales last year ₱600,000. "
+                     "Municipality, the most the Code allows. Retailer, existing business. Gross sales last year ₱600,000. "
                      "Whole year, paid January 15.",
                      ["2% of the first ₱400,000 = ₱8,000.", "1% of the other ₱200,000 = ₱2,000.",
                       "Paid before January 20: no surcharge or interest."],
                      "₱10,000.00 for the year, or ₱2,500.00 a quarter."),
             _example("2. A wholesaler in a city",
-                     "City, most the Code allows. Wholesaler, gross sales ₱2,500,000. Whole year, paid January 18.",
+                     "City, the most the Code allows. Wholesaler, gross sales ₱2,500,000. Whole year, paid January 18.",
                      ["₱2,000,000 or more: 0.5% × ₱2,500,000 = ₱12,500 for a municipality.",
                       "A city may charge up to 50% more: ₱12,500 × 1.5 = ₱18,750."],
                      "₱18,750.00."),
