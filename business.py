@@ -215,9 +215,9 @@ def _ceiling_table():
 
 
 def _related():
-    """Related Tax Tools bar (blueprint): the four calculators, this one marked."""
-    tools = [(RPT_URL, "Real Property Tax"), (BUSINESS_URL, "Business Tax"), (CEDULA_URL, "Community Tax (Cedula)"),
-             (TRANSFER_URL, "Transfer Tax")]
+    """Related Tax Tools bar (blueprint): the four calculators in the Free Tools menu order, this one marked."""
+    tools = [(RPT_URL, "Real Property Tax"), (TRANSFER_URL, "Transfer Tax"), (BUSINESS_URL, "Business Tax"),
+             (CEDULA_URL, "Community Tax (Cedula)")]   # same order as the Free Tools menu (Butch 2026-12-07)
     return t.nav(t.p("Related tax tools", class_="eyebrow"),
                  t.div([t.span(label, class_="here", aria_current="page") if href == BUSINESS_URL else
                         t.a(label, href=href) for href, label in tools], class_="lbt-tools"),
