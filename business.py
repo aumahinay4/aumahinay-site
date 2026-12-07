@@ -277,7 +277,7 @@ def business_page():
                 t.fieldset(
                     t.legend("1. Where is the business?"),
                     t.div(_radio("where", "muni", "Municipality", True), _radio("where", "city", "City"),
-                          _radio("where", "mm", "Metro Manila municipality (Pateros)"), class_="choices"),
+                          _radio("where", "mm", "Metro Manila municipality"), class_="choices"),
                     t.p("Rate to use", class_="lbt-sub"),
                     t.div(_radio("basis", "code", "The most the Code allows", True),
                           _radio("basis", "own", "My revenue code's own rate"), class_="choices"),
