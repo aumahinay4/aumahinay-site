@@ -122,7 +122,7 @@ CERT_VIEWER = [
 
 # The three-bar (hamburger) menu: tap it and the menu fills the screen in navy, like a news site's
 # phone menu; tapping outside it, Esc, or tapping a link closes it (no X, Butch 2026-11-10). Contact and Privacy are in the menu but not in the swipe order.
-MENU = NAV[:2] + [(RPT_URL, "RPT Calculator"), ("/book/", "The ALTOS Book")] + NAV[2:] + [("/contact/", "Contact"), ("/privacy/", "Privacy Policy"), ("/terms/", "Terms of Use")]
+MENU = NAV[:2] + [(RPT_URL, "RPT Calculator"), ("/book/", "The Book")] + NAV[2:] + [("/contact/", "Contact"), ("/privacy/", "Privacy Policy"), ("/terms/", "Terms of Use")]
 
 
 def menu_items():
@@ -138,7 +138,7 @@ CLOSE_ICON = Raw('<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><p
 def page_label(active):
     """The small orange label beside the phone menu button."""
     labels = {"/": "Public finance & civic tech", "/blog/": "Blog", "/tutorials/": "Tutorials", "/study-notes/": "Study Notes",
-              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools", CEDULA_URL: "Free Tools", TRANSFER_URL: "Free Tools", BUSINESS_URL: "Free Tools", GUIDE_URL: "Free Tools",
+              BOOK_URL: "The Book", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools", CEDULA_URL: "Free Tools", TRANSFER_URL: "Free Tools", BUSINESS_URL: "Free Tools", GUIDE_URL: "Free Tools",
               "/privacy/": "Privacy Policy", "/terms/": "Terms of Use", "/disclaimer/": "Disclaimer"}
     return labels.get(active, "Menu")
 
@@ -167,7 +167,7 @@ def top_items():
     (Butch 2026-11-23): Home, Free Tools (drop-down), Tutorials, Notes & Book (was Study Notes & Book until Butch 2026-12-02), Blog, About, Contact.
     Each entry is (href, label) or (label, [(href, label), ...]) for a drop-down. Phones keep the three-bar menu."""
     books = [("/study-notes/", "Study Notes")] if live_notes() else []
-    books.append((BOOK_URL, "The ALTOS Book"))
+    books.append((BOOK_URL, "The Book"))
     return [("/", "Home"), (START_URL, "Start Here"),
             ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (TRANSFER_URL, "Transfer Tax Calculator"), (BUSINESS_URL, "Business Tax Calculator"), (CEDULA_URL, "Community Tax (Cedula) Calculator"), (DEMO_URL, "ALTOS Browser Demo"), (GUIDE_URL, "ALTOS Demo Guide")]),
             ("/tutorials/", "Tutorials"),
