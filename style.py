@@ -2231,3 +2231,8 @@ CSS += """
 .shelf-info p { margin: 0 0 10px; text-align: left !important; }
 @media (max-width: 640px) { .shelf-book > summary .book-cover { width: 140px; } .shelf-info h1 { font-size: 1.25rem; } }
 """
+# Book shelf cover 15% smaller (Butch 2026-12-08): 180 -> 153px computers, 140 -> 119px phones
+CSS += """
+.shelf-book > summary .book-cover { width: 153px; }
+@media (max-width: 640px) { .shelf-book > summary .book-cover { width: 119px; } }
+"""
