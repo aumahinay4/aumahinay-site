@@ -2120,7 +2120,11 @@ CSS += """
 /* "Numbers with a public purpose" stays on ONE line on phones: the type shrinks with the screen (Butch 2026-12-09) */
 @media (max-width: 640px) { .brand-line .bn { white-space: nowrap; font-size: min(1.09rem, 4vw); } }
 /* the top bar line in ALTOS gold (Butch 2026-12-09, final after trying lavender): deep gold on the light bar, bright gold in dark mode */
-.brand-line .bn { color: var(--gold-ink); }
+/* now BLACK (Butch 2026-12-09, after gold); near-white in dark mode so it still shows */
+:root { --tagline-ink: #000; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tagline-ink: var(--text); } }
+:root[data-theme="dark"] { --tagline-ink: var(--text); }
+.brand-line .bn { color: var(--tagline-ink); }
 /* ...in Fraunces, a warm serif, so it reads as a motto (Butch 2026-12-09) */
 .brand-line .bn { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: 0; }
 @media (min-width: 1025px) {
