@@ -635,14 +635,10 @@ def home():
                 t.h1("Where public finance meets Python"),
                 t.p("Plain-language writing on local treasury work and public finance, free tutorials (Python "
                     "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), free tax calculators "
-                    "for real property, business, transfer and community taxes, and notes from building ALTOS. Everything "
+                    "for real property, transfer, business and community taxes, and notes from building ALTOS. Everything "
                     "here, this website included, is the work of a treasury worker who builds software and websites.",
                     class_="lead"),
-                t.div(
-                    t.a("Open RPT Calculator →", href=RPT_URL, class_="btn blue"),
-                    t.a("Explore ALTOS", href=ALTOS_URL, class_="btn outline"),
-                    class_="btns",
-                ),
+                # no hero buttons (Butch 2026-12-08): the calculator cards and the ALTOS section right below already lead there
                 class_="home-copy",
             ),
             HERO_ART,
