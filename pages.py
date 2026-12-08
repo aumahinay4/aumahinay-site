@@ -410,9 +410,9 @@ def layout(title, active, body, description=None, url=None, og_type="website", s
         t.body(
             t.header(
                 t.div(
-                    # his name at the left of the top bar, with "Numbers with a public purpose" under it (Butch 2026-12-09)
-                    t.a(t.span(SITE["short_name"], class_="bn"), t.span(SITE["menu_line"], class_="bt"),
-                        href="/", class_="brand-line", aria_label=f"{SITE['short_name']}, home"),
+                    # only "Numbers with a public purpose" at the left of the top bar, no name (Butch 2026-12-09)
+                    t.a(t.span(SITE["menu_line"], class_="bn"),
+                        href="/", class_="brand-line", aria_label=f"{SITE['menu_line']}, home"),
                     top_nav(active),
                     t.button(SEARCH_ICON, type="button", id="search-btn", class_="search-btn", aria_label="Search this site", title="Search"),
                     t.button(THEME_ICONS, type="button", id="theme-btn", class_="theme-btn", aria_label="Dark mode", aria_pressed="false",
