@@ -943,8 +943,11 @@ def rpt_page():
                 t.fieldset(
                     t.legend("2. Years for which tax is due"),
                     t.div(
+                        # one short line, the rest folded (Butch 2026-12-08: boxes come sooner on phones)
                         t.p("Starting from the oldest unpaid year, type the assessed value on the tax declaration. "
-                            "A blank box follows the amount written above it, as on a notice of delinquency, so type a "
+                            "A blank box copies the amount above it.", class_="hint block-hint"),
+                        t.details(t.summary("How to fill this in"),
+                        t.p("A blank box follows the amount written above it, as on a notice of delinquency, so type a "
                             "new amount only where the assessed value changed. Boxes above the first amount are paid "
                             "years and are left out. The years follow the general revisions of the "
                             "built-in provincial rates, as on its notice of delinquency: in 2020 and 2021 only 35% and "
@@ -953,7 +956,7 @@ def rpt_page():
                             "This year's box, left blank, also follows the amount above it. Beside each box, S (same) lets the next "
                             "blank boxes copy the amount; B (break) stops the copying there, so to see only 1985-1991, type "
                             "its amount and pick B.",
-                            class_="hint block-hint"),
+                            class_="hint block-hint"), class_="fill-help"),
                         t.div(t.span("Years for which tax is due"), t.span("Assessed value (₱)"), t.span("S / B"), class_="bk-head"),
                         t.div(id="bk-list"),
                         t.div(t.label("", id="bk-now-label", for_="bk-now"),

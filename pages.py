@@ -910,37 +910,40 @@ def book_home():
     return part(
         "360° Accountability", BOOK_URL,
         t.div(
-            book_crumbs([("Home", "/"), ("ALTOS", ALTOS_URL), ("The book", None)]),
-            t.div(
-                cover_img("book-cover"),
+            # only "The book" in the trail, and only the cover on show: tapping it opens the book's details and
+            # contents (Butch 2026-12-08, a shelf ready for more books). Folded text stays in the page for Google.
+            book_crumbs([("The book", None)]),
+            t.div(t.details(
+                t.summary(cover_img("book-cover"), t.span("Tap the cover to open", class_="shelf-hint"),
+                          aria_label=f"Open {b['title']}"),
                 t.div(
                     t.p("The ALTOS principles · free to read online", class_="eyebrow"),
                     t.h1(b["title"]),
                     t.p(b["subtitle"], " · ", b["status"], class_="muted"),
-                ),
-                # blurb and button run the full width under the cover, so the navy banner stays short (Butch 2026-12-08)
-                t.div(
                     t.p(b["blurb"]),
                     t.a("Start with Chapter 1 →", href=BOOK.chapter_url(1), class_="btn primary"),
-                    class_="banner-foot",
+                    class_="shelf-info",
                 ),
-                class_="book-head book-banner",
-            ),
-            t.h2("Contents"),
-            [t.section(
-                t.h3(f"Part {num} · {name}"),
-                t.p(sub, class_="muted"),
-                t.ol([t.li(t.a(t.span(f"Chapter {c['n']}", class_="muted"), t.b(c["title"]), href=BOOK.chapter_url(c["n"])))
-                      for c in BOOK.CHAPTERS if c["n"] in rng], class_="book-toc"),
-                class_="book-part", id=f"part-{num.lower()}")
-             for num, name, sub, rng in BOOK.PARTS],
-            t.section(t.h3("At the back of the book"),
-                      t.ol(t.li(t.a(t.b("Glossary"), href=BOOK.GLOSSARY_URL)), t.li(t.a(t.b("References"), href=BOOK.REFERENCES_URL)),
-                           t.li(t.a(t.b("About the Author"), href=BOOK.AUTHOR_URL)),
-                           class_="book-toc"), class_="book-part"),
-            t.p("Read online only: the book cannot be downloaded, printed or copied. Please quote short parts with a link back. "
-                "Laws and circulars change: confirm the current text before relying on any rule described here.",
-                class_="muted note"),
+                t.h2("Contents"),
+                [t.section(
+                    t.h3(f"Part {num} · {name}"),
+                    t.p(sub, class_="muted"),
+                    t.ol([t.li(t.a(t.span(f"Chapter {c['n']}", class_="muted"), t.b(c["title"]), href=BOOK.chapter_url(c["n"])))
+                          for c in BOOK.CHAPTERS if c["n"] in rng], class_="book-toc"),
+                    class_="book-part", id=f"part-{num.lower()}")
+                 for num, name, sub, rng in BOOK.PARTS],
+                t.section(t.h3("At the back of the book"),
+                          t.ol(t.li(t.a(t.b("Glossary"), href=BOOK.GLOSSARY_URL)), t.li(t.a(t.b("References"), href=BOOK.REFERENCES_URL)),
+                               t.li(t.a(t.b("About the Author"), href=BOOK.AUTHOR_URL)),
+                               class_="book-toc"), class_="book-part"),
+                t.p("Read online only: the book cannot be downloaded, printed or copied. Please quote short parts with a link back. "
+                    "Laws and circulars change: confirm the current text before relying on any rule described here.",
+                    class_="muted note"),
+                class_="shelf-book", id="book-360",
+            ), class_="book-shelf"),
+            # a link to a part (/book/#part-i, from the chapter pages) opens the book first
+            t.script(Raw('(function(){var h=location.hash.slice(1),e=h&&document.getElementById(h);'
+                         'if(e){var d=e.closest("details");if(d){d.open=true;e.scrollIntoView();}}})();')),
             t.script(Raw(BOOK_TEXT_SCRIPT)),  # same no-copy guard as the chapters
             class_="blog-col book-col",
         ),
@@ -1292,15 +1295,17 @@ def glossary_card(g):
     shown = lesson in visible_lessons()
     python = g["term"] not in ("pip", "CSV")  # these two show a terminal command and a data file
     code = highlight(g["code"]) if python else escape(g["code"], quote=False)
-    return t.div(
-        t.dt(g["term"], t.a(f"Lesson {g['lesson']}", href=lesson_url(lesson), class_="word-lesson") if shown else None),
-        t.dd(
-            t.p(g["means"]),
+    # each word folds, its name and meaning always showing (Butch 2026-12-08: Tutorials page was ~23,000px on phones)
+    return t.details(
+        t.summary(t.span(g["term"], t.a(f"Lesson {g['lesson']}", href=lesson_url(lesson), class_="word-lesson") if shown else None, class_="word-term"),
+                  t.span(g["means"], class_="word-means")),
+        t.div(
             t.p(t.b("Why it matters in treasury work. "), g["why"], class_="word-why"),
             code_box(g.get("label", "Example"), code, kind="code" if python else "data"),
             t.figure(t.figcaption(t.span("What it prints", class_="fname")), t.pre(g["output"]), class_="codebox output")
             if g.get("output") else None,
             t.p(g["after"], class_="word-after") if g.get("after") else None,
+            class_="word-body",
         ),
         class_="term", id=glossary_id(g),
     )
@@ -1311,7 +1316,10 @@ def words_to_know():
         t.h2("Words to know", id="words-to-know"),
         t.p(GLOSSARY_INTRO),
         t.p([t.a(g["term"], href="#" + glossary_id(g), class_="tag") for g in GLOSSARY], class_="word-index"),
-        t.dl([glossary_card(g) for g in GLOSSARY], class_="glossary"),
+        t.div([glossary_card(g) for g in GLOSSARY], class_="glossary"),
+        # a word link (#word-...) opens that word
+        t.script(Raw('(function(){function o(){var h=location.hash.slice(1);var d=h&&document.getElementById(h);'
+                     'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);o();})();')),
     ]
 
 
@@ -1630,13 +1638,13 @@ def post_teaser(b):
     return first if len(first) <= 200 else first[:200].rsplit(" ", 1)[0] + "…"
 
 
-def post_card(b):
+def post_card(b, extra=""):
     return t.article(
         post_meta(b),
         t.h2(t.a(b["title"], href=post_url(b))),
         t.p(post_teaser(b), class_="teaser"),
         t.a("Read the post", Raw(" &rarr;"), href=post_url(b), class_="more"),
-        class_="post-card",
+        class_=("post-card " + extra).strip(),
         id=b["slug"],  # old /blog/#slug links still land on the right post
         data_cat=b["category"],
     )
@@ -1963,7 +1971,11 @@ def popular_box(posts):
 def blog():
     posts_live = live_posts()
     if posts_live:
-        posts = [popular_box(posts_live), blog_filters(posts_live), t.div([post_card(b) for b in posts_live], class_="post-list")]
+        # two columns on computers; the newest 12 first, the rest behind "Show more" while All posts is picked (Butch 2026-12-08)
+        cards = [post_card(b, "more-post" if i >= 12 else "") for i, b in enumerate(posts_live)]
+        posts = [popular_box(posts_live), blog_filters(posts_live), t.div(cards, class_="post-list blog-grid"),
+                 t.p(t.button(f"Show all {len(cards)} posts", type="button", class_="btn outline show-more-posts"), class_="show-more")
+                 if len(cards) > 12 else None]
     else:
         posts = t.div(
             t.h3("First posts coming soon"),
@@ -1984,6 +1996,8 @@ def blog():
                 "grounded. Pick a topic below or start with the newest post.", class_="blog-intro"),
             "",  # ALTOS series card removed from the Blog page now the series is complete (Butch 2026-12-02)
             posts,
+            t.script(Raw('(function(){var c=document.querySelector(".blog-col");if(!c)return;c.classList.add("js-more");'
+                         'var b=document.querySelector(".show-more-posts");if(b)b.addEventListener("click",function(){c.classList.remove("js-more");});})();')),
             t.script(Raw(f'(function(){{var m=/^#cat-(\\w+)$/.exec(location.hash);var o={json.dumps({k: "learn" for k in LEARN_SERIES})};'
                          'var r=m&&document.getElementById("cat-"+(o[m[1]]||m[1]));if(r)r.checked=true;'
                          'var d=document.getElementById("blog-cats");if(d)d.addEventListener("change",function(){d.open=false;});})();')),
