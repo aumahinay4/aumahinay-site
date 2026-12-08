@@ -2186,3 +2186,11 @@ CSS += """
   .card.book > div:last-child > p:not(.muted) { margin-top: 12px; }
 }
 """
+# ---- Book contents banner: white like the other boxes, only the cover in color (Butch 2026-12-08) ----
+CSS += """
+.book-col .book-head.book-banner { background: var(--surface); color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.book-banner h1 { color: var(--text); }
+.book-banner .eyebrow { color: var(--orange-ink); }
+.book-banner .muted { color: var(--muted) !important; }
+.book-banner p { color: inherit; }
+"""
