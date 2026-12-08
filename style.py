@@ -2122,3 +2122,38 @@ CSS += """
   header.site .top-nav a, header.site .drop-btn { padding-bottom: 0; }  /* menu sits level with the one-line name */
 }
 """
+# ---- Streamlined Home (Butch's Doc "Homepage UX & UI Audit & Redesign Plan", 2026-12-08) ----
+CSS += """
+.tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 1024px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (max-width: 640px) { .tool-grid { grid-template-columns: 1fr; gap: 14px; } }
+.tool-grid .card { padding: 20px 22px; }
+.tool-grid .card:nth-child(4n+1) { --c: var(--gold); } .tool-grid .card:nth-child(4n+2) { --c: var(--blue); }
+.tool-grid .card:nth-child(4n+3) { --c: var(--green); } .tool-grid .card:nth-child(4n+4) { --c: var(--coral); }
+.tool-card .eyebrow { margin: 0 0 4px; }
+.tool-card h3 { margin: 0; }
+.tool-card .go { margin-top: auto; padding-top: 14px; font-weight: 600; color: var(--blue-ink); text-decoration: none; }
+.tool-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.start-bar { margin: 18px 0 0; padding: 12px 18px; border-radius: var(--radius); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+  background: color-mix(in srgb, var(--gold) 9%, var(--surface)); text-align: left !important; }
+.start-bar a { font-weight: 600; white-space: nowrap; }
+.grid.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 640px) { .grid.two { grid-template-columns: 1fr; gap: 14px; } }
+.learn-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.learn-list li { border-top: 1px solid var(--line); }
+.learn-list li a { display: block; padding: 9px 0; font-weight: 500; text-decoration: none; }
+.learn-list li a:hover { color: var(--blue-ink); }
+.go-links a { display: inline-block; padding: 6px 0; }  /* bigger tap targets on phones */
+.altos-links { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 2px 22px; text-align: left !important; }
+.altos-links a { font-weight: 600; }
+ol.principle-strip { list-style: none; counter-reset: p; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; }
+@media (max-width: 640px) { ol.principle-strip { grid-template-columns: 1fr; } }
+ol.principle-strip li { counter-increment: p; }
+ol.principle-strip a { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: inherit; text-decoration: none; font: 600 1rem var(--font-display); }
+ol.principle-strip a::before { content: counter(p); flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-content: center;
+  font-weight: 700; color: var(--navy-deep); background: var(--c, var(--gold)); }
+ol.principle-strip li:nth-child(5n+2) { --c: var(--blue); } ol.principle-strip li:nth-child(5n+3) { --c: var(--green); }
+ol.principle-strip li:nth-child(5n+4) { --c: var(--coral); } ol.principle-strip li:nth-child(5n+5) { --c: var(--violet); }
+ol.principle-strip a:hover { border-color: var(--gold); }
+"""
