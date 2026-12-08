@@ -912,7 +912,7 @@ def book_home():
         t.div(
             # only "The book" in the trail, and only the cover on show: tapping it opens the book's details and
             # contents (Butch 2026-12-08, a shelf ready for more books). Folded text stays in the page for Google.
-            book_crumbs([("The book", None)]),
+            # no "The book" trail above the cover (Butch 2026-12-08)
             t.div(t.details(
                 t.summary(cover_img("book-cover"), t.span("Tap the cover to open", class_="shelf-hint"),
                           aria_label=f"Open {b['title']}"),
