@@ -2174,3 +2174,15 @@ CSS += """
   .book-banner .banner-foot p { font-size: 15px; }
 }
 """
+# ---- Home book box made smaller (Butch 2026-12-08: "yes shrink it") ----
+CSS += """
+.card.book { gap: 24px; padding: 22px 26px; }
+.card.book .book-cover { width: 140px; }
+.card.book h3 { margin-top: 8px; font-size: 1.25rem; }
+@media (max-width: 640px) {
+  .card.book { grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; row-gap: 0; padding: 16px 12px; }
+  .card.book .book-cover { width: 76px; }
+  .card.book h3 { font-size: 1.05rem; }
+  .card.book > div:last-child > p:not(.muted) { margin-top: 12px; }
+}
+"""
