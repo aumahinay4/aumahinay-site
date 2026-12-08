@@ -59,8 +59,6 @@ def words(section):
     return total
 
 
-# About the Author, from the book's page 79 (Butch 2026-11-23: "Just add the author"), matched to the About page:
-# no municipality named, eligibility years as on the About page, all seven Google certificates.
 AUTHOR_URL = f"{BOOK_BASE}about-the-author/"
 
 
@@ -68,18 +66,21 @@ def _p(*runs):
     return {"t": "p", "r": [list(r) if isinstance(r, tuple) else ["", r] for r in runs]}
 
 
-# Shortened to brief information (Butch 2026-11-24: "Make it short information"); the full profile is on /about/.
+# Same About the Author as the book "Inside the Local Treasury" (Butch 2026-12-08: "the about the author must be
+# the inside the local treasury"). Keep the two books identical; no municipality named.
 AUTHOR = {"title": "About the Author", "blocks": [
-    _p("Ambrosio “Butch” U. Mahinay, MPA, works in the local treasury service of Quezon Province. He has more "
-       "than 15 years in government service, over 13 of them in public finance and local treasury work."),
-    _p("He holds a Master in Public Administration and seven Google Professional Certificates. Outside official "
-       "working hours he designed and built ALTOS, the Automated Local Treasury Operations System."),
-    # Exams passed (Butch 2026-11-24: "add ... all examinations that the author have passed"). Names and years
-    # only, never ratings; names as printed on his CSC certificates.
-    _p("He has passed three government examinations:"),
-    {"t": "ul", "items": [
-        [["", "Intermediate Competency on Local Treasury Examination (ICLTE), 2018"]],
-        [["", "Basic Competency on Local Treasury Examination (BCLTE), 2017"]],
-        [["", "Career Service Professional Examination, 2012"]],
-    ]},
+    _p("Ambrosio U. Mahinay is a career local treasury practitioner in Quezon Province, Philippines. He has more "
+       "than 15 years in government service, over 13 of them in local treasury work: collections, disbursements, "
+       "supervision of treasury staff and fiscal management. He has been designated head of the Municipal Treasury "
+       "Department five times, from 2020 to 2022 and again from 2024; the present designation is his fifth."),
+    _p("He holds a Master in Public Administration and a Bachelor of Science in Public Administration (ETEEAP) from "
+       "Manuel S. Enverga University Foundation. He passed the Intermediate Competency on Local Treasury Examination "
+       "(2018) and the Basic Competency on Local Treasury Examination (2017), and holds Career Service Professional "
+       "eligibility (2012). He has also completed Google Professional Certificates in data analytics, business "
+       "intelligence, project management, cybersecurity and AI."),
+    _p("Outside official working hours, he writes plain-language articles on public finance at aumahinay.dev and "
+       "builds software for local treasury work, including ALTOS, the Automated Local Treasury Operations System. "
+       "He also tends a three-hectare fruit farm in Quezon."),
+    _p(("b", "Email: "), "hello@aumahinay.dev"),
+    _p(("b", "Website: "), "aumahinay.dev"),
 ]}
