@@ -2217,3 +2217,17 @@ CSS += """
 CSS += """
 @media (min-width: 900px) { .blog-grid .post-card h2 { font-size: 1.3rem; } }
 """
+# ---- Book shelf (Butch 2026-12-08): only the cover shows; tapping it opens the details and contents ----
+CSS += """
+.book-shelf { margin-top: 16px; }
+.shelf-book > summary { list-style: none; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
+.shelf-book > summary::-webkit-details-marker { display: none; }
+.shelf-book > summary .book-cover { width: 180px; height: auto; border-radius: 4px 10px 10px 4px; box-shadow: 0 18px 36px -18px rgba(11, 42, 99, .6); transition: transform .15s; }
+.shelf-book > summary:hover .book-cover { transform: translateY(-3px); }
+.shelf-hint { font-size: 13.5px; font-weight: 600; color: var(--blue-ink); }
+.shelf-book[open] .shelf-hint { display: none; }
+.shelf-info { margin-top: 18px; }
+.shelf-info h1 { margin: 4px 0 6px; font-size: 1.6rem; line-height: 1.2; }
+.shelf-info p { margin: 0 0 10px; text-align: left !important; }
+@media (max-width: 640px) { .shelf-book > summary .book-cover { width: 140px; } .shelf-info h1 { font-size: 1.25rem; } }
+"""

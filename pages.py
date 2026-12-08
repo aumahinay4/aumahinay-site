@@ -910,37 +910,40 @@ def book_home():
     return part(
         "360° Accountability", BOOK_URL,
         t.div(
-            book_crumbs([("Home", "/"), ("ALTOS", ALTOS_URL), ("The book", None)]),
-            t.div(
-                cover_img("book-cover"),
+            # only "The book" in the trail, and only the cover on show: tapping it opens the book's details and
+            # contents (Butch 2026-12-08, a shelf ready for more books). Folded text stays in the page for Google.
+            book_crumbs([("The book", None)]),
+            t.div(t.details(
+                t.summary(cover_img("book-cover"), t.span("Tap the cover to open", class_="shelf-hint"),
+                          aria_label=f"Open {b['title']}"),
                 t.div(
                     t.p("The ALTOS principles · free to read online", class_="eyebrow"),
                     t.h1(b["title"]),
                     t.p(b["subtitle"], " · ", b["status"], class_="muted"),
-                ),
-                # blurb and button run the full width under the cover, so the navy banner stays short (Butch 2026-12-08)
-                t.div(
                     t.p(b["blurb"]),
                     t.a("Start with Chapter 1 →", href=BOOK.chapter_url(1), class_="btn primary"),
-                    class_="banner-foot",
+                    class_="shelf-info",
                 ),
-                class_="book-head book-banner",
-            ),
-            t.h2("Contents"),
-            [t.section(
-                t.h3(f"Part {num} · {name}"),
-                t.p(sub, class_="muted"),
-                t.ol([t.li(t.a(t.span(f"Chapter {c['n']}", class_="muted"), t.b(c["title"]), href=BOOK.chapter_url(c["n"])))
-                      for c in BOOK.CHAPTERS if c["n"] in rng], class_="book-toc"),
-                class_="book-part", id=f"part-{num.lower()}")
-             for num, name, sub, rng in BOOK.PARTS],
-            t.section(t.h3("At the back of the book"),
-                      t.ol(t.li(t.a(t.b("Glossary"), href=BOOK.GLOSSARY_URL)), t.li(t.a(t.b("References"), href=BOOK.REFERENCES_URL)),
-                           t.li(t.a(t.b("About the Author"), href=BOOK.AUTHOR_URL)),
-                           class_="book-toc"), class_="book-part"),
-            t.p("Read online only: the book cannot be downloaded, printed or copied. Please quote short parts with a link back. "
-                "Laws and circulars change: confirm the current text before relying on any rule described here.",
-                class_="muted note"),
+                t.h2("Contents"),
+                [t.section(
+                    t.h3(f"Part {num} · {name}"),
+                    t.p(sub, class_="muted"),
+                    t.ol([t.li(t.a(t.span(f"Chapter {c['n']}", class_="muted"), t.b(c["title"]), href=BOOK.chapter_url(c["n"])))
+                          for c in BOOK.CHAPTERS if c["n"] in rng], class_="book-toc"),
+                    class_="book-part", id=f"part-{num.lower()}")
+                 for num, name, sub, rng in BOOK.PARTS],
+                t.section(t.h3("At the back of the book"),
+                          t.ol(t.li(t.a(t.b("Glossary"), href=BOOK.GLOSSARY_URL)), t.li(t.a(t.b("References"), href=BOOK.REFERENCES_URL)),
+                               t.li(t.a(t.b("About the Author"), href=BOOK.AUTHOR_URL)),
+                               class_="book-toc"), class_="book-part"),
+                t.p("Read online only: the book cannot be downloaded, printed or copied. Please quote short parts with a link back. "
+                    "Laws and circulars change: confirm the current text before relying on any rule described here.",
+                    class_="muted note"),
+                class_="shelf-book", id="book-360",
+            ), class_="book-shelf"),
+            # a link to a part (/book/#part-i, from the chapter pages) opens the book first
+            t.script(Raw('(function(){var h=location.hash.slice(1),e=h&&document.getElementById(h);'
+                         'if(e){var d=e.closest("details");if(d){d.open=true;e.scrollIntoView();}}})();')),
             t.script(Raw(BOOK_TEXT_SCRIPT)),  # same no-copy guard as the chapters
             class_="blog-col book-col",
         ),
