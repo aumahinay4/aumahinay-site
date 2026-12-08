@@ -5,7 +5,7 @@ Same shape as Note 1 in notes.py, plus "sources" (the laws and rules each note r
 
 Facts checked (November 2026) against the text of RA 7160 Book II (Butch's Drive copy, "lgu code Book II"),
 RA 12001 (2024), RA 11032 (2018), PD 1445 (Government Auditing Code), COA Circular No. 97-002 (cash
-advances) and Treasury Circular No. 02-2019 (fidelity bonds, as cited in OCA Circular No. 06-2024).
+advances) and Treasury Circular No. 1-2026 (fidelity bonds, January 22, 2026; it repealed No. 02-2019).
 Worked examples and quiz answers were re-computed before publishing. No Wikipedia sources.
 """
 
@@ -1185,9 +1185,10 @@ NOTES_2_TO_10 = [
             ("h", "Bonds"),
             "Every officer whose duties permit or require the possession or custody of local funds must be "
             "properly bonded (Section 305; PD 1445, Section 101). The bond is a fidelity bond issued through the "
-            "Bureau of the Treasury, now under Treasury Circular No. 02-2019, which treats any officer whose "
-            "duties involve the possession, custody or control of public funds or property as a bondable officer. "
-            "The amount of the bond is based on the officer's maximum accountability. When the city or municipal treasurer deputizes barangay treasurers to collect real "
+            "Bureau of the Treasury, now under Treasury Circular No. 1-2026 (January 22, 2026), which lists the "
+            "officers who must be bonded, including local treasurers, cashiers and disbursing officers. The amount "
+            "of the bond follows the officer's accountability; for a collector, that is the highest amount "
+            "collected in a single day in the preceding fiscal year. When the city or municipal treasurer deputizes barangay treasurers to collect real "
             "property tax or the community tax, they must be bonded, and the city or municipality pays the premium "
             "(Sections 164, 170 and 247).",
             ("tip", "The bond protects the government, not the officer. It is there so the government can "
@@ -1305,7 +1306,7 @@ NOTES_2_TO_10 = [
             "348, 351 and 378",
             "Presidential Decree No. 1445, Government Auditing Code of the Philippines, Sections 73, 101 to 106",
             "Act No. 3815, Revised Penal Code, Article 217 (malversation)",
-            "Bureau of the Treasury, Treasury Circular No. 02-2019 (fidelity bonds)",
+            "Bureau of the Treasury, Treasury Circular No. 1-2026 (January 22, 2026), fidelity bonds",
         ],
     },
 ]

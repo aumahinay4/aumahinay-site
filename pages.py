@@ -24,6 +24,7 @@ from notes import NOTES, NOTES_INFO, OUTLINE, note_url
 from rpt import RPT_URL, rpt_page
 from cedula import CEDULA_URL, cedula_page
 from transfer import TRANSFER_URL, transfer_page
+from business import BUSINESS_URL, business_page
 from altos_demo import DEMO_URL, PAGES as DEMO_PAGES, demo_page, screen_url as demo_screen
 from altos_guide import GUIDE_URL, guide_page
 import book as BOOK
@@ -137,7 +138,7 @@ CLOSE_ICON = Raw('<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><p
 def page_label(active):
     """The small orange label beside the phone menu button."""
     labels = {"/": "Public finance & civic tech", "/blog/": "Blog", "/tutorials/": "Tutorials", "/study-notes/": "Study Notes",
-              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools", CEDULA_URL: "Free Tools", TRANSFER_URL: "Free Tools", GUIDE_URL: "Free Tools",
+              BOOK_URL: "The ALTOS Book", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools", CEDULA_URL: "Free Tools", TRANSFER_URL: "Free Tools", BUSINESS_URL: "Free Tools", GUIDE_URL: "Free Tools",
               "/privacy/": "Privacy Policy", "/terms/": "Terms of Use", "/disclaimer/": "Disclaimer"}
     return labels.get(active, "Menu")
 
@@ -168,7 +169,7 @@ def top_items():
     books = [("/study-notes/", "Study Notes")] if live_notes() else []
     books.append((BOOK_URL, "The ALTOS Book"))
     return [("/", "Home"), (START_URL, "Start Here"),
-            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (TRANSFER_URL, "Transfer Tax Calculator"), (CEDULA_URL, "Community Tax (Cedula) Calculator"), (DEMO_URL, "ALTOS Browser Demo"), (GUIDE_URL, "ALTOS Demo Guide")]),
+            ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (TRANSFER_URL, "Transfer Tax Calculator"), (BUSINESS_URL, "Business Tax Calculator"), (CEDULA_URL, "Community Tax (Cedula) Calculator"), (DEMO_URL, "ALTOS Browser Demo"), (GUIDE_URL, "ALTOS Demo Guide")]),
             ("/tutorials/", "Tutorials"),
             ("Notes & Book", books) if len(books) > 1 else (BOOK_URL, "Book"),
             ("/blog/", "Blog"), ("/about/", "About"), ("/contact/", "Contact")]
@@ -599,7 +600,7 @@ def home():
                 t.p("Public finance & civic tech", class_="eyebrow"),
                 t.h1("Where public finance meets Python"),
                 t.p("Plain-language writing on local treasury work and public finance, free tutorials (Python "
-                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), a free real property tax calculator, a transfer tax calculator, a community tax (cedula) calculator, "
+                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), a free real property tax calculator, a transfer tax calculator, a business tax calculator, a community tax (cedula) calculator, "
                     "and notes from building ALTOS. Everything here, this website included, is the work of a "
                     "treasury worker who builds software and websites.",
                     class_="lead"),
@@ -625,9 +626,10 @@ def home():
                     ("Free tools", "Tax Calculators",
                      "Work out the real property tax and the Special Education Fund on any assessed value, or the "
                      "community tax (cedula) of a person or a corporation, with the discount or interest, and see "
-                     "how the money is shared, or the transfer tax when land is sold, donated or inherited.",
+                     "how the money is shared, the transfer tax when land is sold, donated or inherited, or the yearly "
+                     "business tax at permit renewal.",
                      [("Real Property Tax Calculator →", RPT_URL), ("Transfer Tax Calculator →", TRANSFER_URL),
-                      ("Community Tax (Cedula) Calculator →", CEDULA_URL)]),
+                      ("Business Tax Calculator →", BUSINESS_URL), ("Community Tax (Cedula) Calculator →", CEDULA_URL)]),
                     ("Learn and practice", "Study Notes and Tutorials",
                      "Local treasury work in plain words, each note with a short quiz, plus beginner-friendly "
                      "Python lessons" + ("." if VOCAB_HELD else " and English vocabulary for exams."),
@@ -655,7 +657,7 @@ def home():
         t.h2("About the author"),
         author_card(contact=True),
         description="Plain-language writing on Philippine local treasury work and public finance, free Python "
-                    "lessons, " + ("" if VOCAB_HELD else "English exam vocabulary ") + "and real property tax, transfer tax and community tax (cedula) calculators.",
+                    "lessons, " + ("" if VOCAB_HELD else "English exam vocabulary ") + "and real property tax, transfer tax, business tax and community tax (cedula) calculators.",
     )
 
 
@@ -2588,11 +2590,15 @@ def start_here():
 
     steps = [
         step(1, "gold", "Try it now", "Use the free tools",
-             "Start with something you can use at the counter today. The calculator works out the basic real property "
-             "tax and the Special Education Fund on any assessed value, with the discount or interest. The ALTOS demo "
+             "Start with something you can use at the counter today. The calculators work out the basic real property "
+             "tax and the Special Education Fund on any assessed value, with the discount or interest, and the business "
+             "tax, transfer tax and community tax (cedula) with their deadlines. The ALTOS demo "
              "shows how a treasury system can issue receipts and prepare reports, using made-up data.",
              [item("Free tool", "Real Property Tax Calculator", RPT_URL, "works on any phone"),
               post_link(rpt_post, "Guide") if rpt_post else None,
+              item("Free tool", "Transfer Tax Calculator", TRANSFER_URL, "sale, donation, inheritance"),
+              item("Free tool", "Business Tax Calculator", BUSINESS_URL, "for permit renewal"),
+              item("Free tool", "Community Tax (Cedula) Calculator", CEDULA_URL, "person or corporation"),
               item("Free tool", "ALTOS Browser Demo", DEMO_URL, "made-up data")]),
         step(2, "blue", "Learn the basics", "Read the Study Notes in order",
              "Each note explains one part of local treasury work in plain words, gives a worked example, and ends "
@@ -2962,6 +2968,8 @@ def faq_link_title(href):
         return "Community Tax (Cedula) Calculator (free tool)"
     if href == TRANSFER_URL:
         return "Transfer Tax Calculator (free tool)"
+    if href == BUSINESS_URL:
+        return "Business Tax Calculator (free tool)"
     return page_title(href)
 
 
@@ -3009,7 +3017,7 @@ def faq_page():
     )
 
 
-PARTS = {"/": home, START_URL: start_here, GLOSSARY_URL: treasury_glossary, FAQ_URL: faq_page, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page, CEDULA_URL: cedula_page, TRANSFER_URL: transfer_page, GUIDE_URL: guide_page}
+PARTS = {"/": home, START_URL: start_here, GLOSSARY_URL: treasury_glossary, FAQ_URL: faq_page, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page, CEDULA_URL: cedula_page, TRANSFER_URL: transfer_page, BUSINESS_URL: business_page, GUIDE_URL: guide_page}
 
 
 def _full_page(build):

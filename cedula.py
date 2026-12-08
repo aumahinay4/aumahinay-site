@@ -16,6 +16,7 @@ from pathlib import Path
 
 import tags as t
 from cedula_math import DEFAULTS, MONTHS, interest_pct, view
+from related_tools import tax_tools_bar
 from tags import Raw
 
 CEDULA_URL = "/tools/cedula-calculator/"
@@ -284,6 +285,7 @@ def cedula_page():
                     "treasurer before paying."),
                 class_="disclaimer rpt-disclaimer",
             ),
+            tax_tools_bar(CEDULA_URL),
             t.h2("How the calculator works it out"),
             t.ol(
                 t.li(t.b("Basic tax. "), "Every individual who must pay owes ₱5.00 (Sec. 157). Every corporation owes "

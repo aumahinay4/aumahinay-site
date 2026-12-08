@@ -20,6 +20,7 @@ from pathlib import Path
 import tags as t
 from cedula import MICROPYTHON
 from counter import counter_box
+from related_tools import tax_tools_bar
 from tags import Raw
 from transfer_math import DEFAULTS, KINDS, view
 
@@ -304,6 +305,7 @@ def transfer_page():
                     "confirm the amount with your Provincial or City Treasurer's Office before paying."),
                 class_="disclaimer rpt-disclaimer",
             ),
+            tax_tools_bar(TRANSFER_URL),
             t.h2("How the calculator works it out"),
             t.ol(
                 t.li(t.b("The tax base. "), "For a sale, the calculator compares the price in the deed with the fair market "

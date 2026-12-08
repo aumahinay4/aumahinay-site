@@ -1068,9 +1068,9 @@ CSS += """
 .ced-tabs + .rpt-form { margin-top: 12px; }
 .ced-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .ced-actions .hint { margin: 0; }
-.ced-reset, #ced-reset, #tt-reset { font: 600 .9rem var(--font-body); color: var(--panel-ink); background: transparent; border: 1.5px solid var(--line);
+.ced-reset, #ced-reset, #tt-reset, #lbt-reset { font: 600 .9rem var(--font-body); color: var(--panel-ink); background: transparent; border: 1.5px solid var(--line);
   border-radius: 999px; padding: 6px 14px; cursor: pointer; margin-left: auto; }
-#ced-reset:hover, #tt-reset:hover { border-color: var(--panel-ink); }
+#ced-reset:hover, #tt-reset:hover, #lbt-reset:hover { border-color: var(--panel-ink); }
 .rpt-notes li { margin-bottom: 8px; }
 .rpt-table.tt-base tr.used th, .rpt-table.tt-base tr.used td { font-weight: 800; color: var(--panel-ink); }
 .tt-payer { margin-top: 10px; }
@@ -1080,6 +1080,30 @@ CSS += """
 .rpt-example ul { padding-left: 20px; }
 h3.rpt-q { margin-bottom: 4px; }
 .sources-line { text-align: left; }
+/* Business Tax Calculator (2026-12-07): on-time / overdue badge, rule pill, ceilings table, related tools bar */
+.lbt-sub { margin: 14px 0 6px; font-weight: 600; }
+#r-quarters, #r-deadline, #r-note { text-align: left; hyphens: manual; }
+.lbt-badge { display: inline-block; margin-top: 10px; padding: 3px 12px; border-radius: 999px; font: 700 .82rem var(--font-body);
+  border: 1.5px solid var(--line); color: var(--muted); }
+.lbt-badge.ok { border-color: var(--green-ink); color: var(--green-ink); background: color-mix(in srgb, var(--green) 10%, var(--surface)); }
+.lbt-badge.late { border-color: var(--coral-ink); color: var(--coral-ink); background: color-mix(in srgb, var(--coral) 10%, var(--surface)); }
+.lbt-rule { display: inline-block; margin: 8px 0 10px; padding: 6px 12px; border-radius: 12px; font-size: .9em; text-align: left;
+  background: color-mix(in srgb, var(--panel-ink) 8%, var(--surface)); color: var(--text); }
+.rpt-table.lbt-ceilings td { white-space: normal; text-align: left; vertical-align: top; }
+.rpt-table.lbt-ceilings thead th { text-align: left; }
+.rpt-table.lbt-ceilings th, .rpt-table.lbt-ceilings td { hyphens: none; overflow-wrap: normal; word-break: normal; color: var(--text); }
+@media (max-width: 640px) {
+  .rpt-table.lbt-ceilings thead { display: none; }
+  .rpt-table.lbt-ceilings tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .rpt-table.lbt-ceilings th, .rpt-table.lbt-ceilings td { display: block; border: 0; padding: 2px 4px; white-space: normal; }
+  .rpt-table.lbt-ceilings td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--muted); }
+}
+.lbt-related { margin: 22px 0 8px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+.lbt-related .eyebrow { margin: 0 0 6px; }
+.lbt-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.lbt-tools a, .lbt-tools .here { color: var(--panel-ink); padding: 5px 12px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 600; font-size: .9rem; text-decoration: none; }
+.lbt-tools a:hover { border-color: var(--panel-ink); }
+.lbt-tools .here { background: var(--panel-ink); border-color: var(--panel-ink); color: #fff; }
 @media (max-width: 640px) { .rpt-table th, .rpt-table td { padding: 7px 4px; } .rpt-table { font-size: .86em; } }
 """
 
