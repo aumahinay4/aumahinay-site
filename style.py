@@ -2194,3 +2194,26 @@ CSS += """
 .book-banner .muted { color: var(--muted) !important; }
 .book-banner p { color: inherit; }
 """
+# ---- Shorter long pages (Butch 2026-12-08): folded Words to know, blog in two columns + Show more, RPT help folded ----
+CSS += """
+.glossary { align-items: start; }
+.glossary .word-term { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font: 600 1.15rem var(--font-display); color: var(--violet-ink); }
+.glossary summary { list-style: none; cursor: pointer; }
+.glossary summary::-webkit-details-marker { display: none; }
+.glossary .word-means { display: block; margin-top: 6px; text-align: left; }
+.glossary summary::after { content: "Show example ▾"; display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--blue-ink); }
+.glossary details[open] > summary::after { content: "Hide example ▴"; }
+.glossary .word-body { margin: 4px 0 0; }
+.glossary .word-body p { margin: 8px 0 0; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+.glossary .word-body .word-why b { color: var(--green-ink); }
+.glossary .word-body .codebox { margin: 12px 0 0; }
+@media (min-width: 900px) { .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .blog-grid .post-card { padding: 22px 24px 20px; } }
+.blog-col.js-more:has(#cat-all:checked) .post-card.more-post { display: none; }
+.blog-col:not(.js-more) .show-more, .blog-col:not(:has(#cat-all:checked)) .show-more { display: none; }
+.show-more { text-align: center !important; margin: 22px 0 0; }
+.fill-help { margin: 6px 0 4px; }
+.fill-help summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--blue-ink); }
+"""
+CSS += """
+@media (min-width: 900px) { .blog-grid .post-card h2 { font-size: 1.3rem; } }
+"""

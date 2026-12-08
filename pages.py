@@ -1292,15 +1292,17 @@ def glossary_card(g):
     shown = lesson in visible_lessons()
     python = g["term"] not in ("pip", "CSV")  # these two show a terminal command and a data file
     code = highlight(g["code"]) if python else escape(g["code"], quote=False)
-    return t.div(
-        t.dt(g["term"], t.a(f"Lesson {g['lesson']}", href=lesson_url(lesson), class_="word-lesson") if shown else None),
-        t.dd(
-            t.p(g["means"]),
+    # each word folds, its name and meaning always showing (Butch 2026-12-08: Tutorials page was ~23,000px on phones)
+    return t.details(
+        t.summary(t.span(g["term"], t.a(f"Lesson {g['lesson']}", href=lesson_url(lesson), class_="word-lesson") if shown else None, class_="word-term"),
+                  t.span(g["means"], class_="word-means")),
+        t.div(
             t.p(t.b("Why it matters in treasury work. "), g["why"], class_="word-why"),
             code_box(g.get("label", "Example"), code, kind="code" if python else "data"),
             t.figure(t.figcaption(t.span("What it prints", class_="fname")), t.pre(g["output"]), class_="codebox output")
             if g.get("output") else None,
             t.p(g["after"], class_="word-after") if g.get("after") else None,
+            class_="word-body",
         ),
         class_="term", id=glossary_id(g),
     )
@@ -1311,7 +1313,10 @@ def words_to_know():
         t.h2("Words to know", id="words-to-know"),
         t.p(GLOSSARY_INTRO),
         t.p([t.a(g["term"], href="#" + glossary_id(g), class_="tag") for g in GLOSSARY], class_="word-index"),
-        t.dl([glossary_card(g) for g in GLOSSARY], class_="glossary"),
+        t.div([glossary_card(g) for g in GLOSSARY], class_="glossary"),
+        # a word link (#word-...) opens that word
+        t.script(Raw('(function(){function o(){var h=location.hash.slice(1);var d=h&&document.getElementById(h);'
+                     'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}addEventListener("hashchange",o);o();})();')),
     ]
 
 
@@ -1630,13 +1635,13 @@ def post_teaser(b):
     return first if len(first) <= 200 else first[:200].rsplit(" ", 1)[0] + "…"
 
 
-def post_card(b):
+def post_card(b, extra=""):
     return t.article(
         post_meta(b),
         t.h2(t.a(b["title"], href=post_url(b))),
         t.p(post_teaser(b), class_="teaser"),
         t.a("Read the post", Raw(" &rarr;"), href=post_url(b), class_="more"),
-        class_="post-card",
+        class_=("post-card " + extra).strip(),
         id=b["slug"],  # old /blog/#slug links still land on the right post
         data_cat=b["category"],
     )
@@ -1963,7 +1968,11 @@ def popular_box(posts):
 def blog():
     posts_live = live_posts()
     if posts_live:
-        posts = [popular_box(posts_live), blog_filters(posts_live), t.div([post_card(b) for b in posts_live], class_="post-list")]
+        # two columns on computers; the newest 12 first, the rest behind "Show more" while All posts is picked (Butch 2026-12-08)
+        cards = [post_card(b, "more-post" if i >= 12 else "") for i, b in enumerate(posts_live)]
+        posts = [popular_box(posts_live), blog_filters(posts_live), t.div(cards, class_="post-list blog-grid"),
+                 t.p(t.button(f"Show all {len(cards)} posts", type="button", class_="btn outline show-more-posts"), class_="show-more")
+                 if len(cards) > 12 else None]
     else:
         posts = t.div(
             t.h3("First posts coming soon"),
@@ -1984,6 +1993,8 @@ def blog():
                 "grounded. Pick a topic below or start with the newest post.", class_="blog-intro"),
             "",  # ALTOS series card removed from the Blog page now the series is complete (Butch 2026-12-02)
             posts,
+            t.script(Raw('(function(){var c=document.querySelector(".blog-col");if(!c)return;c.classList.add("js-more");'
+                         'var b=document.querySelector(".show-more-posts");if(b)b.addEventListener("click",function(){c.classList.remove("js-more");});})();')),
             t.script(Raw(f'(function(){{var m=/^#cat-(\\w+)$/.exec(location.hash);var o={json.dumps({k: "learn" for k in LEARN_SERIES})};'
                          'var r=m&&document.getElementById("cat-"+(o[m[1]]||m[1]));if(r)r.checked=true;'
                          'var d=document.getElementById("blog-cats");if(d)d.addEventListener("change",function(){d.open=false;});})();')),
