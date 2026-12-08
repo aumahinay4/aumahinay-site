@@ -591,12 +591,12 @@ HOME_TOOLS = [
     ("Amilyar", "Real Property Tax Calculator",
      "Yearly or quarterly real property tax and the Special Education Fund, with the discount or interest, and how "
      "the money is shared.", RPT_URL),
-    ("Permit renewal", "Business Tax Calculator",
-     "The yearly local business tax at permit renewal, quarter by quarter, with the surcharge and interest when "
-     "a payment is late.", BUSINESS_URL),
     ("Land sold or inherited", "Transfer Tax Calculator",
      "The tax due when land or a building is sold, donated or inherited, and the 60-day deadline to pay it.",
      TRANSFER_URL),
+    ("Permit renewal", "Business Tax Calculator",
+     "The yearly local business tax at permit renewal, quarter by quarter, with the surcharge and interest when "
+     "a payment is late.", BUSINESS_URL),
     ("Cedula", "Community Tax Calculator",
      "The community tax certificate of a person or a corporation, with the interest when it is paid late.",
      CEDULA_URL),
