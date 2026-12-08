@@ -13,6 +13,7 @@ Screenshots: static/altos-guide/*.jpg, taken from the demo with its made-up data
 
 import tags as t
 from altos_demo import DEMO_URL
+from content import ALTOS
 
 GUIDE_URL = "/tools/altos-demo-guide/"
 GUIDE_TITLE = "ALTOS Demo Guide"
@@ -35,6 +36,18 @@ def _shot(name, alt, caption, small=False):
         t.img(src=asset_url(f"altos-guide/{name}.jpg"), alt=alt, width=str(w), height=str(h), loading="lazy"),
         t.figcaption(caption),
         class_="screenshot guide-shot" + (" small" if small else ""),
+    )
+
+
+def _loop():
+    """Figure 1.1 of the ALTOS book, the ALTOS loop."""
+    from pages import asset_url, LOOP_ALT
+    import book as BOOK
+    return t.figure(
+        t.img(src=asset_url("altos-loop.png"), alt=LOOP_ALT, width="1395", height="680", loading="lazy"),
+        t.figcaption("Figure 1.1 — The ALTOS loop: three movements, one accountable officer at each step. ",
+                     t.a("Read Chapter 1 of the book →", href=BOOK.chapter_url(1))),
+        class_="screenshot diagram",
     )
 
 
@@ -91,6 +104,18 @@ def guide_page():
                 "already know, from the Local Treasury Operations Manual (LTOM) of the Bureau of Local Government "
                 "Finance and the rules of the Commission on Audit, so the screen and the paper tell the same story."),
             _read_more(("Why I Built ALTOS", "/blog/why-i-built-altos/")),
+
+            # moved here from Home (Butch's Doc "Homepage UX & UI Audit & Redesign Plan", 2026-12-08): the loop figure,
+            # the three movements and the eight features, for readers who chose to dig into ALTOS
+            t.h2("The ALTOS loop: three movements of public money"),
+            t.p("Every transaction in a local treasury belongs to one of three movements, and ALTOS follows each one "
+                "with a named officer answerable at every step. The three are not a line but a loop: what is "
+                "reported sets the targets and budgets for the next round of collections."),
+            _loop(),
+            t.ul([t.li(t.b(f"{name}. "), desc, " ", t.span(f"({forms})", class_="muted")) for name, desc, forms in ALTOS["movements"]]),
+            t.h2("What ALTOS does"),
+            t.p("Beyond the screens in the steps below, these are the ideas built into the whole system:"),
+            t.ul([t.li(t.b(f"{title}. "), desc) for title, desc in ALTOS["features"]]),
 
             t.h2("The four officers you can sign in as"),
             t.p("In a real office, each officer signs in with a username and password. In the demo you simply pick "

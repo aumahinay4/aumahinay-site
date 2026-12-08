@@ -177,7 +177,9 @@ def top_items():
 
 def top_nav(active):
     out = []
-    for a, b in top_items():
+    # computers: Home and Contact left out of the top line (Butch's redesign doc, 2026-12-08): the name at the
+    # left already goes home, and Contact is in the footer and on About. The phone menu keeps both.
+    for a, b in [x for x in top_items() if x[0] not in ("/", "/contact/")]:
         if isinstance(b, list):
             here = any(href == active for href, _ in b)
             out.append(t.div(
@@ -447,6 +449,7 @@ def layout(title, active, body, description=None, url=None, og_type="website", s
                                t.span(t.a("Privacy Policy", href="/privacy/", aria_current="page" if active == "/privacy/" else None),
                                       t.a("Terms of Use", href="/terms/", aria_current="page" if active == "/terms/" else None),
                                       t.a("Disclaimer", href="/disclaimer/", aria_current="page" if active == "/disclaimer/" else None),
+                                      t.a("Contact", href="/contact/", aria_current="page" if active == "/contact/" else None),
                                       t.span("Built in Python", class_="built"),
                                       class_="legal-links"),
                                class_="foot-row"),
@@ -579,18 +582,49 @@ HERO_ART = Raw(
     '</div></div></div>')
 
 
-# the three guides named in Butch's Doc "aumahinay.dev Updated Site Preview" (2026-11-24)
-ESSENTIAL_GUIDES = ["how-to-use-the-rpt-calculator", "why-i-built-altos", "altos-framework-legality-first"]
+# Cornerstone reading, one guide per kind of visitor (Butch's Doc "Homepage UX & UI Audit & Redesign Plan", 2026-12-08):
+# taxpayers, exam takers and treasury learners, civic-tech builders. A scheduled one shows only once it is live.
+ESSENTIAL_GUIDES = ["how-to-use-the-rpt-calculator", "how-i-passed-the-bclte-and-iclte", "why-i-built-altos"]
+
+# the four free tax calculators on Home, right under the hero (Butch's redesign doc, 2026-12-08)
+HOME_TOOLS = [
+    ("Amilyar", "Real Property Tax Calculator",
+     "Yearly or quarterly real property tax and the Special Education Fund, with the discount or interest, and how "
+     "the money is shared.", RPT_URL),
+    ("Permit renewal", "Business Tax Calculator",
+     "The yearly local business tax at permit renewal, quarter by quarter, with the surcharge and interest when "
+     "a payment is late.", BUSINESS_URL),
+    ("Land sold or inherited", "Transfer Tax Calculator",
+     "The tax due when land or a building is sold, donated or inherited, and the 60-day deadline to pay it.",
+     TRANSFER_URL),
+    ("Cedula", "Community Tax Calculator",
+     "The community tax certificate of a person or a corporation, with the interest when it is paid late.",
+     CEDULA_URL),
+]
 
 
 def home():
-    """Home: what the site offers (blog, free Python lessons, ALTOS), the newest writing first,
-    then lessons, the project and a short note about the author (Butch 2026-11-09:
-    make Home relevant to the whole site and ready for an AdSense review)."""
+    """Home, streamlined (Butch's Doc "Homepage UX & UI Audit & Redesign Plan", 2026-12-08): hero, the four free
+    tax calculators, one guide for each kind of visitor, the newest writing, lessons and study notes side by side,
+    a short ALTOS section, the book with the ten principles, and the author. The long ALTOS write-up (loop figure,
+    three movements, eight features) moved to the ALTOS Demo Guide."""
     posts = sorted(live_posts(), key=post_day, reverse=True)
     lessons = [x for x in LESSONS if lesson_is_live(x)]
-    # cornerstone posts picked by hand; a scheduled one shows only once it is live
+    notes = live_notes()
     guides = [b for slug in ESSENTIAL_GUIDES for b in posts if b["slug"] == slug]
+    learn = [t.div(
+        t.p("Python", class_="eyebrow"), t.h3(TUTORIAL["title"]),
+        t.p("Beginner-friendly lessons that turn everyday treasury tasks into small Python programs."),
+        t.ul([t.li(t.a(f"Lesson {x['number']}: {x['title']}", href=lesson_url(x))) for x in lessons[::-1][:3]], class_="learn-list"),
+        t.p(t.a("All lessons →", href="/tutorials/"), class_="go-links"),
+        class_="card start")]
+    if notes:
+        learn.append(t.div(
+            t.p("Study notes", class_="eyebrow"), t.h3(NOTES_INFO["title"]),
+            t.p("Local treasury work in plain words, each note with a short quiz to check what you learned."),
+            t.ul([t.li(t.a(f"Note {n['number']}: {n['title']}", href=note_url(n))) for n in notes[::-1][:3]], class_="learn-list"),
+            t.p(t.a("All study notes →", href=NOTES_INFO["url"]), class_="go-links"),
+            class_="card start"))
     return part(
         "Home", "/",
         # hero as in the downloaded desktop/phone pattern (Butch 2026-11-23): words at the left, two buttons,
@@ -600,9 +634,9 @@ def home():
                 t.p("Public finance & civic tech", class_="eyebrow"),
                 t.h1("Where public finance meets Python"),
                 t.p("Plain-language writing on local treasury work and public finance, free tutorials (Python "
-                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), a free real property tax calculator, a transfer tax calculator, a business tax calculator, a community tax (cedula) calculator, "
-                    "and notes from building ALTOS. Everything here, this website included, is the work of a "
-                    "treasury worker who builds software and websites.",
+                    "for treasury staff" + ("" if VOCAB_HELD else " and English exam vocabulary") + "), free tax calculators "
+                    "for real property, business, transfer and community taxes, and notes from building ALTOS. Everything "
+                    "here, this website included, is the work of a treasury worker who builds software and websites.",
                     class_="lead"),
                 t.div(
                     t.a("Open RPT Calculator →", href=RPT_URL, class_="btn blue"),
@@ -614,50 +648,25 @@ def home():
             HERO_ART,
             class_="home-hero",
         ),
-        # "Start here" (Butch 2026-11-23, AdSense blueprint): three ways in, replacing "What you'll find here"
-        # and the separate "Free tool" box, so nothing on Home is listed twice
-        kicked("Quick entry", section_head("Start Here", "Full guide", "/start-here/")),
-        t.div(
-            [
-                t.div(t.p(kicker, class_="eyebrow"), t.h3(title), t.p(text),
-                      t.p([t.a(go, href=href) for go, href in links], class_="go-links"), class_="card start")
-                for kicker, title, text, links in (
-                    # Cedula Calculator added beside the RPT one (Butch 2026-12-04: "In main homepage add the cedula calculator")
-                    ("Free tools", "Tax Calculators",
-                     "Work out the real property tax and the Special Education Fund on any assessed value, or the "
-                     "community tax (cedula) of a person or a corporation, with the discount or interest, and see "
-                     "how the money is shared, the transfer tax when land is sold, donated or inherited, or the yearly "
-                     "business tax at permit renewal.",
-                     [("Real Property Tax Calculator →", RPT_URL), ("Transfer Tax Calculator →", TRANSFER_URL),
-                      ("Business Tax Calculator →", BUSINESS_URL), ("Community Tax (Cedula) Calculator →", CEDULA_URL)]),
-                    ("Learn and practice", "Study Notes and Tutorials",
-                     "Local treasury work in plain words, each note with a short quiz, plus beginner-friendly "
-                     "Python lessons" + ("." if VOCAB_HELD else " and English vocabulary for exams."),
-                     [*([("Read the study notes →", NOTES_INFO["url"])] if live_notes() else []),
-                      ("Start the tutorials →", "/tutorials/"),
-                      # English vocabulary link (Butch 2026-11-23: "add in the learn & practice the english vocabulary")
-                      *([("Practice English vocabulary →", f"/tutorials/#{VOCAB['slug']}")] if live_modules() else [])]),
-                    ("The project", "ALTOS and the Book",
-                     "The Automated Local Treasury Operations System, a browser demo with made-up data, and the "
-                     "book behind it, 360° Accountability.",
-                     [("Explore ALTOS →", ALTOS_URL), ("Try the demo →", DEMO_URL), ("Read the book →", BOOK_URL)]),
-                )
-            ],
-            class_="grid three start-here",
-        ),
+        kicked("Free tools", section_head("Philippine Tax Calculators", "Start here", "/start-here/")),
+        t.div([t.div(t.p(kicker, class_="eyebrow"), t.h3(title), t.p(text),
+                     t.a("Open the calculator →", href=href, class_="go stretch"), class_="card tool-card")
+               for kicker, title, text, href in HOME_TOOLS], class_="tool-grid"),
+        t.p(t.b("New here? "), "The Start Here page walks you through the site by what you need: paying a tax, "
+            "studying treasury work, or learning Python. ", t.a("Open Start Here →", href="/start-here/"), class_="start-bar"),
         *([kicked("Cornerstone reading", t.h2("Essential Guides")),
            t.div([t.a(t.span(category_label(p), t.span(f"{reading_minutes(p)} min read", class_="muted")),
                       t.b(p["title"]), href=post_url(p), class_="related-card") for p in guides],
                  class_="related guides")] if guides else []),
         kicked("Writing", section_head("Latest posts", f"All {len(posts)} posts", "/blog/")),
         t.div([post_card(b) for b in [p for p in posts if p not in guides][:3]], class_="post-list home-posts"),
-        kicked("Learn", section_head(TUTORIAL["title"], "All lessons", "/tutorials/")),
-        t.div([lesson_card(x, mini=True) for x in lessons[::-1][:3]], class_="grid three"),
+        kicked("Learn and practice", t.h2("Lessons and Study Notes")),
+        t.div(learn, class_="grid two start-here learn-practice"),
         *altos_section(),
         t.h2("About the author"),
         author_card(contact=True),
-        description="Plain-language writing on Philippine local treasury work and public finance, free Python "
-                    "lessons, " + ("" if VOCAB_HELD else "English exam vocabulary ") + "and real property tax, transfer tax, business tax and community tax (cedula) calculators.",
+        description="Free Philippine tax calculators (real property, business, transfer and community tax), plain-language "
+                    "writing on local treasury work and public finance, study notes and free Python lessons.",
     )
 
 
@@ -749,11 +758,13 @@ ALTOS_URL = "/#altos"  # the ALTOS section of Home (was the Projects page, /proj
 
 
 def altos_section():
-    """ALTOS on Home (Butch 2026-11-20: the Projects page is no longer needed; its content moved here).
-    /projects/ now redirects to /#altos."""
+    """ALTOS on Home, kept short (Butch's redesign doc, 2026-12-08): a two-sentence summary, the mother system with
+    its two subsystems, three links, then the book with the ten principles of the ALTOS Framework.
+    The loop figure, the three movements and the eight features are on the ALTOS Demo Guide now.
+    /projects/ still redirects to /#altos."""
     book = ALTOS["book"]
     return [
-        t.h2("Project: ALTOS", id="altos", class_="altos-anchor"),
+        kicked("The project", t.h2("Project: ALTOS", id="altos", class_="altos-anchor")),
         # after pictures above it load, land on the heading again (old /projects/ links come here)
         # Explore ALTOS jumps there at once, not a slow smooth scroll down Home (Butch 2026-11-24: "direct it immediately")
         t.script(Raw('(function(){var go=function(){document.getElementById("altos").scrollIntoView({behavior:"instant"});};'
@@ -762,47 +773,14 @@ def altos_section():
                      'if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();'
                      'if(location.hash!=="#altos")history.pushState(null,"","#altos");go();});})();')),
         t.p(
-            "ALTOS is the mother system. Its two subsystems are now ready: the Treasury Collection System for collections "
-            "and the Treasury Disbursement System for disbursements, each with its own reports.",
+            "ALTOS, the Automated Local Treasury Operations System, is my answer to the hand-written receipts, cash "
+            "books and reports that still fill many Philippine local treasuries. It is the mother system of two "
+            "subsystems, the Treasury Collection System and the Treasury Disbursement System, each with its own reports.",
             class_="lead",
         ),
         family(),
-        t.h2("ALTOS, the mother system"),
-        t.div(
-            t.div(
-                t.p(wordmark(), class_="wordmark big-wordmark", aria_label="ALTOS"),  # a p, so the page keeps one h1
-                t.p(ALTOS["full_name"], class_="subtitle"),
-                t.p(ALTOS["summary"], class_="lead"),
-                tag_list(ALTOS["stack"]),
-                # no second demo button (the Home hero has "ALTOS Demo"); the whole box opens the demo instead
-                t.a("", href=DEMO_URL, class_="stretch", aria_label="Try the ALTOS demo"),
-            ),
-            class_="altos-hero",
-        ),
-        t.blockquote(t.p(ALTOS["principle"]), t.footer(t.a("The ALTOS principle →", href=SERIES_URL, class_="stretch"))),
-        t.figure(
-            t.a(t.img(src=asset_url("altos-loop.png"), alt="The ALTOS loop: Collect (OR, RCD, deposit) leads to Disburse (voucher, check, cash advance), which leads to Report (RAAF, CRAAF, RCI, BRS, SRE), which sets the targets and budgets for the next cycle of collections. At the center: 360° accountability, a named officer at every step.", width="1395", height="680", loading="lazy"),
-                href=BOOK.chapter_url(1), aria_label="Read Chapter 1 of the ALTOS book, where this figure comes from"),
-            t.figcaption("Figure 1.1 — The ALTOS loop. The three are not a line but a loop: three movements, one accountable officer at each step. ",
-                         t.a("Read Chapter 1 of the book →", href=BOOK.chapter_url(1))),
-            class_="screenshot diagram",
-        ),
-        t.h2("Three movements of public money"),
-        t.p("Every transaction in a local treasury belongs to one of three movements. ALTOS follows each one, with a named officer answerable at every step.", class_="muted"),
-        t.div(
-            [t.div(t.h3(name), t.p(desc), t.div(forms, class_="forms"),
-                   t.a("See it in the demo →", href=demo_screen(*MOVEMENT_DEMO[name]) if name in MOVEMENT_DEMO else DEMO_URL, class_="go stretch"), class_="card")
-             for name, desc, forms in ALTOS["movements"]],
-            class_="grid three",
-        ),
-        t.h2("What ALTOS does"),
-        t.div([t.div(t.h3(title), t.p(desc), t.a("See it in the demo →", href=demo_screen(*FEATURE_DEMO[title]) if title in FEATURE_DEMO else DEMO_URL, class_="go stretch"), class_="card")
-               for title, desc in ALTOS["features"]], class_="grid four"),
-        section_head("The ALTOS Framework", "Read the series", SERIES_URL),
-        t.p("Ten principles for Philippine public fiscal administration. ALTOS checks its own records against each one in a quarterly self-assessment.", class_="muted"),
-        # each principle opens its blog post once that part is live, otherwise the series page
-        t.ol([t.li(t.b(t.a(name, href=principle_url(i), class_="stretch")), t.span(desc))
-              for i, (name, desc) in enumerate(ALTOS["principles"], 1)], class_="principles"),
+        t.p(t.a("Try the browser demo →", href=DEMO_URL), t.a("Read the demo guide →", href=GUIDE_URL),
+            t.a("Read the ten principles in the book →", href=BOOK_URL), class_="go-links altos-links"),
         t.h2("The book"),
         t.div(
             t.a(cover_img("book-cover"), href=BOOK_URL, aria_label="Read the ALTOS book", class_="book-link"),
@@ -815,6 +793,10 @@ def altos_section():
             ),
             class_="card book",
         ),
+        # the ten principles, names only, beside the book that introduces them (was a long list of its own)
+        section_head("The ALTOS Framework: ten principles", "Read the series", SERIES_URL),
+        t.ol([t.li(t.a(name, href=principle_url(i))) for i, (name, _) in enumerate(ALTOS["principles"], 1)],
+             class_="principle-strip"),
         t.p(t.a(t.em(ALTOS["motto"]), href=BOOK_URL), class_="motto"),
     ]
 
@@ -939,8 +921,12 @@ def book_home():
                     t.p("The ALTOS principles · free to read online", class_="eyebrow"),
                     t.h1(b["title"]),
                     t.p(b["subtitle"], " · ", b["status"], class_="muted"),
+                ),
+                # blurb and button run the full width under the cover, so the navy banner stays short (Butch 2026-12-08)
+                t.div(
                     t.p(b["blurb"]),
                     t.a("Start with Chapter 1 →", href=BOOK.chapter_url(1), class_="btn primary"),
+                    class_="banner-foot",
                 ),
                 class_="book-head book-banner",
             ),
