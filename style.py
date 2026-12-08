@@ -2121,6 +2121,8 @@ CSS += """
 @media (max-width: 640px) { .brand-line .bn { white-space: nowrap; font-size: min(1.09rem, 4vw); } }
 /* the top bar line in ALTOS gold (Butch 2026-12-09, final after trying lavender): deep gold on the light bar, bright gold in dark mode */
 .brand-line .bn { color: var(--gold-ink); }
+/* ...in Fraunces, a warm serif, so it reads as a motto (Butch 2026-12-09) */
+.brand-line .bn { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: 0; }
 @media (min-width: 1025px) {
   header.site .wrap { min-height: 64px; }
   header.site .top-nav a, header.site .drop-btn { padding-bottom: 0; }  /* menu sits level with the one-line name */
