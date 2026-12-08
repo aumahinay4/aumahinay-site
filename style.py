@@ -2157,3 +2157,20 @@ ol.principle-strip li:nth-child(5n+2) { --c: var(--blue); } ol.principle-strip l
 ol.principle-strip li:nth-child(5n+4) { --c: var(--coral); } ol.principle-strip li:nth-child(5n+5) { --c: var(--violet); }
 ol.principle-strip a:hover { border-color: var(--gold); }
 """
+# ---- Book contents banner made smaller (Butch 2026-12-08: "the navy color so big") ----
+CSS += """
+.book-col .book-head.book-banner { padding: 22px 26px; gap: 6px 22px; grid-template-columns: 110px minmax(0, 1fr); }
+.book-col .book-head.book-banner .book-cover { width: 110px; }
+.book-banner h1 { font-size: 1.6rem; line-height: 1.2; margin: 2px 0 4px; }
+.book-banner .eyebrow { margin: 0 0 4px; }
+.book-banner .banner-foot { grid-column: 1 / -1; }
+.book-banner .banner-foot p { margin: 8px 0 12px; }
+@media (max-width: 640px) {
+  .book-col .book-head.book-banner { padding: 16px 16px 18px; gap: 4px 14px; grid-template-columns: 72px minmax(0, 1fr); }
+  .book-col .book-head.book-banner .book-cover { width: 72px; }
+  .book-banner h1 { font-size: 1.15rem; }
+  .book-banner .eyebrow { font-size: 10.5px; letter-spacing: .08em; }
+  .book-banner .muted { font-size: 13px; margin: 0 !important; }
+  .book-banner .banner-foot p { font-size: 15px; }
+}
+"""

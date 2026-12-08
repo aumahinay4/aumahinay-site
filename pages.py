@@ -921,8 +921,12 @@ def book_home():
                     t.p("The ALTOS principles · free to read online", class_="eyebrow"),
                     t.h1(b["title"]),
                     t.p(b["subtitle"], " · ", b["status"], class_="muted"),
+                ),
+                # blurb and button run the full width under the cover, so the navy banner stays short (Butch 2026-12-08)
+                t.div(
                     t.p(b["blurb"]),
                     t.a("Start with Chapter 1 →", href=BOOK.chapter_url(1), class_="btn primary"),
+                    class_="banner-foot",
                 ),
                 class_="book-head book-banner",
             ),
