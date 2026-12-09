@@ -2121,9 +2121,10 @@ CSS += """
 @media (max-width: 640px) { .brand-line .bn { white-space: nowrap; font-size: min(1.09rem, 4vw); } }
 /* the top bar line in ALTOS gold (Butch 2026-12-09, final after trying lavender): deep gold on the light bar, bright gold in dark mode */
 /* now BLACK (Butch 2026-12-09, after gold); near-white in dark mode so it still shows */
-:root { --tagline-ink: #000; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tagline-ink: var(--text); } }
-:root[data-theme="dark"] { --tagline-ink: var(--text); }
+/* now the BLUE of the blog post titles (Butch 2026-12-09 3pm): --primary on light, --blue-ink in dark, as .post-card h2 a */
+:root { --tagline-ink: #1d4ed8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tagline-ink: var(--blue-ink); } }
+:root[data-theme="dark"] { --tagline-ink: var(--blue-ink); }
 .brand-line .bn { color: var(--tagline-ink); }
 /* ...in Fraunces, a warm serif, so it reads as a motto (Butch 2026-12-09) */
 .brand-line .bn { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: 0; }
