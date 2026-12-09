@@ -940,15 +940,15 @@ def book_home():
                     "Laws and circulars change: confirm the current text before relying on any rule described here.",
                     class_="muted note"),
                 class_="shelf-book", id="book-360",
-            ), class_="book-shelf"),
+            ), py_shelf(), class_="book-shelf"),
             # a link to a part (/book/#part-i, from the chapter pages) opens the book first
             t.script(Raw('(function(){var h=location.hash.slice(1),e=h&&document.getElementById(h);'
                          'if(e){var d=e.closest("details");if(d){d.open=true;e.scrollIntoView();}}})();')),
             t.script(Raw(BOOK_TEXT_SCRIPT)),  # same no-copy guard as the chapters
             class_="blog-col book-col",
         ),
-        description=f"Read {b['title']} by {SITE['name']} free online: fifteen chapters joining public administration "
-                    "theory with Philippine local treasury law and the lessons of building ALTOS.",
+        description=f"Two books by {SITE['name']}, free to read online: 360° Accountability, on the ALTOS principles and "
+                    "Philippine local treasury law, and Python for Beginners, a full course built on everyday office work.",
         seo_title=f"360° Accountability: The ALTOS Book, Free to Read Online · {SITE['short_name']}",
         url=BOOK_URL,
         json_ld={"@context": "https://schema.org", "@type": "Book", "name": b["title"], "alternativeHeadline": b["subtitle"],
@@ -3013,6 +3013,144 @@ def faq_page():
     )
 
 
+
+# ---- Python for Beginners (Butch 2026-12-09: whole book readable free on the shelf) ----
+import python_book_pages as PYB
+
+PY_BOOK_URL = BOOK_URL + "python-for-beginners/"
+PY_BOOK = {
+    "title": "Python for Beginners",
+    "subtitle": "From Your First Script to Working Tools, Learned Through Everyday Office Work",
+    "status": "First edition, 2026",
+    "blurb": ("A complete beginner's course in Python, built on the kind of work offices do every day: receipts, "
+              "collections, spreadsheets, reports and deadlines. It starts with installing Python and running a first "
+              "script, then works through exact money with Decimal, Excel reports, pandas, an SQLite register, "
+              "tamper-evident logs, automatic tests and a small web page. Part Five builds a property tax calculator a "
+              "step at a time and packs it as a project folder that runs on any computer. Every example uses made-up "
+              "data, and every printed result comes from actually running the code."),
+}
+
+
+def py_url(page):
+    return PY_BOOK_URL + page["slug"] + "/"
+
+
+def py_lesson(page):
+    """The free tutorial lesson a chapter grew from, if that lesson is already live."""
+    n = page.get("lesson")
+    if n is None:
+        return None
+    x = next((l for l in LESSONS if l.get("number") == n), None)
+    return x if x and lesson_is_live(x) else None
+
+
+# chapters that repeat a free tutorial lesson stay out of Google, so the site does not say the same thing twice
+NOINDEX_URLS |= {py_url(pg) for pg in PYB.PY_PAGES if pg.get("lesson") is not None}
+
+
+def py_cover():
+    return t.img(src=asset_url("python-book-cover.jpg"), alt=f"Cover of {PY_BOOK['title']}", class_="book-cover",
+                 width="600", height="900")
+
+
+def py_shelf():
+    """The Python book on the /book/ shelf: cover first, tap to open details and contents."""
+    by_slug = {pg["slug"]: pg for pg in PYB.PY_PAGES}
+
+    def row(slug, label=None):
+        pg = by_slug[slug]
+        return t.li(t.a(t.span(label or pg["label"], class_="muted"), t.b(pg["title"]), href=py_url(pg)))
+
+    return t.details(
+        t.summary(py_cover(), t.span("Tap the cover to open", class_="shelf-hint"), aria_label=f"Open {PY_BOOK['title']}"),
+        t.div(
+            t.p("Learn Python · free to read online", class_="eyebrow"),
+            t.h1(PY_BOOK["title"]),
+            t.p(PY_BOOK["subtitle"], " · ", PY_BOOK["status"], class_="muted"),
+            t.p(PY_BOOK["blurb"]),
+            t.a("Start with Chapter 1 →", href=PY_BOOK_URL + "chapter-1/", class_="btn primary"),
+            class_="shelf-info",
+        ),
+        t.h2("Contents"),
+        t.section(t.ol(row("preface", "Preface"), row("how-to-use-this-book", "Before you begin"), class_="book-toc"),
+                  class_="book-part"),
+        [t.section(t.h3(f"{p['label']} · {p['name']}"), t.p(p["intro"], class_="muted"),
+                   t.ol([row(f"chapter-{n}") for n in p["chapters"]], class_="book-toc"),
+                   class_="book-part", id=f"py-{p['label'].lower().replace(' ', '-')}")
+         for p in PYB.PY_PARTS],
+        t.section(t.h3("At the back of the book"),
+                  t.ol(row("words-to-know"), row("command-and-error-card"), class_="book-toc"), class_="book-part"),
+        t.p("Read online only: the book cannot be downloaded, printed or copied. The worked answer to each exercise "
+            "is under the exercise. Python and its libraries change: check the official documentation when "
+            "something behaves differently.", class_="muted note"),
+        class_="shelf-book", id="book-python",
+    )
+
+
+def py_side(url):
+    rows = []
+    for pg in PYB.PY_PAGES:
+        inner = [t.span(pg["label"] if pg["label"].startswith(("Chapter", "Appendix")) else "", class_="muted"), t.b(pg["title"])]
+        u = py_url(pg)
+        rows.append(t.li(t.span(inner, aria_current="page"), class_="here") if u == url else t.li(t.a(inner, href=u)))
+    return t.nav(t.p(t.a(PY_BOOK["title"], href=BOOK_URL + "#book-python"), class_="eyebrow"), t.ol(rows, class_="side-chapters"),
+                 class_="side-list py-side", aria_label="Book contents")
+
+
+def py_nav(i):
+    pages = PYB.PY_PAGES
+
+    def step(n, word, cls):
+        if not 0 <= n < len(pages):
+            return t.span()
+        pg = pages[n]
+        return t.a(t.span(f"{word} · {pg['label']}", class_="muted"), t.b(pg["title"]), href=py_url(pg), class_=cls)
+
+    return t.nav(step(i - 1, "Previous", "newer"), step(i + 1, "Next", "older"), class_="post-steps book-steps",
+                 aria_label="Book pages")
+
+
+def py_page(i):
+    pg = PYB.PY_PAGES[i]
+    url = py_url(pg)
+    title = f"{pg['label']}: {pg['title']}" if pg["label"].startswith(("Chapter", "Appendix")) else pg["title"]
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", pg["html"])).strip()
+    words = len(text.split())
+    lead = escape(text[:400], quote=False)
+    lead = lead if len(lead) <= 160 else lead[:157].rsplit(" ", 1)[0] + "…"
+    lesson = py_lesson(pg)
+    trail = [("The book", BOOK_URL + "#book-python"), (PY_BOOK["title"], BOOK_URL + "#book-python"), (pg["label"], None)]
+    return part(
+        title, BOOK_URL,
+        t.div(
+            t.aside(py_side(url), class_="read-side", aria_label="Book contents"),
+            t.div(
+                book_crumbs(trail),
+                t.article(
+                    t.p(pg["part"] or PY_BOOK["title"], class_="eyebrow"),
+                    t.h1(title),
+                    t.p("By ", t.a("Ambrosio “Butch” U. Mahinay, MPA", href="/about/"),
+                        f" · {max(1, round(words / 200))} min read", class_="byline"),
+                    t.p("This chapter grew from the free tutorial ",
+                        t.a(lesson["title"], href=lesson_url(lesson)), ", which has the same scripts to copy and run.",
+                        class_="muted note") if lesson else None,
+                    t.div(Raw(pg["html"]), class_="pyb"),
+                    class_="post book-text",
+                ),
+                py_nav(i),
+                t.p(t.a("All chapters", href=BOOK_URL + "#book-python"), " · From ", t.em(PY_BOOK["title"]), ", ",
+                    PY_BOOK["status"], ".", class_="muted note"),
+                t.script(Raw(BOOK_TEXT_SCRIPT)),
+                class_="blog-col book-col read-main",
+            ),
+            class_="read-grid side-left",
+        ),
+        description=lead,
+        seo_title=f"{title} · {PY_BOOK['title']}",
+        url=url,
+        json_ld=article_ld(title, lead, url, kind="Article"),
+    )
+
 PARTS = {"/": home, START_URL: start_here, GLOSSARY_URL: treasury_glossary, FAQ_URL: faq_page, "/study-notes/": courses, "/tutorials/": tutorials, "/blog/": blog, "/about/": about, "/contact/": contact, PRIVACY_URL: privacy, TERMS_URL: terms, DISCLAIMER_URL: disclaimer, RPT_URL: rpt_page, CEDULA_URL: cedula_page, TRANSFER_URL: transfer_page, BUSINESS_URL: business_page, GUIDE_URL: guide_page}
 
 
@@ -3027,6 +3165,7 @@ def _full_page(build):
 
 ROUTES = {route: _full_page(build) for route, build in {**PARTS, **post_parts()}.items()}
 ROUTES[BOOK_URL] = _full_page(book_home)
+ROUTES.update({py_url(pg): _full_page(lambda i=i: py_page(i)) for i, pg in enumerate(PYB.PY_PAGES)})
 ROUTES.update({BOOK.chapter_url(c["n"]): _full_page(lambda c=c: book_chapter(c)) for c in BOOK.CHAPTERS})
 ROUTES[BOOK.GLOSSARY_URL] = _full_page(lambda: book_back(BOOK.GLOSSARY, BOOK.GLOSSARY_URL,
     "The terms used in 360° Accountability, from accountable forms to the Seal of Good Local Governance."))
