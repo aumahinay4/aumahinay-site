@@ -2,7 +2,7 @@
 (Butch 2026-11-23: "All chapter now are open for adsense").
 
 The text lives in book_text.json, taken from the 1st Edition PDF (October 2026) and then fact-checked
-and proofread. The Preface and About the Author are left out (they name a municipality). Edit the JSON to
+and proofread. The Preface and About the Author live in this file (no municipality named). Edit the JSON to
 change the text; each block is one of:
   {"t": "h", "text": ...}                section heading
   {"t": "p", "r": RICH}                  paragraph
@@ -83,4 +83,78 @@ AUTHOR = {"title": "About the Author", "blocks": [
        "He also tends a three-hectare fruit farm in Quezon."),
     _p(("b", "Email: "), "hello@aumahinay.dev"),
     _p(("b", "Website: "), "aumahinay.dev"),
+]}
+
+
+PREFACE_URL = f"{BOOK_BASE}preface/"
+
+
+def _h(text):
+    return {"t": "h", "text": text}
+
+
+def _li(*runs):
+    return [list(r) if isinstance(r, tuple) else ["", r] for r in runs]
+
+
+# The book's Preface (Butch 2026-12-09: "our ALTOS book has no preface" on the site). Same words as the 1st Edition
+# PDF, except the line on ALTOS: the system is tested by the author only, never "used in a real local treasury"
+# (Butch's rule, 2026-11-13).
+PREFACE = {"title": "Preface", "blocks": [
+    _p("This book argues that every peso a Philippine local government collects, holds and spends should be accountable "
+       "from every side, at every moment. I call this 360° accountability. The ALTOS principles are my attempt to say how "
+       "that can be done in a real local treasury."),
+    _p("ALTOS is the Automated Local Treasury Operations System. It is meant to give 360° accountability for every "
+       "peso taxpayers pay to the treasury. I built it as an answer to the lack of automation in Philippine local treasuries, and it is meant for "
+       "any local treasury, whether provincial, city or municipal, not only the office where it began. I wanted whatever "
+       "I learned to outlast my stay in the office."),
+    _h("The road to the treasury"),
+    _p("I came to public finance from inside the treasury itself. In 2013 I joined the Office of the Provincial Treasurer "
+       "of Quezon as a disbursing officer. In 2019 I became a Local Revenue Collection Officer, and from 2020 to the "
+       "present I have been designated head of the Municipal Treasury Department five times."),
+    _p("Collect, Disburse and Report are not chapters I studied first. They are jobs I have held."),
+    _h("Why this book"),
+    _p("My Master in Public Administration (MPA) taught me the founders of the field: Wilson, Weber, Taylor, Fayol, "
+       "Gulick, Simon, Waldo and those who came after. The treasury taught me something the textbooks only hint at. "
+       "Theory becomes real in the official receipt, the cash book, the deposit slip and the monthly report due on the 5th."),
+    _p("Most public administration texts stop at the level of principles. Most treasury manuals stop at the level of "
+       "forms. This book tries to join the two. Each chapter takes an idea from the history of the discipline and shows "
+       "where it lives in the daily work of a local treasurer."),
+    _h("What makes this book different"),
+    _p("This book draws on three teachers rarely found in one place."),
+    {"t": "ol", "items": [
+        _li(("b", "The founders of public administration"), ", studied in my MPA: the classical theorists, their critics, "
+            "and the Filipino scholars who adapted them."),
+        _li(("b", "Philippine treasury law and practice"), ", learned at the counter and in the vault: the Local Government "
+            "Code, the Government Auditing Code, the Local Treasury Operations Manual (LTOM) and the rules of the "
+            "Commission on Audit (COA), applied every working day since I joined the Provincial Treasurer’s Office in 2013."),
+        _li(("b", "Modern data and digital skills"), ", learned through six Google Professional Certificates completed "
+            "online from 2024 to 2026: Cybersecurity, Project Management, Data Analytics, Advanced Data Analytics, Business "
+            "Intelligence and AI. These taught me to treat the treasury’s records as evidence: to ask the right question, "
+            "clean and analyze the data, and share findings that lead to action."),
+    ]},
+    _p("The meeting place of the three is ALTOS, a working system that I built and tested myself. Every principle in this "
+       "book was tested there, and the book says where the system enforces a rule and where it only reminds."),
+    _h("Who it is for"),
+    {"t": "ul", "items": [
+        _li("Local treasurers, assistant treasurers, collecting and liquidating officers, and disbursing officers."),
+        _li("Local chief executives, budget officers, accountants and members of the Sanggunian who oversee fiscal policy."),
+        _li("Students and teachers of public administration and public fiscal administration in Philippine universities."),
+        _li("Information technology officers who are asked to digitize government finance."),
+    ]},
+    _h("How to read it"),
+    _p("Part I (Chapters 1 to 4) sets out the ALTOS principle and the theory behind it: the classical founders, the later "
+       "schools of thought, and public finance. Part II (Chapters 5 and 6) places the treasury in the Philippine legal and "
+       "institutional setting. Part III (Chapters 7 to 9) follows the three movements of public money: Collect, Disburse, "
+       "Report. Part IV (Chapters 10 to 13) deals with control, integrity, evidence and digital change. Part V (Chapters 14 "
+       "and 15) states the ALTOS framework as ten principles and proposes questions for research."),
+    _p("Throughout, the chapters return to five questions in the Philippine setting: why the practice exists, what it "
+       "requires, when it must be done, where it happens and who is answerable, and how it is carried out. A glossary, "
+       "the references and a note about the author close the book."),
+    _h("A note on sources"),
+    _p("Laws, circulars and manuals are cited by number so readers can check the current text. Rules change. The LTOM, "
+       "COA circulars and the issuances of the Department of Finance’s Bureau of Local Government Finance (DOF-BLGF) are "
+       "revised from time to time. Practitioners should always confirm the latest version before acting on any procedure "
+       "described here."),
+    _p(("i", "Ambrosio U. Mahinay, 2026")),
 ]}
