@@ -8,7 +8,8 @@ Usage (needs:  pip install kokoro-onnx soundfile  and ffmpeg, plus the two model
 https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 in KOKORO_DIR):
     python audio.py                 every post and Study Note that has no recording yet, or whose words changed
     python audio.py <slug> ...      only these posts (a Study Note by its slug or note-<slug>,
-                                    a book chapter as book-chapter-<n>)
+                                    a book chapter as book-chapter-<n>,
+                                    a Python book page as python-book-<slug>)
 The site works without them: a post with no recording uses the phone's own voice instead.
 """
 
@@ -23,6 +24,7 @@ from pathlib import Path
 
 VOICE = "am_michael"  # blog posts
 NOTE_VOICE = "bm_george"  # Study Notes: Butch picked "Voice 4", a British male voice, from 6 samples (2026-11-28)
+PY_VOICE = "bm_george"  # the Python for Beginners book: Butch "put listen with George" (2026-12-09)
 BOOK_VOICE = "bm_george"  # the ALTOS book's chapters: Butch changed Bella to George, the Study Notes' British male voice (2026-11-30)
 SPEED = 1.0
 OUT = Path(__file__).parent / "static" / "audio"
@@ -34,6 +36,39 @@ def is_note(b):
     return "practice" in b  # a Study Note (notes.py), not a blog post
 
 
+def is_pybook(b):
+    return "say" in b and "lesson" in b  # a page of Python for Beginners (python_book_pages.py)
+
+
+def py_title(pg):
+    """The page's h1, as pages.py writes it."""
+    return f"{pg['label']}: {pg['title']}" if pg["label"].startswith(("Chapter", "Appendix")) else pg["title"]
+
+
+def py_spoken(s):
+    """Fixes for the Python book only: file names, code words and short forms said the way a teacher says them."""
+    s = re.sub(r"\(\)", "", s)  # print() -> "print"
+    s = re.sub(r"(?<=\w)\.(py|txt|csv|xlsx|json|db|html|out|bat|sh|jpg)\b", lambda m: " dot " + {
+        "py": "P-Y", "txt": "T-X-T", "csv": "C-S-V", "xlsx": "X-L-S-X", "json": "Jason", "db": "D-B", "html": "H-T-M-L",
+        "out": "out", "bat": "bat", "sh": "S-H", "jpg": "J-peg"}[m.group(1)], s)
+    s = re.sub(r"(?<![\w])\.venv\b", "dot V-env", s)
+    s = re.sub(r"\bvenv\b", "V-env", s)
+    s = re.sub(r"\.gitignore\b", "dot git-ignore", s)
+    s = re.sub(r"\bCSV\b", "C-S-V", s)
+    s = re.sub(r"\bSQLite\b", "S-Q-Lite", s)
+    s = re.sub(r"\bSQL\b", "S-Q-L", s)
+    s = re.sub(r"\bpytest\b", "pie-test", s)
+    s = re.sub(r"\bopenpyxl\b", "open-pie-X-L", s)
+    s = re.sub(r"\bRPT\b", "R-P-T", s)
+    s = re.sub(r"\bdef\b", "deff", s)
+    s = re.sub(r"\belif\b", "el-if", s)
+    s = re.sub(r"\bpip\b", "pip", s)
+    s = s.replace(">>>", "").replace("==", " equals equals ").replace("!=", " not equal to ")
+    s = re.sub(r"(?<=\w)_(?=\w)", " ", s)  # fee_with_surcharge -> "fee with surcharge"
+    s = re.sub(r"\b__(\w+)__\b", r"dunder \1", s)
+    return s
+
+
 def is_book(b):
     return "blocks" in b  # a chapter of the ALTOS book (book.py / book_text.json)
 
@@ -41,6 +76,8 @@ def is_book(b):
 def name(b):
     """File name of the recording: blog posts by slug, Study Notes as note-<slug>, book chapters as
     book-chapter-<n> (so they never clash)."""
+    if is_pybook(b):
+        return f"python-book-{b['slug']}"
     if is_book(b):
         return f"book-chapter-{b['n']}"
     return ("note-" if is_note(b) else "") + b["slug"]
@@ -117,6 +154,8 @@ def note_parts(n):
 def parts(b):
     """What is read aloud, in page order, as (kind, text). Must match the parts the page highlights:
     title, summary, then paragraphs, headings, quotes and points (no photos, sources, buttons, Email me)."""
+    if is_pybook(b):
+        return [("title", py_title(b))] + [tuple(x) for x in b["say"]]
     if is_note(b):
         return note_parts(b)
     if is_book(b):
@@ -218,6 +257,8 @@ def spoken(text):
 
 def voice_of(b):
     """(voice, accent) for a post, note or book chapter."""
+    if is_pybook(b):
+        return (PY_VOICE, "en-gb")
     if is_book(b):
         return (BOOK_VOICE, "en-gb")
     return (NOTE_VOICE, "en-gb") if is_note(b) else (VOICE, "en-us")
@@ -225,6 +266,8 @@ def voice_of(b):
 
 def said(text, b):
     """The words as the voice gets them: spoken() for all, plus the book's own fixes on a book chapter."""
+    if is_pybook(b):
+        return spoken(py_spoken(text))
     return spoken(book_spoken(text)) if is_book(b) else spoken(text)
 
 
@@ -275,7 +318,8 @@ def main(slugs):
     from kokoro_onnx import Kokoro
     d = Path(os.environ.get("KOKORO_DIR", "."))
     kokoro = Kokoro(str(d / "kokoro-v1.0.onnx"), str(d / "voices-v1.0.bin"))
-    todo = [b for b in BLOG + NOTES + CHAPTERS if (b.get("slug") in slugs or name(b) in slugs if slugs else needs(b))]
+    from python_book_pages import PY_PAGES
+    todo = [b for b in BLOG + NOTES + CHAPTERS + [p for p in PY_PAGES if p["say"]] if (b.get("slug") in slugs or name(b) in slugs if slugs else needs(b))]
     for n, b in enumerate(todo, 1):
         print(f"[{n}/{len(todo)}] {name(b)}", flush=True)
         make(b, kokoro)

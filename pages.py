@@ -880,7 +880,8 @@ def book_blocks(blocks, say=False):
 
 def book_pages():
     """Every web page of the book in reading order: (url, label, title)."""
-    pages = [(BOOK.chapter_url(c["n"]), f"Chapter {c['n']}", c["title"]) for c in BOOK.CHAPTERS]
+    pages = [(BOOK.PREFACE_URL, "Preface", "Preface")]  # the book's Preface (Butch 2026-12-09)
+    pages += [(BOOK.chapter_url(c["n"]), f"Chapter {c['n']}", c["title"]) for c in BOOK.CHAPTERS]
     return pages + [(BOOK.GLOSSARY_URL, "Glossary", "Glossary"), (BOOK.REFERENCES_URL, "References", "References"),
                     (BOOK.AUTHOR_URL, "About the Author", "About the Author")]
 
@@ -925,6 +926,7 @@ def book_home():
                     class_="shelf-info",
                 ),
                 t.h2("Contents"),
+                t.section(t.ol(t.li(t.a(t.b("Preface"), href=BOOK.PREFACE_URL)), class_="book-toc"), class_="book-part"),
                 [t.section(
                     t.h3(f"Part {num} · {name}"),
                     t.p(sub, class_="muted"),
@@ -1015,7 +1017,7 @@ def book_back(section, url, intro):
             t.div(
                 book_crumbs([("The book", BOOK_URL), (section["title"], None)]),
                 t.article(t.p("360° Accountability", class_="eyebrow"), t.h1(section["title"]),
-                          None if is_author else t.p(intro, class_="lead"),
+                          None if is_author or url == BOOK.PREFACE_URL else t.p(intro, class_="lead"),
                           author_head() if is_author else None,  # same head as the About page (short version, Butch 2026-11-24)
                           book_blocks(section["blocks"]),
                           t.p(t.a("Full profile on the About page →", href="/about/")) if is_author else None,
@@ -1831,7 +1833,7 @@ def listen_minutes(b, rec=None):
     """Minutes the recording runs; without one, reading aloud at about 160 words a minute."""
     if rec:
         return max(1, round(rec[1]["duration"] / 60))
-    if "practice" in b or "blocks" in b:  # a Study Note or a book chapter
+    if "practice" in b or "blocks" in b or "say" in b:  # a Study Note, a book chapter or a Python book page
         import audio
         return max(1, round(sum(len(x.split()) for _, x in audio.parts(b)) / 160))
     return max(1, round(reading_minutes(b) * 200 / 160))
@@ -3128,9 +3130,10 @@ def py_page(i):
                 book_crumbs(trail),
                 t.article(
                     t.p(pg["part"] or PY_BOOK["title"], class_="eyebrow"),
-                    t.h1(title),
+                    t.h1(title, class_="say" if pg["say"] else None),
                     t.p("By ", t.a("Ambrosio “Butch” U. Mahinay, MPA", href="/about/"),
                         f" · {max(1, round(words / 200))} min read", class_="byline"),
+                    listen_box(pg, "chapter") if pg["say"] else None,  # Butch 2026-12-09: Listen with George
                     t.p("This chapter grew from the free tutorial ",
                         t.a(lesson["title"], href=lesson_url(lesson)), ", which has the same scripts to copy and run.",
                         class_="muted note") if lesson else None,
@@ -3167,6 +3170,8 @@ ROUTES = {route: _full_page(build) for route, build in {**PARTS, **post_parts()}
 ROUTES[BOOK_URL] = _full_page(book_home)
 ROUTES.update({py_url(pg): _full_page(lambda i=i: py_page(i)) for i, pg in enumerate(PYB.PY_PAGES)})
 ROUTES.update({BOOK.chapter_url(c["n"]): _full_page(lambda c=c: book_chapter(c)) for c in BOOK.CHAPTERS})
+ROUTES[BOOK.PREFACE_URL] = _full_page(lambda: book_back(BOOK.PREFACE, BOOK.PREFACE_URL,
+    "Why the author wrote 360° Accountability, who it is for and how to read it."))
 ROUTES[BOOK.GLOSSARY_URL] = _full_page(lambda: book_back(BOOK.GLOSSARY, BOOK.GLOSSARY_URL,
     "The terms used in 360° Accountability, from accountable forms to the Seal of Good Local Governance."))
 ROUTES[BOOK.REFERENCES_URL] = _full_page(lambda: book_back(BOOK.REFERENCES, BOOK.REFERENCES_URL,
