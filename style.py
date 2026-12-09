@@ -2300,3 +2300,6 @@ CSS += """
 CSS += """
 .py-side .side-chapters { list-style: none; padding-left: 0; }
 """
+CSS += """
+.pyb .refs li { margin: 6px 0; text-align: left !important; overflow-wrap: anywhere; }
+"""

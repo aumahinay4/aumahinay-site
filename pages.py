@@ -3079,7 +3079,7 @@ def py_shelf():
                    class_="book-part", id=f"py-{p['label'].lower().replace(' ', '-')}")
          for p in PYB.PY_PARTS],
         t.section(t.h3("At the back of the book"),
-                  t.ol(row("words-to-know"), row("command-and-error-card"), class_="book-toc"), class_="book-part"),
+                  t.ol(row("words-to-know"), row("command-and-error-card"), row("references", "Sources"), class_="book-toc"), class_="book-part"),
         t.p("Read online only: the book cannot be downloaded, printed or copied. The worked answer to each exercise "
             "is under the exercise. Python and its libraries change: check the official documentation when "
             "something behaves differently.", class_="muted note"),
