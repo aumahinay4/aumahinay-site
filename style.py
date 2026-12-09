@@ -2126,8 +2126,8 @@ CSS += """
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tagline-ink: var(--blue-ink); } }
 :root[data-theme="dark"] { --tagline-ink: var(--blue-ink); }
 .brand-line .bn { color: var(--tagline-ink); }
-/* ...in Fraunces, a warm serif, so it reads as a motto (Butch 2026-12-09) */
-.brand-line .bn { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: 0; }
+/* ...in Plus Jakarta Sans (Butch 2026-12-09 3:52pm, after trying Fraunces) */
+.brand-line .bn { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
 /* DOUBLE size (Butch 2026-12-09 noon): 1.09rem -> 2.18rem; on phones as big as fits on one line */
 .brand-line .bn { font-size: 2.18rem; line-height: 1.1; }
 @media (max-width: 640px) { .brand-line .bn { font-size: min(2.18rem, 5.4vw); } }

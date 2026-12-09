@@ -404,7 +404,7 @@ def layout(title, active, body, description=None, url=None, og_type="website", s
             t.link(rel="apple-touch-icon", href=asset_url("apple-touch-icon.png")),
             t.link(rel="preconnect", href="https://fonts.googleapis.com"),
             t.link(rel="preconnect", href="https://fonts.gstatic.com", crossorigin=True),
-            t.link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap"),
+            t.link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap"),
             t.style(Raw(CSS)),
         ),
         t.body(
