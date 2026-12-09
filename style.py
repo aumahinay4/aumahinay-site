@@ -2261,20 +2261,20 @@ CSS += """
 .book-shelf { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
 .book-shelf > .shelf-book[open] { flex-basis: 100%; order: -1; }
 .pyb pre { margin: 0; padding: 14px 16px; overflow-x: auto; white-space: pre; font: 14.2px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; tab-size: 4; text-align: left; }
-.pyb .code, .pyb .out, .pyb .term, .pyb .data { margin: 18px 0; border-radius: var(--radius); overflow: hidden; border: 1px solid #1b3a72; box-shadow: var(--shadow); font: inherit; letter-spacing: normal; color: inherit; }
-.pyb .code { background: #0b2149; } .pyb .code pre { color: #e8edf7; }
-.pyb .out { background: #071936; } .pyb .out pre { color: #cfe8d9; }
-.pyb .term { background: #0b2149; } .pyb .term pre { color: #cfe8d9; }
-.pyb .data { background: #0b2149; } .pyb .data pre { color: #f6e3b0; }
+.pyb .code, .pyb .out, .pyb .term, .pyb .data { margin: 18px 0; border-radius: var(--radius); overflow: hidden; border: 1px solid #24527a; box-shadow: var(--shadow); font: inherit; letter-spacing: normal; color: inherit; }
+.pyb .code { background: #306998; }  /* code, output and terminal boxes in the cover blue, not near-black (Butch 2026-12-09) */ .pyb .code pre { color: #e8edf7; }
+.pyb .out { background: #306998; } .pyb .out pre { color: #cfe8d9; }
+.pyb .term { background: #306998; } .pyb .term pre { color: #cfe8d9; }
+.pyb .data { background: #306998; } .pyb .data pre { color: #f6e3b0; }
 .pyb .fn { padding: 7px 14px; background: #12397f; color: #eef3ff; font: 600 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .pyb .code .fn::before { content: "\\25CF  "; color: #ffd43b; }
-.pyb .out .fn { background: #0b2a63; color: #b9c8e6; } .pyb .out .fn::before { content: ">>> "; color: #ffd43b; }
+.pyb .out .fn { background: #24527a; color: #b9c8e6; } .pyb .out .fn::before { content: ">>> "; color: #ffd43b; }
 .pyb .term .fn, .pyb .data .fn { color: #b9c8e6; text-transform: uppercase; letter-spacing: .06em; font-family: var(--font-body); font-size: 12px; }
-.pyb .k, .pyb .kn, .pyb .kc, .pyb .kd, .pyb .kr, .pyb .ow { color: #c9a7ff; font-weight: 600; }
+.pyb .k, .pyb .kn, .pyb .kc, .pyb .kd, .pyb .kr, .pyb .ow { color: #ead9ff; font-weight: 600; }
 .pyb .s, .pyb .s1, .pyb .s2, .pyb .sa, .pyb .sb, .pyb .sc, .pyb .dl, .pyb .se, .pyb .sh, .pyb .si, .pyb .sx, .pyb .sr, .pyb .ss { color: #3ddc97; }
-.pyb .sd, .pyb .c, .pyb .c1, .pyb .cm, .pyb .ch, .pyb .cs, .pyb .cp { color: #8ea3c9; font-style: italic; }
+.pyb .sd, .pyb .c, .pyb .c1, .pyb .cm, .pyb .ch, .pyb .cs, .pyb .cp { color: #d5e0f2; font-style: italic; }
 .pyb .m, .pyb .mi, .pyb .mf, .pyb .mh, .pyb .mo, .pyb .il { color: #ffb27a; }
-.pyb .nb, .pyb .bp { color: #6fa8f0; } .pyb .nf, .pyb .nc, .pyb .fm, .pyb .nd { color: #ffd43b; }
+.pyb .nb, .pyb .bp { color: #c4e2ff; } .pyb .nf, .pyb .nc, .pyb .fm, .pyb .nd { color: #ffd43b; }
 .pyb .n, .pyb .o, .pyb .p, .pyb .w { color: inherit; font-weight: inherit; }
 .pyb .ln { margin: 14px 0; padding-left: 16px; border-left: 3px solid var(--blue); }
 .pyb .ln pre { display: block; width: fit-content; max-width: 100%; padding: 3px 8px; border-radius: 6px; font-weight: 600; font-size: .86em; color: var(--violet-ink); background: color-mix(in srgb, var(--violet) 12%, transparent); }
