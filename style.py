@@ -2127,6 +2127,10 @@ CSS += """
 .brand-line .bn { color: var(--tagline-ink); }
 /* ...in Fraunces, a warm serif, so it reads as a motto (Butch 2026-12-09) */
 .brand-line .bn { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: 0; }
+/* DOUBLE size (Butch 2026-12-09 noon): 1.09rem -> 2.18rem; on phones as big as fits on one line */
+.brand-line .bn { font-size: 2.18rem; line-height: 1.1; }
+@media (max-width: 640px) { .brand-line .bn { font-size: min(2.18rem, 5.4vw); } }
+@media (max-width: 1024px) { html.menu-js .menu-btn { align-self: center; margin-top: 0; } }  /* menu button level with the bigger line */
 @media (min-width: 1025px) {
   header.site .wrap { min-height: 64px; }
   header.site .top-nav a, header.site .drop-btn { padding-bottom: 0; }  /* menu sits level with the one-line name */
