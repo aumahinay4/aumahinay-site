@@ -6,7 +6,7 @@ Anything marked TODO is a placeholder waiting for real content.
 SITE = {
     "name": "Ambrosio U. Mahinay",
     "short_name": "Butch Mahinay",
-    "menu_line": "Build to outlast the builder",  # top bar at the left, in place of his name (Butch 2026-12-09)
+    "menu_line": "Built for curious people",  # top bar at the left, in place of his name (Butch 2026-12-09)
     "title": "Ambrosio “Butch” U. Mahinay, MPA",
     "tagline": "Public finance professional who builds software for local government.",
     "tagline_short": "Public finance and software for local treasuries",  # home page title
