@@ -122,7 +122,7 @@ CERT_VIEWER = [
 
 # The three-bar (hamburger) menu: tap it and the menu fills the screen in navy, like a news site's
 # phone menu; tapping outside it, Esc, or tapping a link closes it (no X, Butch 2026-11-10). Contact and Privacy are in the menu but not in the swipe order.
-MENU = NAV[:2] + [(RPT_URL, "RPT Calculator"), ("/book/", "The Book")] + NAV[2:] + [("/contact/", "Contact"), ("/privacy/", "Privacy Policy"), ("/terms/", "Terms of Use")]
+MENU = NAV[:2] + [(RPT_URL, "RPT Calculator"), ("/book/", "Books")] + NAV[2:] + [("/contact/", "Contact"), ("/privacy/", "Privacy Policy"), ("/terms/", "Terms of Use")]
 
 
 def menu_items():
@@ -138,13 +138,13 @@ CLOSE_ICON = Raw('<svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><p
 def page_label(active):
     """The small orange label beside the phone menu button."""
     labels = {"/": "Public finance & civic tech", "/blog/": "Blog", "/tutorials/": "Tutorials", "/study-notes/": "Study Notes",
-              BOOK_URL: "The Book", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools", CEDULA_URL: "Free Tools", TRANSFER_URL: "Free Tools", BUSINESS_URL: "Free Tools", GUIDE_URL: "Free Tools",
+              BOOK_URL: "Books", "/about/": "About", "/contact/": "Contact", "/start-here/": "Start Here", RPT_URL: "Free Tools", CEDULA_URL: "Free Tools", TRANSFER_URL: "Free Tools", BUSINESS_URL: "Free Tools", GUIDE_URL: "Free Tools",
               "/privacy/": "Privacy Policy", "/terms/": "Terms of Use", "/disclaimer/": "Disclaimer"}
     return labels.get(active, "Menu")
 
 
 def phone_menu(active):
-    """The phone menu card: the same entries as the computer menu; Free Tools and Notes & Book open in place."""
+    """The phone menu card: the same entries as the computer menu; Free Tools and Notes & Books open in place."""
     out = []
     for a, b in top_items():
         if isinstance(b, list):
@@ -164,14 +164,14 @@ CHEVRON = Raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6
 
 def top_items():
     """Menu across the top on computers, as in Butch's chosen pattern file aumahinay_dev_homepage_preview
-    (Butch 2026-11-23): Home, Free Tools (drop-down), Tutorials, Notes & Book (was Study Notes & Book until Butch 2026-12-02), Blog, About, Contact.
+    (Butch 2026-11-23): Home, Free Tools (drop-down), Tutorials, Notes & Books (two books from 2026-12-09; was Notes & Book, Study Notes & Book until Butch 2026-12-02), Blog, About, Contact.
     Each entry is (href, label) or (label, [(href, label), ...]) for a drop-down. Phones keep the three-bar menu."""
     books = [("/study-notes/", "Study Notes")] if live_notes() else []
-    books.append((BOOK_URL, "The Book"))
+    books.append((BOOK_URL, "Books"))
     return [("/", "Home"), (START_URL, "Start Here"),
             ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (TRANSFER_URL, "Transfer Tax Calculator"), (BUSINESS_URL, "Business Tax Calculator"), (CEDULA_URL, "Community Tax (Cedula) Calculator"), (DEMO_URL, "ALTOS Browser Demo"), (GUIDE_URL, "ALTOS Demo Guide")]),
             ("/tutorials/", "Tutorials"),
-            ("Notes & Book", books) if len(books) > 1 else (BOOK_URL, "Book"),
+            ("Notes & Books", books) if len(books) > 1 else (BOOK_URL, "Books"),
             ("/blog/", "Blog"), ("/about/", "About"), ("/contact/", "Contact")]
 
 
