@@ -910,7 +910,7 @@ def book_home():
     """The book's contents page: every part and chapter, each chapter a page of its own."""
     b = ALTOS["book"]
     return part(
-        "360° Accountability", BOOK_URL,
+        "Books", BOOK_URL,
         t.div(
             # only "The book" in the trail, and only the cover on show: tapping it opens the book's details and
             # contents (Butch 2026-12-08, a shelf ready for more books). Folded text stays in the page for Google.
@@ -947,16 +947,24 @@ def book_home():
             # a link to a part (/book/#part-i, from the chapter pages) opens the book first
             t.script(Raw('(function(){var h=location.hash.slice(1),e=h&&document.getElementById(h);'
                          'if(e){var d=e.closest("details");if(d){d.open=true;e.scrollIntoView();}}})();')),
+            # the browser tab names the book that is open, and the shelf when none is (Butch 2026-12-10)
+            t.script(Raw('(function(){var base=document.title,ds=document.querySelectorAll(".shelf-book");'
+                         'function name(e){var d=e&&e.target,o=d&&d.open?d.querySelector("h1"):document.querySelector(".shelf-book[open] h1");'
+                         'document.title=o?o.textContent+" · Free to Read Online · ' + SITE['short_name'] + '":base;}'
+                         'ds.forEach(function(d){d.addEventListener("toggle",name);});name();})();')),
             t.script(Raw(BOOK_TEXT_SCRIPT)),  # same no-copy guard as the chapters
             class_="blog-col book-col",
         ),
         description=f"Two books by {SITE['name']}, free to read online: 360° Accountability, on the ALTOS principles and "
                     "Philippine local treasury law, and Python for Beginners, a full course built on everyday office work.",
-        seo_title=f"360° Accountability: The ALTOS Book, Free to Read Online · {SITE['short_name']}",
+        seo_title=f"Books: 360° Accountability and Python for Beginners, Free to Read Online · {SITE['short_name']}",
         url=BOOK_URL,
-        json_ld={"@context": "https://schema.org", "@type": "Book", "name": b["title"], "alternativeHeadline": b["subtitle"],
-                 "author": {"@type": "Person", "name": SITE["name"]}, "bookEdition": b["status"], "inLanguage": "en",
-                 "url": f"https://{SITE['domain']}{BOOK_URL}"},
+        json_ld={"@context": "https://schema.org", "@type": "CollectionPage", "name": "Books, free to read online",
+                 "url": f"https://{SITE['domain']}{BOOK_URL}",
+                 "hasPart": [{"@type": "Book", "name": bk["title"], "alternativeHeadline": bk["subtitle"],
+                              "author": {"@type": "Person", "name": SITE["name"]}, "bookEdition": bk["status"],
+                              "inLanguage": "en", "url": f"https://{SITE['domain']}{u}"}
+                             for bk, u in ((b, BOOK_URL), (PY_BOOK, PY_BOOK_URL))]},
     )
 
 
