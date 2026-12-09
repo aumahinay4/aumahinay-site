@@ -144,7 +144,7 @@ def page_label(active):
 
 
 def phone_menu(active):
-    """The phone menu card: the same entries as the computer menu; Free Tools and Notes & Books open in place."""
+    """The phone menu card: the same entries as the computer menu; Free Tools and Tutorials & Notes open in place."""
     out = []
     for a, b in top_items():
         if isinstance(b, list):
@@ -164,14 +164,15 @@ CHEVRON = Raw('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6
 
 def top_items():
     """Menu across the top on computers, as in Butch's chosen pattern file aumahinay_dev_homepage_preview
-    (Butch 2026-11-23): Home, Free Tools (drop-down), Tutorials, Notes & Books (two books from 2026-12-09; was Notes & Book, Study Notes & Book until Butch 2026-12-02), Blog, About, Contact.
+    (Butch 2026-11-23): Home, Free Tools (drop-down), Tutorials & Notes (drop-down, 2026-12-10), Books, Blog, About, Contact.
     Each entry is (href, label) or (label, [(href, label), ...]) for a drop-down. Phones keep the three-bar menu."""
-    books = [("/study-notes/", "Study Notes")] if live_notes() else []
-    books.append((BOOK_URL, "Books"))
+    # Tutorials and Study Notes share one drop-down; Books is its own item (Butch 2026-12-10:
+    # "Combine menu Tutorials & Study Notes, leave Books")
+    learn = [("/tutorials/", "Tutorials")] + ([("/study-notes/", "Study Notes")] if live_notes() else [])
     return [("/", "Home"), (START_URL, "Start Here"),
             ("Free Tools", [(RPT_URL, "Real Property Tax Calculator"), (TRANSFER_URL, "Transfer Tax Calculator"), (BUSINESS_URL, "Business Tax Calculator"), (CEDULA_URL, "Community Tax (Cedula) Calculator"), (DEMO_URL, "ALTOS Browser Demo"), (GUIDE_URL, "ALTOS Demo Guide")]),
-            ("/tutorials/", "Tutorials"),
-            ("Notes & Books", books) if len(books) > 1 else (BOOK_URL, "Books"),
+            ("Tutorials & Notes", learn) if len(learn) > 1 else ("/tutorials/", "Tutorials"),
+            (BOOK_URL, "Books"),
             ("/blog/", "Blog"), ("/about/", "About"), ("/contact/", "Contact")]
 
 
