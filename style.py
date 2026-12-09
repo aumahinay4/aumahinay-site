@@ -63,6 +63,8 @@ nav { display: flex; gap: 4px; flex-wrap: wrap; }
 nav a { color: var(--on-navy-muted); padding: 8px 14px; font-size: 16.8078px; font-weight: 500; border-bottom: 2px solid transparent; }
 nav a:hover { color: var(--on-navy); text-decoration: none; }
 nav a.active { color: var(--on-navy); border-bottom-color: var(--gold); }
+/* Links in page navs (book contents, breadcrumbs, previous/next) turn gold on hover, not near-white (Butch, 2026-12-09) */
+nav:not(#site-menu):not(.top-nav) a:hover { color: var(--gold-ink); }
 /* Full-screen button: floats at the bottom left (hidden where the browser can't do full screen) */
 header.site nav { margin-left: auto; }
 .fs { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(2px + env(safe-area-inset-bottom, 0px)); z-index: 20;
