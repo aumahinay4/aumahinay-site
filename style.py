@@ -39,6 +39,7 @@ CSS = """
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--bg); }  /* no navy footer any more (Butch 2026-11-09) */  /* navy above the top bar and below the footer when a phone over-scrolls */
+html:has(.word-index) { scroll-behavior: auto; }  /* glossary letter/word links show the spot at once, no scrolling (Butch 2026-12-10) */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 17.144px/1.5 var(--font-body);  /* line spacing 1.5 on every screen */ -webkit-font-smoothing: antialiased; }
 a { color: var(--blue-ink); text-decoration: none; font-weight: 600; }
