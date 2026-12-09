@@ -2121,11 +2121,13 @@ CSS += """
 @media (max-width: 640px) { .brand-line .bn { white-space: nowrap; font-size: min(1.09rem, 4vw); } }
 /* the top bar line in ALTOS gold (Butch 2026-12-09, final after trying lavender): deep gold on the light bar, bright gold in dark mode */
 /* now BLACK (Butch 2026-12-09, after gold); near-white in dark mode so it still shows */
-/* now the BLUE of the blog post titles (Butch 2026-12-09 3pm): --primary on light, --blue-ink in dark, as .post-card h2 a */
-:root { --tagline-ink: #1d4ed8; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tagline-ink: var(--blue-ink); } }
-:root[data-theme="dark"] { --tagline-ink: var(--blue-ink); }
-.brand-line .bn { color: var(--tagline-ink); }
+/* now the ALTOS letter colors from the book cover, left to right: gold, blue, green, coral, violet (Butch 2026-12-09 6:41pm);
+   deeper shades on the light bar so it reads, the cover's bright shades in dark mode */
+:root { --tagline-grad: linear-gradient(90deg, #b7791f, #1d58b8 30%, #0b7d55 55%, #c43d33 78%, #6f45c7); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tagline-grad: linear-gradient(90deg, #fccc7a, #78c0fb 30%, #44e6ab 55%, #ff8a80 78%, #c9a7ff); } }
+:root[data-theme="dark"] { --tagline-grad: linear-gradient(90deg, #fccc7a, #78c0fb 30%, #44e6ab 55%, #ff8a80 78%, #c9a7ff); }
+.brand-line .bn, .brand-line:hover .bn { background-image: var(--tagline-grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent; }
 /* ...in Plus Jakarta Sans (Butch 2026-12-09 3:52pm, after trying Fraunces) */
 .brand-line .bn { font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 700; letter-spacing: 0; }
 /* DOUBLE size (Butch 2026-12-09 noon): 1.09rem -> 2.18rem; on phones as big as fits on one line */
