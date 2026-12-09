@@ -63,6 +63,7 @@ def py_spoken(s):
     s = re.sub(r"\bdef\b", "deff", s)
     s = re.sub(r"\belif\b", "el-if", s)
     s = re.sub(r"\bpip\b", "pip", s)
+    s = s.replace(" · ", ", exercise ")  # "Try it yourself · 3.1" -> "Try it yourself, exercise 3.1"
     s = s.replace(">>>", "").replace("==", " equals equals ").replace("!=", " not equal to ")
     s = re.sub(r"(?<=\w)_(?=\w)", " ", s)  # fee_with_surcharge -> "fee with surcharge"
     s = re.sub(r"\b__(\w+)__\b", r"dunder \1", s)
@@ -155,7 +156,13 @@ def parts(b):
     """What is read aloud, in page order, as (kind, text). Must match the parts the page highlights:
     title, summary, then paragraphs, headings, quotes and points (no photos, sources, buttons, Email me)."""
     if is_pybook(b):
-        return [("title", py_title(b))] + [tuple(x) for x in b["say"]]
+        # Butch 2026-12-10 ("George need fix for these: preface, path and tip"): a one-word part such as
+        # "Preface" or "Tip." comes out clipped, so say it as a short natural phrase instead.
+        title = py_title(b)
+        out = [("title", f"Python for Beginners. {title}." if ":" not in title else title)]
+        for k, t in b["say"]:
+            out.append((k, "Here is a tip." if t == "Tip." else "Watch out!" if t == "Watch out." else t))
+        return out
     if is_note(b):
         return note_parts(b)
     if is_book(b):
@@ -277,6 +284,8 @@ def say(kokoro, text, b):
         return kokoro.create(text, voice=voice, speed=SPEED, lang=lang)
     # The British accent links an "r" into "Cra-ap"/"Ra-ap" (CRAAF, RAAF), making "Crar-ap"; take it out.
     ph = re.sub(r"ɑːɹ(\s?)ˈap", "ɑːˈap", kokoro.tokenizer.phonemize(text, lang))
+    if is_pybook(b):  # Butch 2026-12-10: "path" said the American way (rhymes with "math"), not the British "pahth"
+        ph = re.sub(r"pˈaθ", "pˈæθ", ph)
     return kokoro.create(ph, voice=voice, speed=SPEED, lang=lang, is_phonemes=True)
 
 
