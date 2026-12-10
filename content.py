@@ -662,20 +662,20 @@ BLOG = [
         "title": "Built for Curious People: Compute Your Own Tax, Then Learn the Python Behind It",
         "slug": "built-for-curious-people",
         "category": "software",
-        "summary": ("The line at the top of every page says this site is built for curious people. Here is who I "
+        "summary": ("The line at the top of this website says it is built for curious people. Here is who I "
                     "mean: anyone who asks how a local tax was computed and wants to work it out, and anyone who "
                     "then wonders how the computing is done."),
         "publish_on": "2026-12-12 21:00",  # Saturday 9 pm PH, the extra slot (Butch 2026-12-04); awaiting Butch's go
         "body": [
-            "Look at the top of any page on this website and you will see four words: \"Built for curious "
+            "Look at the top of this page and you will see four words: \"Built for curious "
             "people.\" That line now sits where my own name used to be, and I put it there on purpose. A name "
             "tells you who made a website. A tagline should tell you who it was made for. In this post I explain "
             "who those curious people are, what the site offers them, and why I think curiosity is the right "
             "place to start, whether the subject is a tax bill or a line of code.",
             ("h", "The Curious Person I Have in Mind"),
             "Most people meet their local government's taxes as a single number. The amilyar on the family lot. "
-            "The cedula that is often asked for with a job application. The business tax paid when the mayor's "
-            "permit is renewed. The transfer tax when land changes hands. The number appears on a bill "
+            "The cedula, the community tax certificate. The business tax that falls due each "
+            "January. The transfer tax when land changes hands. The number appears on a bill "
             "or is said aloud at the window, and many people simply pay it and go home.",
             "Some people want more than the number. How was this computed? Why is it higher than last year? How "
             "much would I save by paying early? What happens if I pay late? These are the "
@@ -689,21 +689,21 @@ BLOG = [
             "calculators under Free Tools, each built on the Local Government Code of 1991.",
             ("point", "RPT Calculator", "Works out the amilyar: the assessed value, the basic tax and the Special "
              "Education Fund tax, the discount for paying on time or in advance, the interest for paying late "
-             "quarter by quarter, and how the money is shared among the province or city, the municipality, the "
-             "barangays and the school boards."),
+             "quarter by quarter, and how the money is shared among the province, the municipality or city, the "
+             "barangays and the local school boards."),
             ("point", "Cedula Calculator", "Handles the community tax of both individuals and corporations: the "
              "basic tax, the additional tax based on income, property or gross receipts, its legal ceiling, and "
              "the interest once the end of February has passed."),
             ("point", "Business Tax Calculator", "Computes the local tax on business from last year's gross sales "
              "or receipts, by kind of business, with the quarterly due dates and the surcharge and interest when a "
-             "payment is late."),
+             "payment is late. It also covers a newly started business and a certified BMBE."),
             ("point", "Transfer Tax Calculator", "Computes the tax due when real property is sold, donated or "
              "otherwise transferred, on the higher of the price and the fair market value, with the 60-day "
              "deadline and the penalties after it."),
             "None of them simply hands you an answer. Each page walks through worked examples and explains, in "
-            "plain words, the rule behind every line of the result, so you can see where each peso comes from.",
-            "One honest caution belongs here. Each province, city and municipality sets its own rates within the "
-            "limits of the Code, so the same property or business can owe different amounts in different local "
+            "plain words, the rules behind the result, so you can see where each peso comes from.",
+            "One honest caution belongs here. The rates of the real property, business and transfer taxes are set "
+            "by each province, city or municipality within the limits of the Code, so the same property or business can owe different amounts in different local "
             "governments. Where your rate may differ, the calculators let you type the one in your local revenue "
             "code. Even then, the amount your treasurer's office computes is the official one. Use the "
             "calculators to understand and to prepare, then confirm at the window.",
@@ -719,10 +719,10 @@ BLOG = [
             "The Tutorials page holds Python for Treasury Work, a set of short lessons built around the everyday "
             "tasks of a treasury office: adding up a day's collections from a CSV file, checking an official "
             "receipt series for gaps and duplicates, and computing real property tax penalties with Python's "
-            "Decimal type so that no centavo is lost to rounding. Every lesson uses made-up data, runs as written, "
+            "Decimal type so that every centavo rounds correctly. Every lesson uses made-up data, runs as written, "
             "and shows what the code really prints.",
-            "The newest lessons take the next step and build a property tax calculator in Python, starting with "
-            "one year's tax. In other words, the same question that brings people to the RPT Calculator becomes a "
+            "The newest lesson takes the next step and starts building a property tax calculator in Python, "
+            "beginning with one year's tax. In other words, the same question that brings people to the RPT Calculator becomes a "
             "program you write with your own hands.",
             "For readers who prefer one complete path, my book Python for Beginners collects it in order: from "
             "installing Python and writing a first script, through files, reports and tests, to a finished "
@@ -731,7 +731,7 @@ BLOG = [
             "through online courses on my own time, after office hours, one small script at a time.",
             ("h", "Why Start With Curiosity"),
             "Taxes and code have something in common. Both look harder from the outside than they really are. "
-            "Most local taxes come down to a base, a rate and a few rules about dates. Most programs come down to "
+            "Every calculator on this site comes down to a base, a rate or a table, and a few rules about dates. Most programs come down to "
             "small steps written clearly, one after another. In both cases the hardest part is asking the first "
             "question.",
             "So if a bill surprised you and that is what brought you here, welcome. Compute it, check it, and "
