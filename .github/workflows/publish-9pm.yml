@@ -1,0 +1,79 @@
+# Puts the day's 9 pm posts live at 9:00 pm Philippine time, from GitHub alone
+# (no Claude session and no new token: deploy.yml uses the CLOUDFLARE_API_TOKEN
+# secret it already has).
+#
+# Why the waiting: GitHub starts scheduled runs for this repository only a few
+# times a day and at odd hours (one 9 pm cron almost never starts near 9 pm).
+# So every scheduled run that starts between midnight and 9 pm PH waits until
+# 9:00:30 pm PH and then runs deploy.yml as a timer run, which publishes only if
+# a post, lesson or note is due. A job may run at most 6 hours, so the wait is
+# split across up to four jobs. Only one run waits at a time; others queue and,
+# when they start after 9 pm, finish at once. The repository is public, so the
+# waiting uses no paid Actions minutes.
+name: Publish at 9 pm PH
+
+on:
+  schedule:
+    # many chances a day, since GitHub drops most of them
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: publish-9pm
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  # seconds until 9:00:30 pm PH today; 0 once it has passed (computed in each job)
+  WAIT_CMD: |
+    now=$(date +%s)
+    target=$(TZ=Asia/Manila date -d "$(TZ=Asia/Manila date +%F) 21:00:30" +%s)
+    left=$(( target - now )); [ "$left" -lt 0 ] && left=0
+    echo "Philippine time now: $(TZ=Asia/Manila date '+%a %b %d %H:%M:%S'); seconds to 9:00:30 pm: $left"
+    chunk=$(( left < 20700 ? left : 20700 ))
+    sleep "$chunk"
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    outputs:
+      waits: ${{ steps.when.outputs.waits }}
+    steps:
+      - id: when
+        run: |
+          left=$(( $(TZ=Asia/Manila date -d "$(TZ=Asia/Manila date +%F) 21:00:30" +%s) - $(date +%s) ))
+          echo "Philippine time now: $(TZ=Asia/Manila date '+%a %b %d %H:%M')"
+          if [ "$left" -gt 0 ]; then echo "waits=true" >> "$GITHUB_OUTPUT"; else echo "waits=false" >> "$GITHUB_OUTPUT"; echo "9 pm has passed today; nothing to wait for."; fi
+  wait1:
+    needs: start
+    if: needs.start.outputs.waits == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: eval "$WAIT_CMD"
+  wait2:
+    needs: wait1
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: eval "$WAIT_CMD"
+  wait3:
+    needs: wait2
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: eval "$WAIT_CMD"
+  wait4:
+    needs: wait3
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: eval "$WAIT_CMD"
+  publish:
+    needs: wait4
+    uses: ./.github/workflows/deploy.yml
+    with:
+      timer: true
+    secrets: inherit
